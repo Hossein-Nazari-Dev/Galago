@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "doc/09-AIC-Paper-Method-Map.md",
+                "file": "doc/00-Isovist-Plugin-Index.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "09-AIC-Paper-Method-Map"
+              "title": "00-Isovist-Plugin-Index"
             }
           }
         ]
@@ -78,7 +78,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 260.5
   },
   "right": {
     "id": "82ce1c097a036b1d",
@@ -185,8 +185,9 @@
   },
   "active": "330f2322940e7d4c",
   "lastOpenFiles": [
-    "doc/05-Isovist-3D-Spherical-Mask.md",
+    "EPB-2023-0294.R3_Proof_hi.pdf",
     "doc/09-AIC-Paper-Method-Map.md",
+    "doc/05-Isovist-3D-Spherical-Mask.md",
     "doc/08-Method-Comparison-and-Validation.md",
     "doc/07-Visibility-Graph.md",
     "doc/06-Data-Contracts-and-Unpack.md",
