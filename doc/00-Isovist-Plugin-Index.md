@@ -10,7 +10,7 @@ language: en
 
 This Obsidian vault documents the computational design and Python prototype of a multi-method isovist toolkit for Rhino and Grasshopper. It prioritizes reproducible algorithms, geometric operations, data contracts, pseudocode, numerical limitations, and validation. Theory is included only where required to define a computational problem.
 
-The general definition follows Benedikt's formulation of an isovist as the set of points visible from a specified vantageddd point with respect to an environment ([Benedikt, 1979](https://doi.org/10.1068/b060047)).
+The general definition follows Benedikt's formulation of an isovist as the set of points visible from a specified vantage point with respect to an environment ([Benedikt, 1979](https://doi.org/10.1068/b060047)).
 
 ## Implemented methods
 
