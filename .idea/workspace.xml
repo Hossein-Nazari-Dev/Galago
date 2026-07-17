@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0a7a50f1-2625-473d-9e0a-af349dfc071a" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="18" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/isovist_plugin" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000113998" />
+      <entry key="MS500" value="1.0112675049474724" />
+      <entry key="S2" value="1.5479132869508208" />
+      <entry key="S5" value="2.1915199598485895" />
+      <entry key="S10" value="2.5437089568923663" />
+      <entry key="S30" value="2.834601536730256" />
+      <entry key="S60" value="2.915516384601976" />
+      <entry key="M2" value="2.957481499547696" />
+      <entry key="M5" value="3.080806617928869" />
+      <entry key="M10" value="4.075726338845957" />
+      <entry key="M15" value="5.634206166426077" />
+      <entry key="M30" value="9.8415935047883" />
+      <entry key="H1" value="14.304901773668806" />
+      <entry key="H2" value="17.62500790274297" />
+      <entry key="H4" value="19.66089027443915" />
+      <entry key="D1" value="21.58716205471737" />
+      <entry key="W1" value="21.940433157443763" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.513022339755821E-303" />
+      <entry key="S5" value="1.0429713161787387E-121" />
+      <entry key="S10" value="3.229506643713152E-61" />
+      <entry key="S30" value="6.860862686568081E-21" />
+      <entry key="S60" value="8.283032467984223E-11" />
+      <entry key="M2" value="9.10111667213657E-6" />
+      <entry key="M5" value="0.009630256901720107" />
+      <entry key="M10" value="0.09813387234650484" />
+      <entry key="M15" value="0.2127547626951995" />
+      <entry key="M30" value="0.46125346903324166" />
+      <entry key="H1" value="0.67915643929307" />
+      <entry key="H2" value="0.8241094825889762" />
+      <entry key="H4" value="0.907804760170917" />
+      <entry key="D1" value="0.9840082568179608" />
+      <entry key="W1" value="0.9976996511683385" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9075191553228854" />
+      <entry key="MS500" value="0.9895344070268999" />
+      <entry key="S2" value="1.5058666537001206" />
+      <entry key="S5" value="2.155849145362745" />
+      <entry key="S10" value="2.5205811946395515" />
+      <entry key="S30" value="2.825418110869105" />
+      <entry key="S60" value="2.910718450042637" />
+      <entry key="M2" value="2.9550379743373383" />
+      <entry key="M5" value="3.0893027710853342" />
+      <entry key="M10" value="4.172575282227924" />
+      <entry key="M15" value="5.845410659280459" />
+      <entry key="M30" value="10.301218229685137" />
+      <entry key="H1" value="14.982823394436481" />
+      <entry key="H2" value="18.44834978165572" />
+      <entry key="H4" value="20.56826612787663" />
+      <entry key="D1" value="22.571091805312324" />
+      <entry key="W1" value="22.938121410710036" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 0,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3GaIluZmAEjFZQa1CMpbkMeHH86" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "D:/008_IsovistPlugin",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-50341a9f1f9c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.26222.68" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0a7a50f1-2625-473d-9e0a-af349dfc071a" name="Changes" comment="" />
+      <created>1784203407175</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1784203407175</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

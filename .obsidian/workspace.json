@@ -1,0 +1,221 @@
+{
+  "main": {
+    "id": "95c94951688ca19d",
+    "type": "split",
+    "children": [
+      {
+        "id": "f221d523dd17f378",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "330f2322940e7d4c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "doc/09-AIC-Paper-Method-Map.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "09-AIC-Paper-Method-Map"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "206285285162f089",
+    "type": "split",
+    "children": [
+      {
+        "id": "d80ebbb384aa1b87",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d4b6f5453182dc14",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "b6940abf49c9c3e5",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "db8ae6ee0f021517",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "82ce1c097a036b1d",
+    "type": "split",
+    "children": [
+      {
+        "id": "7e0bc04b5f746c46",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b7a54a296e9e8d07",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "doc/02-Isovist-2D.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for 02-Isovist-2D"
+            }
+          },
+          {
+            "id": "25f90d99770013f3",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "doc/02-Isovist-2D.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from 02-Isovist-2D"
+            }
+          },
+          {
+            "id": "19fc36eeb87d7003",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "343480114b4bd5e5",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "a71a8babd3431801",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "doc/02-Isovist-2D.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of 02-Isovist-2D"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "330f2322940e7d4c",
+  "lastOpenFiles": [
+    "doc/05-Isovist-3D-Spherical-Mask.md",
+    "doc/09-AIC-Paper-Method-Map.md",
+    "doc/08-Method-Comparison-and-Validation.md",
+    "doc/07-Visibility-Graph.md",
+    "doc/06-Data-Contracts-and-Unpack.md",
+    "doc/04-Isovist-3D-Mesh-Raycast.md",
+    "doc/03-Isovist-2.5D-Viewshed.md",
+    "doc/02-Isovist-2D.md",
+    "doc/01-Isovist-1D.md",
+    "doc/rewrite-09-AIC-Paper-Method-Map.md",
+    "doc/rewrite-08-Method-Comparison-and-Validation.md",
+    "doc/rewrite-07-Visibility-Graph.md",
+    "doc/rewrite-06-Data-Contracts-and-Unpack.md",
+    "doc/rewrite-05-Isovist-3D-Spherical-Mask.md",
+    "doc/rewrite-04-Isovist-3D-Mesh-Raycast.md",
+    "doc/rewrite-03-Isovist-2.5D-Viewshed.md",
+    "doc/rewrite-02-Isovist-2D.md",
+    "doc/rewrite-01-Isovist-1D.md",
+    "doc/rewrite-00-Isovist-Plugin-Index.md",
+    "doc/00-Isovist-Plugin-Index.md",
+    "doc/Isovist1D.md",
+    "coding/unpack_mask_data.py",
+    "coding/scr/__pycache__/rhino_isovist_3d_spherical_mask.cpython-39.pyc",
+    "coding/isovist_3d_spherical_mask.py",
+    "coding/scr/rhino_isovist_3d_spherical_mask.py",
+    "coding/scr/__pycache__/rhino_isovist_3d_mesh.cpython-39.pyc",
+    "coding/isovist_3d_mesh.py",
+    "coding/scr/rhino_isovist_3d_mesh.py",
+    "coding/scr/__pycache__/rhino_isovist_3d.cpython-39.pyc",
+    "isovist_plugin/README.md",
+    "isovist_plugin",
+    "coding/scr/__pycache__/rhino_intersection_data.cpython-39.pyc"
+  ]
+}
