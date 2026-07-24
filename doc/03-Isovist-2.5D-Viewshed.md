@@ -7,8 +7,14 @@ language: en
 implementation: Coding/scr/rhino_isovist_2_5d.py
 ---
 
-# 2.5D Isovist Viewshed
-
+# 2.5D Isovist ~~Viewshed~~(viewshed is not 2.5 Isovist)*
+##### **Viewshed Analysis:**
+Viewshed analysis is a method of assessing the visibility of a building or
+landscape from different viewpoints and angles. Viewshed analysis involves using geographic information system (GIS) software to create a digital model of the urban environment surrounding the heritage building. [1]
+There are three colour symbols mapped on the exterior surface of the building, which symbolize the level of visibility of the building. The red colour represents the part of the building that cannot be seen; the green colour represents the part that can be seen, while the yellow colour represents the part of the building that can be seen from various observation paths from various street corridors.[1]
+![[viewshed.jpg]]
+##### **2.5D Isovist:**[2]
+![[2.5D.jpg]]
 ## Computational scope
 
 The method computes visibility over a height field, retaining only the highest elevation at each `(x, y)`. It is suitable for terrains and single-valued upper surfaces but cannot represent stacked floors, underpasses, caves, or visibility beneath overhangs. Those cases require [[04-Isovist-3D-Mesh-Raycast]].
@@ -50,6 +56,8 @@ For `A` azimuths, `R` radial samples, and `O` objects, approximately `A × R × 
 - Haverkort et al., terrain visibility algorithms: [https://arxiv.org/abs/1810.01946](https://arxiv.org/abs/1810.01946)
 - [`Intersection.MeshRay`](https://developer.rhino3d.com/api/rhinocommon/rhino.geometry.intersect.intersection/meshray)
 - [RhinoCommon Intersection API](https://developer.rhino3d.com/api/rhinocommon/rhino.geometry.intersect.intersection)
+- [1]Santosa, Herry,Yudono, Adipandang, Sutikno, Fauzul Rizal, Adhitama, Muhammad Satya, Tolle, Herman,Zuliana, Eni: DOI:10.14246/irspsd.11.4_71
+- [2]Junjun Yin and James D. Carswell: - DOI: [10.3390/ijgi2010135](https://doi.org/10.3390/ijgi2010135?urlappend=%3Futm_source%3Dresearchgate.net%26utm_medium%3Darticle)
 
 [[02-Isovist-2D]] · [[00-Isovist-Plugin-Index]] · [[04-Isovist-3D-Mesh-Raycast]]
 

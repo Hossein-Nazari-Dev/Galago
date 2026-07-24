@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "doc/02-Isovist-2D.md",
+                "file": "doc/03-Isovist-2.5D-Viewshed.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02-Isovist-2D"
+              "title": "03-Isovist-2.5D-Viewshed"
             }
           }
         ]
@@ -185,17 +185,20 @@
   },
   "active": "330f2322940e7d4c",
   "lastOpenFiles": [
-    "doc/01-Isovist-1D.md",
     "doc/02-Isovist-2D.md",
+    "doc/03-Isovist-2.5D-Viewshed.md",
+    "doc/04-Isovist-3D-Mesh-Raycast.md",
+    "doc/05-Isovist-3D-Spherical-Mask.md",
+    "Untitled",
+    "2.5D.jpg",
+    "viewshed.jpg",
+    "doc/01-Isovist-1D.md",
     "doc/00-Isovist-Plugin-Index.md",
     "EPB-2023-0294.R3_Proof_hi.pdf",
     "doc/09-AIC-Paper-Method-Map.md",
-    "doc/05-Isovist-3D-Spherical-Mask.md",
     "doc/08-Method-Comparison-and-Validation.md",
     "doc/07-Visibility-Graph.md",
     "doc/06-Data-Contracts-and-Unpack.md",
-    "doc/04-Isovist-3D-Mesh-Raycast.md",
-    "doc/03-Isovist-2.5D-Viewshed.md",
     "doc/rewrite-09-AIC-Paper-Method-Map.md",
     "doc/rewrite-08-Method-Comparison-and-Validation.md",
     "doc/rewrite-07-Visibility-Graph.md",
@@ -215,7 +218,6 @@
     "coding/isovist_3d_mesh.py",
     "coding/scr/rhino_isovist_3d_mesh.py",
     "coding/scr/__pycache__/rhino_isovist_3d.cpython-39.pyc",
-    "isovist_plugin/README.md",
-    "isovist_plugin"
+    "isovist_plugin/README.md"
   ]
 }
