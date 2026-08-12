@@ -8,14 +8,16 @@ language: en
 
 # Method Comparison and Validation Protocol
 
+
+![[visibility methods.jpg]]
 ## Operational comparison
 
-| Property | 1D | 2D | 2.5D | 3D Mesh | Spherical Mask |
-|---|---|---|---|---|---|
-| Directional domain | One ray | Horizontal | Horizontal terrain profiles | Spherical | Spherical angular mask |
-| Representation | Line | Polyline | Samples and meshes | Boundary mesh | NURBS patches |
-| Principal approximation | Intersection tolerance | Angular sampling | Height field and polar sampling | Spherical sampling | Silhouette topology and patch classification |
-| Primary measures | Distance | Area, perimeter | Sample visibility ratio | Volume, surface area | Angular patch geometry |
+| Property                | 1D                     | 2D               | 2.5D                            | 3D Mesh              | Spherical Mask                               |
+| ----------------------- | ---------------------- | ---------------- | ------------------------------- | -------------------- | -------------------------------------------- |
+| Directional domain      | One ray                | Horizontal       | Horizontal terrain profiles     | Spherical            | Spherical angular mask                       |
+| Representation          | Line                   | Polyline         | Samples and meshes              | Boundary mesh        | NURBS patches                                |
+| Principal approximation | Intersection tolerance | Angular sampling | Height field and polar sampling | Spherical sampling   | Silhouette topology and patch classification |
+| Primary measures        | Distance               | Area, perimeter  | Sample visibility ratio         | Volume, surface area | Angular patch geometry                       |
 
 ## Benchmark scenes
 
@@ -50,6 +52,8 @@ Every reported result must state Rhino/Grasshopper versions, model units and tol
 - Benedikt (1979): [https://doi.org/10.1068/b060047](https://doi.org/10.1068/b060047)
 - Krukar et al. (2021): [https://doi.org/10.1177/2399808320974533](https://doi.org/10.1177/2399808320974533)
 - *Automation in Construction* [Guide for Authors](https://www.sciencedirect.com/journal/automation-in-construction/publish/guide-for-authors)
+- Zhiqiang.et al (2023): A Survey of the Landscape Visibility Analysis Tools and Technical Improvements: 10.3390/ijerph20031788
+
 
 [[00-Isovist-Plugin-Index]] · [[09-AIC-Paper-Method-Map]]
 

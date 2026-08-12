@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "doc/07-Visibility-Graph.md",
+                "file": "doc/08-Method-Comparison-and-Validation.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "07-Visibility-Graph"
+              "title": "08-Method-Comparison-and-Validation"
             }
           }
         ]
@@ -158,7 +158,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "doc/07-Visibility-Graph.md",
+                "file": "doc/08-Method-Comparison-and-Validation.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -187,6 +187,8 @@
   },
   "active": "f8df99eb4392613e",
   "lastOpenFiles": [
+    "visibility methods.jpg",
+    "doc/07-Visibility-Graph.md",
     "3d visibility.jpg",
     "visibilty graph heat map.jpg",
     "visibilty graph 2.jpg",
@@ -197,7 +199,6 @@
     "doc/03-Isovist-2.5D-Viewshed.md",
     "doc/02-Isovist-2D.md",
     "doc/01-Isovist-1D.md",
-    "doc/07-Visibility-Graph.md",
     "doc/08-Method-Comparison-and-Validation.md",
     "doc/06-Data-Contracts-and-Unpack.md",
     "doc/05-Isovist-3D-Spherical-Mask.md",
