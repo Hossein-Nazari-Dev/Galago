@@ -13,7 +13,7 @@ language: en
 implementation: Coding/scr/rhino_isovist_1d.py
 ---
 
-# One-Dimensional Isovist(Line of sight)
+# ~~One-Dimensional Isovist~~(Line of sight)
 
 ## Objective
 
