@@ -11,6 +11,23 @@
             "id": "f8df99eb4392613e",
             "type": "leaf",
             "state": {
+              "type": "canvas",
+              "state": {
+                "file": "doc/10- Components.canvas",
+                "viewState": {
+                  "x": -42.843362388451965,
+                  "y": -133.56139981998746,
+                  "zoom": -2
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "10- Components"
+            }
+          },
+          {
+            "id": "a3fdd594e8f2af9f",
+            "type": "leaf",
+            "state": {
               "type": "markdown",
               "state": {
                 "file": "doc/08-Method-Comparison-and-Validation.md",
@@ -158,7 +175,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "doc/08-Method-Comparison-and-Validation.md",
+                "file": "doc/10- Component.canvas",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -172,7 +189,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 200,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -187,27 +205,29 @@
   },
   "active": "f8df99eb4392613e",
   "lastOpenFiles": [
+    "doc/09-AIC-Paper-Method-Map.md",
+    "doc/08-Method-Comparison-and-Validation.md",
+    "doc/10- Components.canvas",
+    "doc/10- Components.md",
+    "Untitled",
+    "doc/00-Isovist-Plugin-Index.md",
+    "visibilty graph heat map.jpg",
+    "Krukar et al. - 2020 - Embodied 3D isovists A method to model the visual perception of space.pdf",
+    "viewshed.jpg",
+    "visibilty graph 1.jpg",
+    "visibilty graph 2.jpg",
+    "2.5D.jpg",
+    "doc/03-Isovist-2.5D-Viewshed.md",
+    "doc/02-Isovist-2D.md",
     "visibility methods.jpg",
     "doc/07-Visibility-Graph.md",
     "3d visibility.jpg",
-    "visibilty graph heat map.jpg",
-    "visibilty graph 2.jpg",
-    "visibilty graph 1.jpg",
     "visibilty graph.jpg",
     "Capture1.jpg",
     "doc/04-Isovist-3D-Mesh-Raycast.md",
-    "doc/03-Isovist-2.5D-Viewshed.md",
-    "doc/02-Isovist-2D.md",
     "doc/01-Isovist-1D.md",
-    "doc/08-Method-Comparison-and-Validation.md",
     "doc/06-Data-Contracts-and-Unpack.md",
     "doc/05-Isovist-3D-Spherical-Mask.md",
-    "2.5D.jpg",
-    "viewshed.jpg",
-    "doc/09-AIC-Paper-Method-Map.md",
-    "Untitled",
-    "Untitled.md",
-    "doc/00-Isovist-Plugin-Index.md",
     "EPB-2023-0294.R3_Proof_hi.pdf",
     "doc/rewrite-09-AIC-Paper-Method-Map.md",
     "doc/rewrite-08-Method-Comparison-and-Validation.md",
@@ -227,7 +247,6 @@
     "coding/scr/__pycache__/rhino_isovist_3d_mesh.cpython-39.pyc",
     "coding/isovist_3d_mesh.py",
     "coding/scr/rhino_isovist_3d_mesh.py",
-    "coding/scr/__pycache__/rhino_isovist_3d.cpython-39.pyc",
     "isovist_plugin/README.md"
   ]
 }
