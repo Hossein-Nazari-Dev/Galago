@@ -1,123 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="AutoImportSettings">
-    <option name="autoReloadType" value="SELECTIVE" />
+    <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0a7a50f1-2625-473d-9e0a-af349dfc071a" name="Changes" comment="" />
+    <list default="true" id="ec54a4e9-e909-496f-99c9-e8398ca1c76c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/building_obstacle.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/environment.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/fov1d.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/fov2d.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/obstacle.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/tree_obstacle.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/008_IsovistPlugin.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.obsidian/core-plugins.json" beforeDir="false" afterPath="$PROJECT_DIR$/.obsidian/core-plugins.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.obsidian/workspace.json" beforeDir="false" afterPath="$PROJECT_DIR$/.obsidian/workspace.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/2.5D.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3d graph/Book1.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3d graph/Figure6-3D- VGA.gh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3d graph/senario0.3dm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3d graph/senario0.3dmbak" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3d visibility.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Capture1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/EPB-2023-0294.R3_Proof_hi.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Krukar et al. - 2020 - Embodied 3D isovists A method to model the visual perception of space.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Krukar, Schultz, Bhatt - 2017 - Towards Embodied 3D Isovists.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/inspect_sources.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/isovist.gh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/isovist_1d.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/isovist_2_5d.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/isovist_2d.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/isovist_3d_mesh.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/isovist_3d_spherical_mask.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/make_pdf_contact_sheets.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/graph.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/metrics.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_intersection_data.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_1d.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_2_5d.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_2d.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_3d_mesh.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_3d_spherical_mask.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/scr/test_core.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/unpack_isovist_intersections.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/unpack_mask_data.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/coding/unpack_viewshed_data.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/00-Isovist-Plugin-Index.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/01-Isovist-1D.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/02-Isovist-2D.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/03-Isovist-2.5D-Viewshed.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/04-Isovist-3D-Mesh-Raycast.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/05-Isovist-3D-Spherical-Mask.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/06-Data-Contracts-and-Unpack.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/07-Visibility-Graph.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/08-Method-Comparison-and-Validation.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/09-AIC-Paper-Method-Map.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/Book1.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/Datas.xlsx" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/Figure7-(D)-horizontal pyramid.gh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/horizontal pyramid.3dm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/horizontal pyramid.3dmbak" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vertical pyramyds/vertical pyramyds/Figure7-(A)- verticaln pyramid.gh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vertical pyramyds/vertical pyramyds/embodied isovist.3dm" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vertical pyramyds/vertical pyramyds/embodied isovist.3dmbak" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/viewshed.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/visibility methods.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/visibilty graph 1.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/visibilty graph 2.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/visibilty graph heat map.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/visibilty graph.jpg" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="18" />
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/isovist_plugin" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="McpProjectServerCommands">
-    <commands />
-    <urls />
+  <component name="NexoRhino">
+    <option name="enabled" value="true" />
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000113998" />
-      <entry key="MS500" value="1.0112675049474724" />
-      <entry key="S2" value="1.5479132869508208" />
-      <entry key="S5" value="2.1915199598485895" />
-      <entry key="S10" value="2.5437089568923663" />
-      <entry key="S30" value="2.834601536730256" />
-      <entry key="S60" value="2.915516384601976" />
-      <entry key="M2" value="2.957481499547696" />
-      <entry key="M5" value="3.080806617928869" />
-      <entry key="M10" value="4.075726338845957" />
-      <entry key="M15" value="5.634206166426077" />
-      <entry key="M30" value="9.8415935047883" />
-      <entry key="H1" value="14.304901773668806" />
-      <entry key="H2" value="17.62500790274297" />
-      <entry key="H4" value="19.66089027443915" />
-      <entry key="D1" value="21.58716205471737" />
-      <entry key="W1" value="21.940433157443763" />
+      <entry key="MS100" value="1.0002107981344561" />
+      <entry key="MS500" value="1.4294683356185938" />
+      <entry key="S2" value="4.2562695195208935" />
+      <entry key="S5" value="6.83089286947053" />
+      <entry key="S10" value="8.211409082952706" />
+      <entry key="S30" value="9.350962203743752" />
+      <entry key="S60" value="9.668340835258151" />
+      <entry key="M2" value="9.832491814006806" />
+      <entry key="M5" value="10.036327762317596" />
+      <entry key="M10" value="11.00170750127242" />
+      <entry key="M15" value="12.975151343343628" />
+      <entry key="M30" value="29.156270525831797" />
+      <entry key="H1" value="79.44763615308594" />
+      <entry key="H2" value="150.5543805388307" />
+      <entry key="H4" value="212.2672337807706" />
+      <entry key="D1" value="285.3325514802262" />
+      <entry key="W1" value="300.4053552845221" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.513022339755821E-303" />
-      <entry key="S5" value="1.0429713161787387E-121" />
-      <entry key="S10" value="3.229506643713152E-61" />
-      <entry key="S30" value="6.860862686568081E-21" />
-      <entry key="S60" value="8.283032467984223E-11" />
-      <entry key="M2" value="9.10111667213657E-6" />
-      <entry key="M5" value="0.009630256901720107" />
-      <entry key="M10" value="0.09813387234650484" />
-      <entry key="M15" value="0.2127547626951995" />
-      <entry key="M30" value="0.46125346903324166" />
-      <entry key="H1" value="0.67915643929307" />
-      <entry key="H2" value="0.8241094825889762" />
-      <entry key="H4" value="0.907804760170917" />
-      <entry key="D1" value="0.9840082568179608" />
-      <entry key="W1" value="0.9976996511683385" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="2.089418071434321E-229" />
+      <entry key="S30" value="7.703502292572888E-77" />
+      <entry key="S60" value="1.2070355138513344E-38" />
+      <entry key="M2" value="1.6442265653071886E-19" />
+      <entry key="M5" value="5.782793864487603E-8" />
+      <entry key="M10" value="5.168221780831989E-4" />
+      <entry key="M15" value="0.012095952302375016" />
+      <entry key="M30" value="0.312561173890874" />
+      <entry key="H1" value="1.655034540265963" />
+      <entry key="H2" value="3.8470023917464276" />
+      <entry key="H4" value="5.879481098249794" />
+      <entry key="D1" value="8.382589971826615" />
+      <entry key="W1" value="8.909066139227692" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9075191553228854" />
-      <entry key="MS500" value="0.9895344070268999" />
-      <entry key="S2" value="1.5058666537001206" />
-      <entry key="S5" value="2.155849145362745" />
-      <entry key="S10" value="2.5205811946395515" />
-      <entry key="S30" value="2.825418110869105" />
-      <entry key="S60" value="2.910718450042637" />
-      <entry key="M2" value="2.9550379743373383" />
-      <entry key="M5" value="3.0893027710853342" />
-      <entry key="M10" value="4.172575282227924" />
-      <entry key="M15" value="5.845410659280459" />
-      <entry key="M30" value="10.301218229685137" />
-      <entry key="H1" value="14.982823394436481" />
-      <entry key="H2" value="18.44834978165572" />
-      <entry key="H4" value="20.56826612787663" />
-      <entry key="D1" value="22.571091805312324" />
-      <entry key="W1" value="22.938121410710036" />
+      <entry key="MS100" value="0.9461156077239941" />
+      <entry key="MS500" value="1.2872232788115923" />
+      <entry key="S2" value="3.9625672844015933" />
+      <entry key="S5" value="6.625666613188065" />
+      <entry key="S10" value="8.086240109485242" />
+      <entry key="S30" value="9.303158544143994" />
+      <entry key="S60" value="9.643601001222027" />
+      <entry key="M2" value="9.819905808623673" />
+      <entry key="M5" value="10.031165777303878" />
+      <entry key="M10" value="10.999273613165904" />
+      <entry key="M15" value="12.984659612030178" />
+      <entry key="M30" value="29.464478794981822" />
+      <entry key="H1" value="81.0955525323122" />
+      <entry key="H2" value="154.39431655841864" />
+      <entry key="H4" value="218.14166105629485" />
+      <entry key="D1" value="293.71399950699475" />
+      <entry key="W1" value="309.3142494662858" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 0,
-  "fromUser": false
-}]]></component>
-  <component name="ProjectId" id="3GaIluZmAEjFZQa1CMpbkMeHH86" />
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3JSqvrnAYqNZ9BkmgWtIuS5AwZi" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "D:/008_IsovistPlugin",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Hossein/Documents/GitHub/IsovistPlugin&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-50341a9f1f9c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.26222.68" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-PY-262.10968.92" />
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
       </set>
     </attachedChunks>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="0a7a50f1-2625-473d-9e0a-af349dfc071a" name="Changes" comment="" />
-      <created>1784203407175</created>
+      <changelist id="ec54a4e9-e909-496f-99c9-e8398ca1c76c" name="Changes" comment="" />
+      <created>1789665053940</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1784203407175</updated>
+      <updated>1789665053940</updated>
+      <workItem from="1789665054951" duration="2442000" />
+      <workItem from="1789673077887" duration="1691000" />
+      <workItem from="1789733631852" duration="5145000" />
+      <workItem from="1789801111016" duration="62000" />
+      <workItem from="1790595089933" duration="3409000" />
+      <workItem from="1790598713316" duration="1528000" />
     </task>
     <servers />
   </component>

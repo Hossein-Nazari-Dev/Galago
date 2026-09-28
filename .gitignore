@@ -1,2 +1,16 @@
-coding/isovist.gh
-.obsidian/workspace.json
+# Local editor state
+.obsidian/workspace*.json
+.obsidian/cache/
+.trash/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Generated files when development resumes
+__pycache__/
+*.py[cod]
+bin/
+obj/
+artifacts/
+*.3dmbak
