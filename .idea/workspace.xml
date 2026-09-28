@@ -4,78 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ec54a4e9-e909-496f-99c9-e8398ca1c76c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/beta-version-development/python/building_obstacle.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beta-version-development/python/environment.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beta-version-development/python/fov1d.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beta-version-development/python/fov2d.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beta-version-development/python/obstacle.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/beta-version-development/python/tree_obstacle.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/008_IsovistPlugin.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.obsidian/core-plugins.json" beforeDir="false" afterPath="$PROJECT_DIR$/.obsidian/core-plugins.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.obsidian/workspace.json" beforeDir="false" afterPath="$PROJECT_DIR$/.obsidian/workspace.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/2.5D.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/3d graph/Book1.xlsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/3d graph/Figure6-3D- VGA.gh" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/3d graph/senario0.3dm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/3d graph/senario0.3dmbak" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/3d visibility.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Capture1.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/EPB-2023-0294.R3_Proof_hi.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Krukar et al. - 2020 - Embodied 3D isovists A method to model the visual perception of space.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Krukar, Schultz, Bhatt - 2017 - Towards Embodied 3D Isovists.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/inspect_sources.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/isovist.gh" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/isovist_1d.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/isovist_2_5d.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/isovist_2d.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/isovist_3d_mesh.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/isovist_3d_spherical_mask.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/make_pdf_contact_sheets.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/__init__.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/graph.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/metrics.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/models.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_intersection_data.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_1d.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_2_5d.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_2d.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_3d_mesh.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/rhino_isovist_3d_spherical_mask.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/scr/test_core.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/unpack_isovist_intersections.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/unpack_mask_data.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/coding/unpack_viewshed_data.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/00-Isovist-Plugin-Index.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/01-Isovist-1D.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/02-Isovist-2D.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/03-Isovist-2.5D-Viewshed.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/04-Isovist-3D-Mesh-Raycast.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/05-Isovist-3D-Spherical-Mask.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/06-Data-Contracts-and-Unpack.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/07-Visibility-Graph.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/08-Method-Comparison-and-Validation.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/doc/09-AIC-Paper-Method-Map.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/Book1.xlsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/Datas.xlsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/Figure7-(D)-horizontal pyramid.gh" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/horizontal pyramid.3dm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/horizontal pyramids/horizontal pyramids/horizontal pyramid.3dmbak" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/vertical pyramyds/vertical pyramyds/Figure7-(A)- verticaln pyramid.gh" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/vertical pyramyds/vertical pyramyds/embodied isovist.3dm" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/vertical pyramyds/vertical pyramyds/embodied isovist.3dmbak" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/viewshed.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/visibility methods.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/visibilty graph 1.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/visibilty graph 2.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/visibilty graph heat map.jpg" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/visibilty graph.jpg" beforeDir="false" />
-    </list>
+    <list default="true" id="ec54a4e9-e909-496f-99c9-e8398ca1c76c" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -205,7 +134,7 @@
       <workItem from="1789733631852" duration="5145000" />
       <workItem from="1789801111016" duration="62000" />
       <workItem from="1790595089933" duration="3409000" />
-      <workItem from="1790598713316" duration="1528000" />
+      <workItem from="1790598713316" duration="2326000" />
     </task>
     <servers />
   </component>
