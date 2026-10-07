@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Rhino8SystemDir>C:\Program Files\Rhino 8\System\netcore</Rhino8SystemDir>
+    <Rhino8GrasshopperDir>C:\Program Files\Rhino 8\Plug-ins\Grasshopper</Rhino8GrasshopperDir>
+  </PropertyGroup>
+</Project>

@@ -2,7 +2,7 @@
 title: "00 — Start"
 order: 0
 status: draft
-updated: 2026-09-13
+updated: 2026-10-07
 tags: [visibility, planning]
 ---
 
@@ -10,9 +10,10 @@ tags: [visibility, planning]
 
 ## Purpose
 
-This is the entry point for a fresh, documentation-first project. **No executable
-implementation exists in this repository.** Previous test results do not validate
-the new design.
+This is the documentation entry point for the Isovist plugin. The project is no
+longer documentation-only: a Python/GhPython beta exists in
+`beta-version-development/python/` and is being used to stabilize the contract
+before the C# plugin implementation.
 
 ## Reading order
 
@@ -29,9 +30,10 @@ the new design.
 | [09 — Roadmap](09-Roadmap.md) | What is the next task? |
 | [10 — References](10-References.md) | What supports the methods? |
 | [11 — Beta Scope](11-Beta.md) | What is the first usable beta? |
+| [12 — Research Plan](12-Research-Plan.md) | What capabilities and evidence are needed for a paper? |
 
-For planning, read **11 → 01 → 02 → 09**. For implementation, read the beta
-scope first, then the component's method document, then **07 → 08**.
+For current implementation work, read **map.md → 11 → TESTING.md** first. For
+broader planning, read **11 → 01 → 02 → 09**.
 
 ## Documentation rules
 
@@ -39,6 +41,8 @@ scope first, then the component's method document, then **07 → 08**.
 - Use stable component IDs **C01–C46** and reference IDs **R01–R20**.
 - A component family may contain several modes or outputs; these are not separate installed tools.
 - Distinguish proposed methods, implementation, and validated results.
-- Python methods will be standalone files; C# will use Core/Wrapper separation.
+- Python beta files may share small local modules when that keeps the Grasshopper
+  workflow simpler.
+- C# will use Core/Wrapper separation.
 
 Next: [01 — Product](01-Product.md).

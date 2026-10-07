@@ -3,32 +3,7 @@ import obstacle
 
 importlib.reload(obstacle)
 
-from obstacle import Obstacle
-
-
-class TreeObstacle(Obstacle):
-
-    id_prefix = "tree"
-
-
-    @property
-    def obstacle_type(self):
-        return "tree"
-
-
-    def __repr__(self):
-
-        return (
-            "TreeObstacle("
-            "id={!r}, "
-            "type={!r}, "
-            "geometry={}"
-            ")"
-        ).format(
-            self.obstacle_id,
-            self.obstacle_type,
-            type(self.geometry).__name__
-        )
+from obstacle import TreeObstacle
 
 
 if __name__ == "__main__":

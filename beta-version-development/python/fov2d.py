@@ -17,19 +17,19 @@ class FOV2D:
         self.depth = float(depth)
 
         # Validate angle
-        if self.angle <= 0 or self.angle > 360:
+        if not math.isfinite(self.angle) or self.angle <= 0 or self.angle > 360:
             raise ValueError(
                 "angle must be between 0 and 360 degrees"
             )
 
         # Validate resolution
-        if self.resolution <= 0:
+        if not math.isfinite(self.resolution) or self.resolution <= 0:
             raise ValueError(
                 "resolution must be greater than 0"
             )
 
         # Validate depth
-        if self.depth <= 0:
+        if not math.isfinite(self.depth) or self.depth <= 0:
             raise ValueError(
                 "depth must be greater than 0"
             )
@@ -71,11 +71,9 @@ class FOV2D:
 
     @property
     def segment_count(self):
-        return int(
-            math.ceil(
-                self.angle / self.resolution
-            )
-        )
+        # Keep every angular step below 180 degrees so the polygon is usable.
+        minimum = int(math.floor(self.angle / 180.0)) + 1
+        return max(minimum, int(math.ceil(self.angle / self.resolution)))
 
 
     @property
@@ -259,7 +257,7 @@ class FOV2D:
 
 if __name__ == "__main__":
     # Inputs: angle, resolution, depth, direction
-    fov2d = FOV2D(
+    fov2 = FOV2D(
         angle,
         resolution,
         depth,
@@ -267,4 +265,4 @@ if __name__ == "__main__":
     )
 
     # Outputs
-    out = fov2d
+    out = fov2

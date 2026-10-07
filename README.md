@@ -1,17 +1,23 @@
-# Spatial Visibility Toolkit
+# Isovist Plugin
 
-A documentation-first plan for a Rhino/Grasshopper spatial visibility plugin.
-**Status: design only.** Previous code, builds, tests, and executable examples have
-been removed. All components below are planned, not implemented.
+Rhino/Grasshopper spatial visibility plugin under beta development.
 
-## Start here
+Current work is focused on a small Python/GhPython beta for horizontal 2D
+isovist analysis. The Python beta is the contract and testing ground before the
+C# Core/Wrapper plugin is built.
 
-- [00 — Start](docs/00-Start.md): reading guide
-- [11 — Beta Scope](docs/11-Beta.md): first usable beta
-- [02 — Components](docs/02-Components.md): tool catalog
-- [09 — Roadmap](docs/09-Roadmap.md): development order
+## Start Here
 
-The numbered documents are stored directly in `docs/`. Research PDFs and
-images are kept in `docs/references/` and `docs/images/`.
+- [map.md](map.md): current implementation map and next work.
+- [docs/00-Start.md](docs/00-Start.md): documentation reading guide.
+- [docs/11-Beta.md](docs/11-Beta.md): beta scope.
+- [beta-version-development/python/TESTING.md](beta-version-development/python/TESTING.md): Python/GH test checklist.
 
-For Obsidian, open the repository root as a vault and start with `docs/00-Start.md`.
+## Current Status
+
+- Python beta exists in `beta-version-development/python/`.
+- Standalone logic regression checks exist in `test_regressions.py`.
+- Grasshopper acceptance testing is still required.
+- C# plugin implementation has not started.
+
+Research references and images live under `docs/references/` and `docs/images/`.

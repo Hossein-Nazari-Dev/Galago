@@ -2,7 +2,7 @@
 title: "08 — Validation"
 order: 8
 status: draft
-updated: 2026-09-13
+updated: 2026-10-07
 tags: [visibility, planning]
 ---
 
@@ -28,6 +28,7 @@ implementation have run.** The cases below are future specifications.
 | T03 | Target before/on/behind obstacle | Correct endpoint and blocking policy |
 | T04 | Free-space 2D polygon | Analytical area for N rays and radius R |
 | T05 | Limited FOV | Correct angular endpoints and artificial caps |
+| T05-B | Coarse obstacle boundary | Local refinement inserts visible corners and curved samples |
 | T06 | Closed 10×10×3 room | Volume converges to 300 with valid topology |
 | T07 | Trimmed opening and mesh equivalent | Method/resolution differences are measured |
 | T08 | Flat terrain, ridge, hole | Visible, hidden, and NoData remain distinct |
@@ -64,6 +65,45 @@ Each component needs a fixed contract, an analytical case, meaningful edge cases
 Rhino geometry checks where relevant, and a new reproducible GH example. Record
 actual outcomes in the corresponding [roadmap task](09-Roadmap.md). Old fixtures
 and results are not available as evidence for the new implementation.
+
+## Tool Comparison Protocol
+
+Use this section when comparing the beta solver with native Grasshopper isovist
+components or other visibility tools. The goal is not to claim superiority by
+inspection, but to measure where boundary reconstruction changes the result.
+
+Minimum comparison setup:
+
+- Same observer, FOV angle, range, and global ray resolution.
+- Same obstacle geometry and model units.
+- Same tolerance or documented tolerance mismatch.
+- Same preview style disabled or separated from analytical geometry.
+- Record whether each tool uses raw endpoint joining, clipping, adaptive
+  refinement, or another boundary construction method.
+
+Recommended benchmark scenes:
+
+- Free circle: validates ray ordering and free-space polygon area.
+- Single rectangular obstacle: tests hit/miss transition and corner snapping.
+- Two separated rectangular obstacles: tests inner corners and occlusion gaps.
+- Circular obstacle: tests local refinement against curved boundaries.
+- Thin wall/opening: tests whether narrow geometry falls between rays.
+- Rotated obstacle: tests that world-axis bounding boxes are not used as hits.
+
+Suggested measurements:
+
+- Area and perimeter error against a high-resolution or analytical reference.
+- Maximum boundary deviation from reference curves.
+- Count of boundary segments crossing obstacle interiors.
+- Number of inserted local samples.
+- Solve time and refinement time.
+- Failure or warning states.
+
+Claims for a paper should distinguish:
+
+- **Implemented:** local refinement exists in the beta solver.
+- **Measured:** only after benchmark results are recorded.
+- **Validated:** only after thresholds and repeated test scenes are documented.
 
 ## References
 

@@ -2,7 +2,7 @@
 title: "09 — Roadmap"
 order: 9
 status: draft
-updated: 2026-09-13
+updated: 2026-10-07
 tags: [visibility, planning]
 ---
 
@@ -10,9 +10,10 @@ tags: [visibility, planning]
 
 ## Purpose and rules
 
-The only development tracker. **Current state: documentation design; coding has
-not started.** Complete one small component/mode through implementation and tests
-before expanding it. Check a task only after code, acceptance tests, and docs are complete.
+The only long-range development tracker. Current day-to-day implementation state
+lives in [../map.md](../map.md). Complete one small component/mode through
+implementation and tests before expanding it. Check a task only after code,
+acceptance tests, and docs are complete.
 
 Use standalone Python first for method review, then C# Core/Wrapper. Pure GH/UI
 tools may mark Python as N/A with a reason.
@@ -21,8 +22,8 @@ tools may mark Python as N/A with a reason.
 
 | Decision | Status |
 |---|---|
-| Remove previous code/tests/builds/examples without an archive | Approved reset |
-| Flat numbered documentation; Python standalone; C# Core/Wrapper | Design baseline |
+| Focus beta on Rhino.Geometry Python first, then C# Core/Wrapper | Active |
+| Flat numbered documentation plus `map.md` for current implementation | Active |
 | Beta scope document | Added in [11 — Beta Scope](11-Beta.md) |
 | Final brand | Open; working name: Spatial Visibility Toolkit |
 | Mesh engine with separate direct-Brep mode | Proposed; confirm before C13 |
@@ -37,19 +38,34 @@ tools may mark Python as N/A with a reason.
 - [ ] Define origin/target hits, ties, and empty Scene behavior.
 - [ ] Select the initial Result fields from [07](07-Architecture.md).
 - [ ] Specify T01/T02/T03/T16 thresholds before implementation.
-- [ ] Create `beta-version-development/python/` and `beta-version-development/plugin-csharp/`.
+- [x] Create `beta-version-development/python/`.
+- [ ] Create `beta-version-development/plugin-csharp/` after Python beta contract stabilizes.
 
 ## Stage 1 — Complete 2D workflow
 
-- [ ] C01 Point Observer → C05 Settings → C02 Environment → C42 Validate Inputs.
-- [ ] C13 Line of Sight: direction first, then segment.
-- [ ] C33 Inspect and C34 Unpack: ray/hit contract first.
-- [ ] C14 Isovist 2D → C20 basic area/perimeter/radial statistics.
-- [ ] C20-B Grid Metrics and C38 Heatmap for grid-based outputs.
+- [x] C01 Point Observer and C01-B Grid Observer prototype.
+- [x] FOV1D/FOV2D prototype.
+- [x] C02 Environment and obstacle wrappers prototype.
+- [x] C14-B generic solver and explicit 1D/2D solver prototypes.
+- [x] C34 Read Result prototype.
+- [x] C20 basic metrics, C20-B Grid Metrics, and C38 Heatmap prototypes.
+- [ ] Grasshopper acceptance tests T01-T03.
+- [ ] Fix Rhino/GH geometry-resolution issues before adding features.
 - [ ] C37 visibility Preview → C46 Run Report and documented GH example.
-- [ ] C01-B Grid Observer as a generator for multiple point observers.
 
 ## Stage 2 — Domain and 3D
+
+### Research track — 2D evidence before scope expansion
+
+See [12 — Research Plan](12-Research-Plan.md) for requirements and experiments.
+
+- [ ] Establish the literature gap and independent reference scenes.
+- [ ] Add refinement modes/settings, full sample diagnostics and run reports.
+- [ ] Add reproducible case execution and data export.
+- [ ] Validate native Rhino geometry, boundary integrity and metric definitions.
+- [ ] Benchmark fixed refinement before selecting further algorithm changes.
+- [ ] Complete held-out accuracy/cost evaluation and lobby-layout comparison.
+- [ ] Publish a reproducible research package and documented limitations.
 
 - [ ] C03 Domain, C06 Planar Grid, C12 Filter.
 - [ ] C11 Spherical Directions with weights/topology.
@@ -99,8 +115,8 @@ Actual Python / C# / Rhino / GH outcomes:
 Status: design / developing / needs correction / accepted
 ```
 
-**Next:** resolve Stage 0, then develop **C01 Observer**. Previous implementation
-names do not constrain the new API.
+**Next:** validate the existing Python beta inside Grasshopper, especially
+obstacle geometry resolution and hit-point generation.
 
 This roadmap is an engineering plan; method sources are in [10](10-References.md).
 

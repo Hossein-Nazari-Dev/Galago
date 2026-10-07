@@ -3,98 +3,7 @@ import isovist_solver
 
 importlib.reload(isovist_solver)
 
-from isovist_solver import IsovistSolver
-
-
-class _ResultSet:
-
-    def __init__(
-        self,
-        results=None,
-        status="valid",
-        warnings=None
-    ):
-        self.results = list(results or [])
-        self.status = status
-        self.warnings = list(warnings or [])
-
-
-    def __len__(self):
-        return len(self.results)
-
-
-    def __iter__(self):
-        return iter(
-            self.results
-        )
-
-
-    def __repr__(self):
-        return (
-            "IsovistResultSet("
-            "count={}, "
-            "status={!r}"
-            ")"
-        ).format(
-            len(self.results),
-            self.status
-        )
-
-
-def _fov_type(fov):
-    value = getattr(
-        fov,
-        "fov_type",
-        None
-    )
-
-    if value:
-        return value
-
-    if type(fov).__name__.lower() == "fov1d":
-        return "1d"
-
-    if getattr(fov, "ray_count", None) == 1:
-        return "1d"
-
-    return None
-
-
-def _as_list(value):
-    if value is None:
-        return []
-    if isinstance(value, (list, tuple)):
-        return list(value)
-    return [value]
-
-
-def _validate_environment(environment):
-    observers = _as_list(
-        getattr(
-            environment,
-            "observers",
-            []
-        )
-    )
-
-    if not observers:
-        raise ValueError(
-            "environment has no observers"
-        )
-
-    for observer in observers:
-        fov = getattr(
-            observer,
-            "fov",
-            None
-        )
-
-        if _fov_type(fov) != "1d":
-            raise TypeError(
-                "This environment is not valid for Isovist 1D Solver. "
-                "Use Isovist 2D Solver for FOV2D observers, or use "
-                "Isovist Solver for mixed environments."
-            )
+from isovist_solver import IsovistSolver, validate_environment_fov
 
 
 class Isovist1DSolver(IsovistSolver):
@@ -104,8 +13,10 @@ class Isovist1DSolver(IsovistSolver):
         environment,
         tolerance=0.001
     ):
-        _validate_environment(
-            environment
+        validate_environment_fov(
+            environment,
+            "1d",
+            "Isovist 1D Solver"
         )
 
         IsovistSolver.__init__(
@@ -116,20 +27,7 @@ class Isovist1DSolver(IsovistSolver):
 
 
 def _get_result_set(solver):
-    result_set = getattr(
-        solver,
-        "result_set",
-        None
-    )
-
-    if result_set is not None:
-        return result_set
-
-    return _ResultSet(
-        results=getattr(solver, "results", []),
-        status="valid",
-        warnings=getattr(solver, "warnings", [])
-    )
+    return getattr(solver, "result_set", None)
 
 
 if __name__ == "__main__":
@@ -149,7 +47,6 @@ if __name__ == "__main__":
         rays = solver.rays
         hit_count = solver.hit_count
         miss_count = solver.miss_count
-        warnings = solver.warnings
         out = solver
     else:
         result = None
@@ -158,5 +55,4 @@ if __name__ == "__main__":
         rays = []
         hit_count = 0
         miss_count = 0
-        warnings = []
         out = None

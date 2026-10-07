@@ -1,3 +1,4 @@
+import math
 import Rhino.Geometry as rg
 
 
@@ -11,7 +12,8 @@ class FOV1D:
                 "direction is required"
             )
 
-        if depth <= 0:
+        depth = float(depth)
+        if not math.isfinite(depth) or depth <= 0:
             raise ValueError(
                 "depth must be greater than zero"
             )
@@ -43,6 +45,10 @@ class FOV1D:
 
     def __len__(self):
         return 1
+
+
+    def geometry(self, origin):
+        return rg.Line(origin, origin + self.direction * self.depth)
 
 
     def __repr__(self):

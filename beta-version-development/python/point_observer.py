@@ -1,3 +1,4 @@
+import math
 import Rhino.Geometry as rg
 
 
@@ -28,6 +29,9 @@ class PointObserver:
         self.eye_height = float(
             eye_height
         )
+
+        if not self.position.IsValid or not math.isfinite(self.eye_height):
+            raise ValueError("position and eye_height must be finite and valid")
 
         self.eye = rg.Point3d(
             position.X,
@@ -110,6 +114,7 @@ if __name__ == "__main__":
     )
 
     # Outputs
+    out = observer
     pt = observer.position
     eye = observer.eye
     fov_geometry = observer.show_fov()

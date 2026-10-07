@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CALAGO</AssemblyName>
+    <RootNamespace>Calago.Grasshopper</RootNamespace>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Calago.Core\Calago.Core.csproj" />
+    <Reference Include="RhinoCommon">
+      <HintPath>$(Rhino8SystemDir)\RhinoCommon.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Grasshopper">
+      <HintPath>$(Rhino8GrasshopperDir)\Grasshopper.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GH_IO">
+      <HintPath>$(Rhino8GrasshopperDir)\GH_IO.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\assets\calago_icon_24.png" Link="assets\calago_icon_24.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CreateGrasshopperPackage" AfterTargets="Build">
+    <PropertyGroup>
+      <CalagoPackageDir>$(MSBuildProjectDirectory)\..\..\artifacts\CALAGO</CalagoPackageDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(CalagoPackageDir)" />
+    <MakeDir Directories="$(CalagoPackageDir)\assets" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(CalagoPackageDir)\CALAGO.gha" />
+    <Copy SourceFiles="$(TargetDir)Calago.Core.dll" DestinationFiles="$(CalagoPackageDir)\Calago.Core.dll" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\assets\calago_icon_24.png" DestinationFiles="$(CalagoPackageDir)\assets\calago_icon_24.png" />
+  </Target>
+</Project>

@@ -2,7 +2,7 @@
 title: "07 — Architecture, Data, and Display"
 order: 7
 status: draft
-updated: 2026-09-21
+updated: 2026-10-07
 tags: [visibility, planning]
 ---
 
@@ -10,15 +10,16 @@ tags: [visibility, planning]
 
 ## Purpose
 
-Define implementation boundaries and **C33–C41**. Code directories will be created
-when development starts; the repository is currently documentation-only.
+Define implementation boundaries and **C33–C41**. The current implementation
+work is the Python/GhPython beta in `beta-version-development/python/`.
 
 ## Architecture contract
 
-**Python:** one independent `.py` per method, ordered as description → imports →
-constants → local functions → solve → outputs. No shared core, wrapper, sibling
-imports, dynamic source loading, or C# plugin dependency. Small helper duplication
-is acceptable; standard-library and RhinoCommon imports are allowed.
+**Python beta:** GhPython-friendly files with simple inputs and outputs. Shared
+logic may live in local sibling modules when it prevents duplicated solver,
+result, obstacle, or metric behavior. Components that import local modules should
+reload those modules with `importlib.reload(...)` to avoid stale GhPython cache.
+Do not use C# plugin dependencies in the Python beta.
 
 **C#:** Core accepts Rhino geometry and numbers, owns calculations/result types,
 and does not access Grasshopper or the active document. Wrapper owns parameters,
@@ -26,14 +27,20 @@ document settings, conversion, messages, preview, and Bake. Define Rhino object
 ownership/disposal and avoid mutating input geometry.
 
 ```text
-python/           Standalone method files
-csharp/core/      Calculations and result contracts
-csharp/wrapper/   Grasshopper integration
-tests/            New documented tests and scenes
-docs/             Numbered design reference
+beta-version-development/python/   Python/GhPython beta
+beta-version-development/*.gh*     Grasshopper beta definitions
+docs/                             Numbered design reference
+map.md                            Current implementation map
 ```
 
-This is a future layout. Do not create parallel legacy/core variants.
+The future C# plugin should use:
+
+```text
+plugin-csharp/core/      Calculations and result contracts
+plugin-csharp/wrapper/   Grasshopper integration
+```
+
+Do not create parallel legacy/core variants.
 
 ## Technical plugin architecture
 
@@ -219,7 +226,8 @@ analytical results.
 
 ## Acceptance
 
-- Core compiles without Grasshopper references; Python files run independently.
+- Python beta logic tests pass, and Grasshopper acceptance scenes are documented.
+- Future C# Core compiles without Grasshopper references.
 - Document parameter names, types, access, defaults, units, and null policies.
 - Preserve observer/obstacle/sample correspondence through Unpack and filtering.
 - Keep component GUIDs stable after first release; version schema changes.

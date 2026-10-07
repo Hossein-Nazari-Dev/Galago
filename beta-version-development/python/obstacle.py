@@ -32,7 +32,15 @@ class Obstacle:
         )
 
 
-    def _resolve_geometry(self, geometry):
+    def _resolve_geometry(self, geometry, seen=None):
+
+        if geometry is None:
+            return None
+        if seen is None:
+            seen = set()
+        if id(geometry) in seen:
+            return None
+        seen.add(id(geometry))
 
         if isinstance(geometry, rg.GeometryBase):
             return geometry
@@ -52,9 +60,9 @@ class Obstacle:
         if geometry_attr is not None:
             if callable(geometry_attr):
                 geometry_attr = geometry_attr()
-            return self._resolve_geometry(
-                geometry_attr
-            )
+            resolved = self._resolve_geometry(geometry_attr, seen)
+            if resolved is not None:
+                return resolved
 
         value_attr = getattr(
             geometry,
@@ -65,16 +73,28 @@ class Obstacle:
         if value_attr is not None:
             if callable(value_attr):
                 value_attr = value_attr()
-            return self._resolve_geometry(
-                value_attr
-            )
+            resolved = self._resolve_geometry(value_attr, seen)
+            if resolved is not None:
+                return resolved
+
+        reference_id = getattr(geometry, "ReferenceID", None)
+        if reference_id is not None:
+            resolved = self._resolve_geometry(reference_id, seen)
+            if resolved is not None:
+                return resolved
+
+        to_brep = getattr(geometry, "ToBrep", None)
+        if callable(to_brep):
+            resolved = self._resolve_geometry(to_brep(), seen)
+            if resolved is not None:
+                return resolved
 
         coerced = self._coerce_with_rhinoscriptsyntax(
             geometry
         )
 
         if coerced is not None:
-            return coerced
+            return self._resolve_geometry(coerced, seen)
 
         doc_geometry = self._find_doc_geometry(
             geometry
@@ -94,6 +114,13 @@ class Obstacle:
             previous_doc = sc.doc
 
             try:
+                # GhPython IDs may belong to its temporary document.
+                try:
+                    resolved = rs.coercegeometry(geometry)
+                except Exception:
+                    resolved = None
+                if resolved is not None:
+                    return resolved
                 if Rhino.RhinoDoc.ActiveDoc is not None:
                     sc.doc = Rhino.RhinoDoc.ActiveDoc
 
@@ -115,6 +142,9 @@ class Obstacle:
             return None
 
         try:
+            if isinstance(geometry, str):
+                from System import Guid
+                geometry = Guid(geometry)
             rhino_object = doc.Objects.FindId(
                 geometry
             )
@@ -171,3 +201,31 @@ class Obstacle:
             self.obstacle_type,
             self.geometry_type
         )
+
+
+class BuildingObstacle(Obstacle):
+
+    id_prefix = "bld"
+
+    @property
+    def obstacle_type(self):
+        return "building"
+
+
+class TreeObstacle(Obstacle):
+
+    id_prefix = "tree"
+
+    @property
+    def obstacle_type(self):
+        return "tree"
+
+
+if __name__ == "__main__":
+    # Inputs: geometry, obstacle_id
+    obstacle = Obstacle(geometry, obstacle_id)
+
+    # Outputs
+    out = obstacle
+    geo = obstacle.geometry
+    geometry_type = obstacle.geometry_type

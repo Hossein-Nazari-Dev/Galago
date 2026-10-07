@@ -2,7 +2,7 @@
 title: "11 — Beta Scope"
 order: 11
 status: draft
-updated: 2026-09-17
+updated: 2026-10-07
 tags: [visibility, beta, scope]
 ---
 
@@ -59,12 +59,12 @@ beta-version-development/
     wrapper/
 ```
 
-The `python/` folder contains Rhino.Geometry-based Python versions of the beta
-methods. These files are used to clarify algorithms, inputs, outputs, edge cases,
+The `python/` folder contains Rhino.Geometry-based Python/GhPython versions of
+the beta methods. These files clarify algorithms, inputs, outputs, edge cases,
 and tests before plugin implementation.
 
-The `plugin-csharp/` folder contains the actual Rhino/Grasshopper plugin work.
-It follows the Core/Wrapper split:
+The `plugin-csharp/` folder is planned after the Python beta contract stabilizes.
+It should follow the Core/Wrapper split:
 
 - `core/` contains geometry calculations, result contracts, metrics, and
   validation logic.
@@ -118,7 +118,7 @@ Outputs:
 - Eye point.
 - Unit direction.
 - FOV.
-- Status and warnings.
+- Status through the returned object or component message.
 
 This is the first observer tool to implement.
 
@@ -160,10 +160,12 @@ basic inside-region filter before supporting more advanced domain behavior.
 | C14-C | Explicit Solvers | Separate 1D and 2D solver components with type-aware errors |
 | C20 | Planar Metrics | Area, perimeter, min/max/mean distance |
 | C20-B | Grid Metrics | Per-observer metric values for grid/heatmap workflows |
-| C33 | Inspect Result | Method, observer, settings, validity, warnings |
-| C34 | Read Result | Ray endpoints, distances, hit flags, source IDs |
+| C33 | Inspect Result | Method, observer, settings, and validity state |
+| C34 | Read Result | Numeric metrics and per-observer metric rows |
+| C34-B | Read Geometry | Boundary, rays, endpoints, hit points, hit flags, source IDs |
+| C34-C | Read Custom Result | Select one observer result by ID or nearest point |
 | C37 | Preview | Rays, boundary, hit points, simple colors |
-| C38 | Heatmap | Grid points plus metric values to colored heatmap geometry |
+| C38 | Heatmap | Grid mesh plus metric values to colored heatmap output |
 | C42 | Validate Inputs | Reject invalid observer, direction, range, count, and geometry |
 
 ## Explicitly excluded
@@ -192,7 +194,10 @@ These are not beta work:
 | Ray count | Integer; minimum 3 for full circle, minimum 2 for limited FOV |
 | Obstacles | Opaque Breps and Meshes only |
 | Empty environment | Valid free-space result, with all rays ending at range |
-| Start-on-obstacle | Warning; ignore hits closer than length tolerance |
+| Start-on-obstacle | Component message; ignore hits closer than length tolerance |
+| Point inside obstacle | Standalone point observer raises a component error |
+| Grid point inside obstacle | Grid-generated observer is skipped before solving |
+| Grid clearance | Optional environment setting skips grid observers near obstacles |
 | Ties | Choose the nearest hit; if tied within tolerance, keep the first source ID |
 | Units | Use Rhino model units; report length, area, and tolerance in those units |
 | Point observer | First-class beta observer |
@@ -208,7 +213,7 @@ These are not beta work:
 - Eye height.
 - Unit direction.
 - FOV.
-- Status and warnings.
+- Status through the returned object or component message.
 
 ### Line of Sight
 
@@ -217,7 +222,7 @@ These are not beta work:
 - Distance.
 - Hit flag.
 - Obstacle source ID or null.
-- Status and warnings.
+- Status through the returned object or component message.
 
 ### Isovist 2D
 
@@ -230,7 +235,7 @@ These are not beta work:
 - Area.
 - Perimeter.
 - Minimum, maximum, and mean ray distance.
-- Status and warnings.
+- Status through the returned object or component message.
 
 ### Grid Observer
 
@@ -264,8 +269,8 @@ Grid metrics:
 
 Heatmap:
 
-- Heatmap geometry.
-- One color per heatmap item.
+- Grid mesh.
+- One color per valid heatmap value.
 - Warnings for empty or constant data.
 
 ## Beta tests
@@ -300,7 +305,7 @@ The beta is accepted only when:
   `Point Observer`.
 - Global metrics, grid metrics, and heatmap consume stored results instead of
   repeating visibility calculations.
-- Known limitations are visible in the component messages or documentation.
+- Known limitations are visible in component messages or documentation.
 
 ## After beta
 

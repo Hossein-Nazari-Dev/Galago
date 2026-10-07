@@ -4,7 +4,46 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ec54a4e9-e909-496f-99c9-e8398ca1c76c" name="Changes" comment="" />
+    <list default="true" id="ec54a4e9-e909-496f-99c9-e8398ca1c76c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/beta-version-development/python/test_regressions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/%SystemDrive%/ProgramData/Microsoft/Windows/Caches/cversions.2.db" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/%SystemDrive%/ProgramData/Microsoft/Windows/Caches/{6AF0698E-D558-4F6E-9B3C-3716689AF493}.2.ver0x0000000000000001.db" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/%SystemDrive%/ProgramData/Microsoft/Windows/Caches/{DDF571F2-BE98-426D-8288-1A9A39C3FDA2}.2.ver0x0000000000000001.db" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Isovist-Plugin-Architecture.canvas" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Observer and Sampling Architecture.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/grasshopper.gh" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/grasshopper.gh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/grasshopper.ghx" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/grasshopper.ghx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/TESTING.md" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/TESTING.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/building_obstacle.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/building_obstacle.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/environment.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/environment.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/fov1d.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/fov1d.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/fov2d.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/fov2d.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/grid_metrics.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/grid_metrics.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/grid_observer.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/grid_observer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/heatmap.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/heatmap.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/isovist_1d_solver.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/isovist_1d_solver.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/isovist_2d_solver.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/isovist_2d_solver.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/isovist_metrics.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/isovist_metrics.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/isovist_solver.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/isovist_solver.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/obstacle.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/obstacle.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/point_observer.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/point_observer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/read_isovist_result.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/read_isovist_result.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/beta-version-development/python/tree_obstacle.py" beforeDir="false" afterPath="$PROJECT_DIR$/beta-version-development/python/tree_obstacle.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/brief.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/diagram.canvas" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/doc/10- Components.canvas" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/00-Start.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/00-Start.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/04-Visibility.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/04-Visibility.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/07-Architecture.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/07-Architecture.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/08-Validation.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/08-Validation.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/09-Roadmap.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/09-Roadmap.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/11-Beta.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/11-Beta.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/map.md" beforeDir="false" afterPath="$PROJECT_DIR$/map.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/plugin architecture.md" beforeDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -135,6 +174,7 @@
       <workItem from="1789801111016" duration="62000" />
       <workItem from="1790595089933" duration="3409000" />
       <workItem from="1790598713316" duration="2326000" />
+      <workItem from="1791372483963" duration="9001000" />
     </task>
     <servers />
   </component>

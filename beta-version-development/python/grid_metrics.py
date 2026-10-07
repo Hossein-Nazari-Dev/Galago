@@ -17,12 +17,10 @@ class GridMetricRow:
 
 
     def value(self, metric_name):
-        if hasattr(self.metrics, metric_name):
-            return getattr(
-                self.metrics,
-                metric_name
-            )
-        return None
+        data = self.metrics.as_dict()
+        if metric_name not in data or metric_name == "observer_id":
+            raise ValueError("unknown metric: {}".format(metric_name))
+        return data[metric_name]
 
 
     def as_dict(self):
@@ -72,6 +70,8 @@ class GridMetrics:
                 metrics
             )
 
+            row.value(self.metric_name)
+
             self.rows.append(row)
             self.warnings.extend(metrics.warnings)
 
@@ -82,6 +82,16 @@ class GridMetrics:
             row.observer_id
             for row in self.rows
         ]
+
+
+    @property
+    def value_by_observer_id(self):
+        return {
+            row.observer_id: row.value(
+                self.metric_name
+            )
+            for row in self.rows
+        }
 
 
     @property
@@ -104,6 +114,30 @@ class GridMetrics:
     def values(self):
         return [
             row.value(self.metric_name)
+            for row in self.rows
+        ]
+
+
+    @property
+    def building_hit_counts(self):
+        return [
+            row.value("building_hit_count")
+            for row in self.rows
+        ]
+
+
+    @property
+    def tree_hit_counts(self):
+        return [
+            row.value("tree_hit_count")
+            for row in self.rows
+        ]
+
+
+    @property
+    def hit_counts_by_obstacle_type(self):
+        return [
+            row.value("hit_counts_by_obstacle_type")
             for row in self.rows
         ]
 
@@ -139,13 +173,23 @@ if __name__ == "__main__":
 
         # Outputs
         out = grid_metrics
+        metric_data = grid_metrics
+        observer_ids = grid_metrics.observer_ids
         points = grid_metrics.points
         values = grid_metrics.values
+        value_by_observer_id = grid_metrics.value_by_observer_id
+        building_hit_counts = grid_metrics.building_hit_counts
+        tree_hit_counts = grid_metrics.tree_hit_counts
+        hit_counts_by_obstacle_type = grid_metrics.hit_counts_by_obstacle_type
         rows = grid_metrics.dictionaries
-        warnings = grid_metrics.warnings
     else:
         out = None
+        metric_data = None
+        observer_ids = []
         points = []
         values = []
+        value_by_observer_id = {}
+        building_hit_counts = []
+        tree_hit_counts = []
+        hit_counts_by_obstacle_type = []
         rows = []
-        warnings = []

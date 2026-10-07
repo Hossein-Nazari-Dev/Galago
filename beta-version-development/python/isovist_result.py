@@ -7,7 +7,8 @@ class RayResult:
         distance,
         hit=False,
         hit_point=None,
-        obstacle_id=None
+        obstacle_id=None,
+        obstacle_type=None
     ):
         self.ray = ray
         self.end_point = end_point
@@ -15,6 +16,7 @@ class RayResult:
         self.hit = bool(hit)
         self.hit_point = hit_point
         self.obstacle_id = obstacle_id
+        self.obstacle_type = obstacle_type
 
 
 class IsovistResult:
@@ -138,6 +140,31 @@ class IsovistResult:
             ray.obstacle_id
             for ray in self.rays
         ]
+
+
+    @property
+    def obstacle_types(self):
+        return [
+            ray.obstacle_type
+            for ray in self.rays
+        ]
+
+
+    @property
+    def hit_counts_by_obstacle_type(self):
+        counts = {}
+
+        for ray in self.rays:
+            if not ray.hit:
+                continue
+
+            obstacle_type = ray.obstacle_type or "unknown"
+            counts[obstacle_type] = counts.get(
+                obstacle_type,
+                0
+            ) + 1
+
+        return counts
 
 
     @property

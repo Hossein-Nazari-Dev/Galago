@@ -2,7 +2,7 @@
 title: "04 — Visibility Methods"
 order: 4
 status: draft
-updated: 2026-09-13
+updated: 2026-10-07
 tags: [visibility, planning]
 ---
 
@@ -45,6 +45,42 @@ Cast horizontal rays at `2πi/N` for a full circle, or
 close a limited sector through the Eye. Start with World XY at eye elevation.
 This is ray sampling, not an exact vertex-based visibility polygon; narrow
 features can fall between rays.
+
+### Boundary Refinement
+
+The Python beta adds a local refinement step after the first ray pass. This
+addresses a common coarse-resolution error: adjacent ray endpoints are joined by
+a straight segment even when the true visible boundary should follow an obstacle
+edge or curved surface. The error is most visible near corners, tangencies, and
+occlusion transitions.
+
+The beta refinement has two parts:
+
+1. **Visible edge insertion.** When adjacent rays cross a visibility transition,
+   or hit near the same obstacle, the solver searches visible obstacle vertices
+   within the angular interval. A candidate vertex is inserted only if an
+   additional ray confirms that the vertex is actually the first visible hit for
+   that direction.
+2. **Local angular sampling.** When adjacent rays are near obstacle contact, the
+   solver casts extra intermediate rays only inside that angular interval. This
+   improves curved obstacles without increasing the global FOV resolution.
+
+This is an adaptive boundary approximation, not an exact visibility polygon.
+It preserves the sampled-ray contract while reducing the most obvious boundary
+shortcuts. It should be reported as **local boundary refinement** rather than as
+analytical exactness.
+
+For comparison against other tools, record:
+
+- Global FOV resolution.
+- Local refinement level and number of inserted samples.
+- Whether edge/vertex insertion is enabled.
+- Boundary area, perimeter, and a distance-to-reference boundary error.
+- Runtime split into prepare, ray solve, refinement, and metrics.
+
+The reference boundary should come from either a much higher-resolution run or a
+manually constructed analytical test scene. A visually smoother boundary alone
+is not enough evidence.
 
 **Check:** an unobstructed full-circle polygon has area
 `N R² sin(2π/N)/2`. Require at least three rays for a full circle and include both
