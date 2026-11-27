@@ -19,7 +19,7 @@ behavior differs; see map.md for implementation limits and the C# interface.
 - Standalone logic regression checks exist in `test_regressions.py`.
 - Grasshopper acceptance testing is still required.
 - C# plugin builds successfully; native Rhino/Grasshopper acceptance is pending.
-- C# UI name: Galago. Package filename remains CALAGO.gha for compatibility.
+- C# UI name: Galago. Package filename remains GALAGO.gha for compatibility.
 - Debug components: Inspect Observers and Inspect Results.
 
 Research references and images live under `docs/references/` and `docs/images/`.
