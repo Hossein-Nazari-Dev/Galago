@@ -558,7 +558,7 @@ class RegressionTests(unittest.TestCase):
             obstacle_type="tree",
         )
         compact = self.isovist_2d_compact.Isovist2DCompact(
-            observer_source=XYZ(),
+            observer_points=XYZ(),
             obstacles=[obstacle],
             resolution=180,
             depth=10,
@@ -566,6 +566,7 @@ class RegressionTests(unittest.TestCase):
         self.assertTrue(hasattr(compact.results, "results"))
         self.assertEqual(compact.results.count, 1)
         self.assertEqual(compact.results.results[0].hit_count, 3)
+        self.assertEqual(len(compact.end_points), 3)
 
     def test_grid_metrics_reader_preserve_order(self):
         solved = self.solve(Mesh(4))

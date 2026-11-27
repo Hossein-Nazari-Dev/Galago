@@ -27,7 +27,9 @@ public sealed class IsovistSolver
     {
         var warnings = new List<string>();
         var results = new List<IsovistResult>();
+        var excludedObserverIds = new List<string>();
         var obstacles = Environment.Obstacles.Select(obstacle => new PreparedObstacle(obstacle)).ToList();
+        Environment.TagGridCells(Tolerance);
 
         foreach (var observer in Environment.Observers)
         {
@@ -35,11 +37,11 @@ public sealed class IsovistSolver
             {
                 if (observer.ObserverSetId is not null)
                 {
-                    warnings.Add($"Skipped grid observer inside obstacle: {observer.ObserverId}");
+                    excludedObserverIds.Add(observer.ObserverId);
                     continue;
                 }
 
-                throw new InvalidOperationException($"Point observer is inside an obstacle: {observer.ObserverId}");
+                throw new InvalidOperationException($"Point observer is inside or on an obstacle: {observer.ObserverId}");
             }
 
             var result = SolveObserver(observer, obstacles);
@@ -49,7 +51,7 @@ public sealed class IsovistSolver
 
         var validCount = results.Count(result => result.Status is "valid_1d" or "valid_2d");
         var status = results.Count == 0 ? "empty" : validCount == results.Count ? "valid" : validCount == 0 ? "invalid" : "partial";
-        return new IsovistResultSet(results, status, warnings);
+        return new IsovistResultSet(results, status, warnings, excludedObserverIds);
     }
 
     private IsovistResult SolveObserver(IObserver observer, IReadOnlyList<PreparedObstacle> obstacles)
@@ -63,6 +65,10 @@ public sealed class IsovistSolver
             return new IsovistResult(observer, fov, null, rays, "valid_1d");
 
         var boundary = MakeBoundary(observer, fov, rays);
+        using var area = boundary is null ? null : AreaMassProperties.Compute(boundary);
+        if (area is null || !double.IsFinite(area.Area) || area.Area <= Tolerance * Tolerance)
+            return new IsovistResult(observer, fov, boundary, rays, "invalid_2d",
+                [$"Observer {observer.ObserverId}: boundary has no usable area."]);
         return new IsovistResult(observer, fov, boundary, rays, "valid_2d");
     }
 
@@ -76,7 +82,17 @@ public sealed class IsovistSolver
             polyline.Add(observer.Eye);
 
         foreach (var ray in rays)
-            polyline.Add(ray.EndPoint);
+        {
+            if (!ray.EndPoint.IsValid)
+                return null;
+            if (polyline.Count == 0 || polyline[^1].DistanceTo(ray.EndPoint) > Tolerance)
+                polyline.Add(ray.EndPoint);
+        }
+
+        if (polyline.Count > 1 && polyline[^1].DistanceTo(polyline[0]) <= Tolerance)
+            polyline.RemoveAt(polyline.Count - 1);
+        if (polyline.Count < 3)
+            return null;
 
         polyline.Add(polyline[0]);
         return polyline.ToNurbsCurve();
@@ -163,9 +179,7 @@ public sealed class IsovistSolver
     {
         foreach (var obstacle in obstacles)
         {
-            if (obstacle.Brep?.IsPointInside(observer.Eye, Tolerance, true) == true)
-                return true;
-            if (obstacle.Mesh?.IsPointInside(observer.Eye, Tolerance, true) == true)
+            if (obstacle.ContainsOrTouches(observer.Eye, Tolerance))
                 return true;
         }
 

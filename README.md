@@ -1,10 +1,10 @@
-# Isovist Plugin
+# Galago
 
 Rhino/Grasshopper spatial visibility plugin under beta development.
 
-Current work is focused on a small Python/GhPython beta for horizontal 2D
-isovist analysis. The Python beta is the contract and testing ground before the
-C# Core/Wrapper plugin is built.
+The repository contains a Python/GhPython prototype and a C# Grasshopper beta
+for horizontal 2D isovist and single-ray visibility analysis. Their current
+behavior differs; see map.md for implementation limits and the C# interface.
 
 ## Start Here
 
@@ -18,6 +18,8 @@ C# Core/Wrapper plugin is built.
 - Python beta exists in `beta-version-development/python/`.
 - Standalone logic regression checks exist in `test_regressions.py`.
 - Grasshopper acceptance testing is still required.
-- C# plugin implementation has not started.
+- C# plugin builds successfully; native Rhino/Grasshopper acceptance is pending.
+- C# UI name: Galago. Package filename remains CALAGO.gha for compatibility.
+- Debug components: Inspect Observers and Inspect Results.
 
 Research references and images live under `docs/references/` and `docs/images/`.

@@ -35,7 +35,7 @@ public sealed class Fov2D : IFov
     private IReadOnlyList<Vector3d> BuildDirections()
     {
         var rayCount = Math.Max(3, (int)Math.Ceiling(Angle / RequestedResolution));
-        ActualResolution = Angle / rayCount;
+        ActualResolution = Angle / (IsOmnidirectional ? rayCount : rayCount - 1);
         var start = Math.Atan2(Direction.Y, Direction.X);
         if (IsDirectional)
             start -= ToRadians(Angle) * 0.5;

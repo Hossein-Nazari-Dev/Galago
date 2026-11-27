@@ -21,6 +21,27 @@ internal sealed class PreparedObstacle
     public Brep? Brep { get; }
     public Mesh? Mesh { get; }
 
+    public bool ContainsOrTouches(Point3d point, double tolerance)
+    {
+        if (Brep is not null)
+        {
+            if (Brep.IsSolid && Brep.IsPointInside(point, tolerance, false))
+                return true;
+            var closest = Brep.ClosestPoint(point);
+            return closest.IsValid && closest.DistanceTo(point) <= tolerance;
+        }
+
+        if (Mesh is not null)
+        {
+            if (Mesh.IsClosed && Mesh.IsPointInside(point, tolerance, false))
+                return true;
+            var closest = Mesh.ClosestMeshPoint(point, tolerance);
+            return closest is not null && closest.Point.DistanceTo(point) <= tolerance;
+        }
+
+        return false;
+    }
+
     private static Brep? ToBrep(GeometryBase geometry)
     {
         return geometry switch

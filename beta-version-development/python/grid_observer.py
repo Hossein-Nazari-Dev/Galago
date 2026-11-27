@@ -308,14 +308,10 @@ class GridObserver:
 
     def show_rays(self):
 
-        rays = []
-
-        for observer in self.observers:
-            rays.extend(
-                observer.show_rays()
-            )
-
-        return rays
+        return [
+            observer.show_rays()
+            for observer in self.observers
+        ]
 
 
     def __len__(self):

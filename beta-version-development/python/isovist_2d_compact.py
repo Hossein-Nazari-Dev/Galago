@@ -3,16 +3,19 @@ import importlib
 import environment
 import fov2d
 import isovist_2d_solver
+import obstacle
 import point_observer
 
 importlib.reload(environment)
 importlib.reload(fov2d)
 importlib.reload(isovist_2d_solver)
+importlib.reload(obstacle)
 importlib.reload(point_observer)
 
 from environment import Environment
 from fov2d import FOV2D
 from isovist_2d_solver import Isovist2DSolver
+from obstacle import Obstacle
 from point_observer import PointObserver
 
 
@@ -24,75 +27,59 @@ def _as_list(value):
     return [value]
 
 
-def _is_point(value):
-    return all(
-        hasattr(value, name)
-        for name in ("X", "Y", "Z")
-    )
+def _make_obstacles(geometries):
+    obstacles = []
 
+    for index, geometry in enumerate(_as_list(geometries)):
+        if hasattr(geometry, "geometry"):
+            obstacles.append(
+                geometry
+            )
+            continue
 
-def _attach_fov(observer_source, fov, eye_height):
-    if hasattr(observer_source, "observers"):
-        if getattr(observer_source, "fov", None) is None:
-            observer_source.fov = fov
-
-        for observer in observer_source.observers:
-            if getattr(observer, "fov", None) is None:
-                observer.fov = fov
-
-        return observer_source
-
-    if hasattr(observer_source, "eye"):
-        if getattr(observer_source, "fov", None) is None:
-            observer_source.fov = fov
-        return observer_source
-
-    if _is_point(observer_source):
-        return PointObserver(
-            position=observer_source,
-            eye_height=eye_height,
-            fov=fov
+        obstacles.append(
+            Obstacle(
+                geometry,
+                "compact_obstacle_{:03d}".format(index)
+            )
         )
 
-    raise TypeError(
-        "observer_source must contain points, PointObserver, or GridObserver"
-    )
+    return obstacles
 
 
 class Isovist2DCompact:
 
     def __init__(
         self,
-        observer_source,
+        observer_points,
         obstacles=None,
-        angle=360,
         resolution=5,
         depth=10,
-        direction=None,
-        eye_height=0.0,
-        tolerance=0.001,
-        environment_id=None
+        tolerance=0.001
     ):
         self.fov = FOV2D(
-            angle=angle,
+            angle=360,
             resolution=resolution,
-            depth=depth,
-            direction=direction
+            depth=depth
         )
 
         self.observers = [
-            _attach_fov(
-                source,
-                self.fov,
-                eye_height
+            PointObserver(
+                position=point,
+                eye_height=0.0,
+                fov=self.fov,
+                observer_id="compact_{:03d}".format(index)
             )
-            for source in _as_list(observer_source)
+            for index, point in enumerate(_as_list(observer_points))
         ]
+
+        self.obstacles = _make_obstacles(
+            obstacles
+        )
 
         self.environment = Environment(
             observers=self.observers,
-            obstacles=obstacles,
-            environment_id=environment_id
+            obstacles=self.obstacles
         )
 
         self.solver = Isovist2DSolver(
@@ -113,6 +100,18 @@ class Isovist2DCompact:
         return self.results.rays
 
 
+    @property
+    def end_points(self):
+        points = []
+
+        for result in self.results:
+            points.extend(
+                result.end_points
+            )
+
+        return points
+
+
     def __repr__(self):
         return (
             "Isovist2DCompact("
@@ -122,39 +121,33 @@ class Isovist2DCompact:
             ")"
         ).format(
             self.results.count,
-            self.environment.observer_count,
-            self.environment.obstacle_count
+            len(self.observers),
+            len(self.obstacles)
         )
 
 
 if __name__ == "__main__":
-    # Inputs: observer_source, obstacles, angle, resolution, depth, direction, eye_height, tolerance, environment_id, run
+    # Inputs: observer_points, obstacles, resolution, depth, tolerance, run
     if run:
         compact = Isovist2DCompact(
-            observer_source=observer_source,
+            observer_points=observer_points,
             obstacles=obstacles,
-            angle=angle,
             resolution=resolution,
             depth=depth,
-            direction=direction,
-            eye_height=eye_height,
-            tolerance=tolerance,
-            environment_id=environment_id
+            tolerance=tolerance
         )
 
         # Outputs
         out = compact
         results = compact.results
         result = compact.results
-        environment = compact.environment
-        observers = compact.observers
         boundaries = compact.boundaries
         rays = compact.rays
+        end_points = compact.end_points
     else:
         out = None
         results = None
         result = None
-        environment = None
-        observers = []
         boundaries = []
         rays = []
+        end_points = []

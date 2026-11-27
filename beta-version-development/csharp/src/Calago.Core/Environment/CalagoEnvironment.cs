@@ -1,5 +1,6 @@
 using Calago.Core.Observers;
 using Calago.Core.Obstacles;
+using Calago.Core.Solvers;
 using Rhino.Geometry;
 
 namespace Calago.Core.Environment;
@@ -42,8 +43,9 @@ public sealed class CalagoEnvironment
     public List<IObserver> Observers { get; } = [];
     public List<Obstacle> Obstacles { get; } = [];
 
-    private void TagGridCells()
+    internal void TagGridCells(double tolerance = 0.001)
     {
+        var obstacles = Obstacles.Select(obstacle => new PreparedObstacle(obstacle)).ToList();
         foreach (var grid in ObserverSources.OfType<GridObserver>())
         {
             foreach (var cell in grid.Cells)
@@ -52,9 +54,10 @@ public sealed class CalagoEnvironment
                 cell.BlockedObstacleId = null;
                 cell.BlockedObstacleType = null;
 
-                foreach (var obstacle in Obstacles)
+                var eye = cell.Center + new Vector3d(0, 0, grid.EyeHeight);
+                foreach (var obstacle in obstacles)
                 {
-                    if (!PointInsideGeometry(cell.Center, obstacle.Geometry))
+                    if (!obstacle.ContainsOrTouches(eye, tolerance))
                         continue;
 
                     cell.Blocked = true;
@@ -64,16 +67,6 @@ public sealed class CalagoEnvironment
                 }
             }
         }
-    }
-
-    private static bool PointInsideGeometry(Point3d point, GeometryBase geometry)
-    {
-        return geometry switch
-        {
-            Brep brep => brep.IsPointInside(point, 0.001, true),
-            Mesh mesh => mesh.IsPointInside(point, 0.001, true),
-            _ => false
-        };
     }
 
     public override string ToString() => $"Environment(id={EnvironmentId}, observers={Observers.Count}, obstacles={Obstacles.Count})";

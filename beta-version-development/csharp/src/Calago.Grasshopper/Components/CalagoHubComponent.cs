@@ -10,7 +10,7 @@ using Grasshopper.Kernel.Attributes;
 namespace Calago.Grasshopper.Components;
 
 public sealed class CalagoHubComponent()
-    : GH_Component("CALAGO HUB", "HUB", "Open CALAGO community, learning, and update resources.", "CALAGO", "Help")
+    : GH_Component("Galago HUB", "HUB", "Open Galago community, learning, and update resources.", "Galago", "Help")
 {
     public override Guid ComponentGuid => new("20BA6184-53D0-4A4F-9F6E-0F560FD7C54E");
     protected override Bitmap? Icon => IconLoader.Load();
@@ -64,13 +64,13 @@ public sealed class CalagoHubComponent()
             if (icon is not null)
                 graphics.DrawImage(icon, new RectangleF(Bounds.X + 14, Bounds.Y + 19, 24, 24));
 
-            graphics.DrawString("CALAGO", kicker, muted, new RectangleF(Bounds.X + 47, Bounds.Y + 10, 160, 14), format);
-            graphics.DrawString("CALAGO HUB", title, ink, new RectangleF(Bounds.X + 47, Bounds.Y + 25, 170, 23), format);
+            graphics.DrawString("Galago", kicker, muted, new RectangleF(Bounds.X + 47, Bounds.Y + 10, 160, 14), format);
+            graphics.DrawString("Galago HUB", title, ink, new RectangleF(Bounds.X + 47, Bounds.Y + 25, 170, 23), format);
 
             using var divider = new Pen(HubTheme.Border);
             graphics.DrawLine(divider, Bounds.X + 12, Bounds.Y + 53, Bounds.Right - 12, Bounds.Y + 53);
 
-            string[] labels = ["Join Community", "Learn CALAGO", "Check Update"];
+            string[] labels = ["Join Community", "Learn Galago", "Project Page"];
             for (var i = 0; i < 3; i++)
             {
                 var disabled = Owner.Locked;

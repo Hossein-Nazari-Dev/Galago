@@ -8,36 +8,35 @@ namespace Calago.Core.Display;
 public sealed class HeatmapBuilder
 {
     public HeatmapBuilder(GridObserver grid, GridMetricData values, double? minValue = null, double? maxValue = null)
+        : this(grid, values, minValue, maxValue, null)
+    {
+    }
+
+    public HeatmapBuilder(GridObserver grid, GridMetricData values, double? minValue, double? maxValue, HeatmapStyle? style)
     {
         Grid = grid ?? throw new ArgumentNullException(nameof(grid));
         Values = values ?? throw new ArgumentNullException(nameof(values));
-        MinValue = minValue;
-        MaxValue = maxValue;
+        if (style is not null && (minValue.HasValue || maxValue.HasValue))
+            throw new ArgumentException("Use either Heatmap Style or the legacy color limits, not both.");
+        Style = style ?? new HeatmapStyle(minValue, maxValue);
     }
 
     public GridObserver Grid { get; }
     public GridMetricData Values { get; }
-    public double? MinValue { get; }
-    public double? MaxValue { get; }
+    public HeatmapStyle Style { get; }
+    public double? MinValue => Style.Minimum;
+    public double? MaxValue => Style.Maximum;
 
     public HeatmapData Build()
     {
-        var validValues = Values.ValueByObserverId.Values.Where(double.IsFinite).ToList();
-        if (validValues.Count == 0)
-            throw new InvalidOperationException("Heatmap has no valid values.");
-
-        var min = MinValue ?? validValues.Min();
-        var max = MaxValue ?? validValues.Max();
-        if (!double.IsFinite(min) || !double.IsFinite(max) || min > max)
-            throw new ArgumentException("Heatmap domain must be finite with min <= max.");
-        if (Math.Abs(max - min) <= 1e-12)
-            max = min + 1.0;
-
+        var valueById = Values.ValueByObserverId;
         var mesh = new Mesh();
         var cellIndices = new List<int>();
         var blockedCellIndices = new List<int>();
+        var missingCellIndices = new List<int>();
         var cellValues = new List<double>();
         var cellColors = new List<Color4f>();
+        var visibleCells = new List<GridCell>();
 
         foreach (var cell in Grid.Cells)
         {
@@ -47,29 +46,51 @@ public sealed class HeatmapBuilder
                 continue;
             }
 
-            var values = cell.CornerObserverIds
-                .Where(id => id is not null)
-                .Select(id => Values.ValueByObserverId.TryGetValue(id!, out var value) ? value : (double?)null)
-                .Where(value => value is not null && double.IsFinite(value.Value))
-                .Select(value => value!.Value)
-                .ToList();
-
-            if (values.Count == 0)
-                values.Add(NearestValue(cell.Center));
-
-            var cellValue = values.Average();
-            var color = ColorRamp((cellValue - min) / (max - min));
-            var indices = cell.CornerPoints.Select(point =>
+            var ids = cell.CornerObserverIds.Where(id => id is not null).ToList();
+            if (ids.Any(id => !valueById.ContainsKey(id!) && !Values.ExcludedObserverIds.Contains(id!)))
             {
-                var index = mesh.Vertices.Add(point);
-                mesh.VertexColors.Add(color.AsSystemColor());
-                return index;
-            }).ToArray();
+                missingCellIndices.Add(cell.CellIndex);
+                continue;
+            }
+            // Outside-grid corners have no observer; excluded observers are expected gaps.
+            if (ids.Count == 0 || ids.Any(id => Values.ExcludedObserverIds.Contains(id!)))
+            {
+                blockedCellIndices.Add(cell.CellIndex);
+                continue;
+            }
+            var values = ids.Select(id => valueById[id!]).ToList();
 
-            mesh.Faces.AddFace(indices[0], indices[1], indices[2], indices[3]);
+            cellValues.Add(values.Average());
             cellIndices.Add(cell.CellIndex);
-            cellValues.Add(cellValue);
-            cellColors.Add(color);
+            visibleCells.Add(cell);
+        }
+
+        var domain = Style.ResolveDomain(cellValues);
+        var legendValues = new List<double>();
+        var legendColors = new List<System.Drawing.Color>();
+        if (domain is { } limits)
+        {
+            for (var i = 0; i < visibleCells.Count; i++)
+            {
+                var color = Style.ColorAt(cellValues[i], limits.Minimum, limits.Maximum);
+                var indices = visibleCells[i].CornerPoints.Select(point =>
+                {
+                    var index = mesh.Vertices.Add(point);
+                    mesh.VertexColors.Add(color);
+                    return index;
+                }).ToArray();
+                mesh.Faces.AddFace(indices[0], indices[1], indices[2], indices[3]);
+                cellColors.Add(new Color4f(color.R / 255f, color.G / 255f, color.B / 255f, color.A / 255f));
+            }
+
+            var count = limits.Minimum == limits.Maximum ? 1 : 11;
+            for (var i = 0; i < count; i++)
+            {
+                var t = count == 1 ? 0.5 : i / (double)(count - 1);
+                var value = count == 1 ? limits.Minimum : limits.Minimum * (1 - t) + limits.Maximum * t;
+                legendValues.Add(value);
+                legendColors.Add(Style.ColorAt(value, limits.Minimum, limits.Maximum));
+            }
         }
 
         mesh.Normals.ComputeNormals();
@@ -79,50 +100,14 @@ public sealed class HeatmapBuilder
             Mesh = mesh,
             CellIndices = cellIndices,
             BlockedCellIndices = blockedCellIndices,
+            MissingCellIndices = missingCellIndices,
             CellValues = cellValues,
-            CellColors = cellColors
+            CellColors = cellColors,
+            ColorMinimum = domain?.Minimum,
+            ColorMaximum = domain?.Maximum,
+            LegendValues = legendValues,
+            LegendColors = legendColors
         };
     }
 
-    private double NearestValue(Point3d point)
-    {
-        double? bestDistance = null;
-        double? bestValue = null;
-        foreach (var observer in Grid.Observers)
-        {
-            if (!Values.ValueByObserverId.TryGetValue(observer.ObserverId, out var value))
-                continue;
-            var distance = observer.Position.DistanceTo(point);
-            if (bestDistance is not null && distance >= bestDistance)
-                continue;
-            bestDistance = distance;
-            bestValue = value;
-        }
-        return bestValue ?? throw new InvalidOperationException("Heatmap mesh cell has no observer values.");
-    }
-
-    private static Color4f ColorRamp(double value)
-    {
-        var t = Math.Clamp(value, 0.0, 1.0);
-        double r;
-        double g;
-        double b;
-        if (t < 0.5)
-        {
-            var local = t / 0.5;
-            r = Lerp(40, 255, local);
-            g = Lerp(90, 230, local);
-            b = Lerp(200, 80, local);
-        }
-        else
-        {
-            var local = (t - 0.5) / 0.5;
-            r = Lerp(255, 210, local);
-            g = Lerp(230, 60, local);
-            b = Lerp(80, 50, local);
-        }
-        return new Color4f((float)(r / 255.0), (float)(g / 255.0), (float)(b / 255.0), 0.86f);
-    }
-
-    private static double Lerp(double a, double b, double t) => a + (b - a) * t;
 }

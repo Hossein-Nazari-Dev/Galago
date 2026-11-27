@@ -54,5 +54,5 @@ internal static class HubActions
     }
 
     private static void Show(string text) =>
-        MessageBox.Show(global::Grasshopper.Instances.DocumentEditor, text, "CALAGO HUB", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        MessageBox.Show(global::Grasshopper.Instances.DocumentEditor, text, "Galago HUB", MessageBoxButtons.OK, MessageBoxIcon.Information);
 }

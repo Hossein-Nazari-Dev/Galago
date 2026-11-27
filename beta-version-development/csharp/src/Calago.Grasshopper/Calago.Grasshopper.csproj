@@ -5,7 +5,10 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Calago.Core\Calago.Core.csproj" />
+    <Compile
+      Include="..\Calago.Core\**\*.cs"
+      Exclude="..\Calago.Core\bin\**;..\Calago.Core\obj\**"
+      Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
     <Reference Include="RhinoCommon">
       <HintPath>$(Rhino8SystemDir)\RhinoCommon.dll</HintPath>
       <Private>false</Private>
@@ -20,7 +23,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\assets\calago_icon_24.png" Link="assets\calago_icon_24.png" CopyToOutputDirectory="PreserveNewest" />
+    <CalagoAsset Include="..\..\assets\*.png" />
+    <EmbeddedResource Include="@(CalagoAsset)" LogicalName="Calago.Grasshopper.Assets.%(Filename)%(Extension)" />
+    <None Include="@(CalagoAsset)" Link="assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="CreateGrasshopperPackage" AfterTargets="Build">
     <PropertyGroup>
@@ -29,7 +34,7 @@
     <MakeDir Directories="$(CalagoPackageDir)" />
     <MakeDir Directories="$(CalagoPackageDir)\assets" />
     <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(CalagoPackageDir)\CALAGO.gha" />
-    <Copy SourceFiles="$(TargetDir)Calago.Core.dll" DestinationFiles="$(CalagoPackageDir)\Calago.Core.dll" />
-    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\assets\calago_icon_24.png" DestinationFiles="$(CalagoPackageDir)\assets\calago_icon_24.png" />
+    <Delete Files="$(CalagoPackageDir)\Calago.Core.dll" Condition="Exists('$(CalagoPackageDir)\Calago.Core.dll')" />
+    <Copy SourceFiles="@(CalagoAsset)" DestinationFolder="$(CalagoPackageDir)\assets" />
   </Target>
 </Project>
