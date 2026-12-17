@@ -48,27 +48,24 @@ features can fall between rays.
 
 ### Boundary Refinement
 
-The Python beta adds a local refinement step after the first ray pass. This
-addresses a common coarse-resolution error: adjacent ray endpoints are joined by
-a straight segment even when the true visible boundary should follow an obstacle
-edge or curved surface. The error is most visible near corners, tangencies, and
-occlusion transitions.
+Enable Refine Boundary in Solver Options for Isovist 2D or Quick Isovist 2D. It defaults to off.
 
-The beta refinement has two parts:
+1. **Local angular refinement.** Cast midpoint rays between adjacent base or
+   retained rays when at least one hits an obstacle. Retain a midpoint when it
+   changes the hit status or obstacle identity, or when its endpoint departs
+   from the existing chord by more than Chord Error. Subdivide retained
+   intervals until each active interval is at most the Angular Threshold (one degree by default). Full-turn FOV
+   includes the closing interval. Miss/miss intervals remain unsampled.
+2. **Geometry-guided refinement (planned).** Generate candidate directions
+   from obstacle-section vertices and silhouette or tangent events. Verify
+   the first visible hit and sample either side of an occlusion event when
+   needed. This can reveal obstacles between two missed rays and put samples
+   at specific corners. Reusing an eye-height section is a separate tracing
+   optimization.
 
-1. **Visible edge insertion.** When adjacent rays cross a visibility transition,
-   or hit near the same obstacle, the solver searches visible obstacle vertices
-   within the angular interval. A candidate vertex is inserted only if an
-   additional ray confirms that the vertex is actually the first visible hit for
-   that direction.
-2. **Local angular sampling.** When adjacent rays are near obstacle contact, the
-   solver casts extra intermediate rays only inside that angular interval. This
-   improves curved obstacles without increasing the global FOV resolution.
-
-This is an adaptive boundary approximation, not an exact visibility polygon.
-It preserves the sampled-ray contract while reducing the most obvious boundary
-shortcuts. It should be reported as **local boundary refinement** rather than as
-analytical exactness.
+The Results boundary and traced rays include retained samples. Boundary metrics
+use the refined geometry. Ray statistics use the resulting nonuniform rays, so
+compare those statistics at matching sampling and refinement settings.
 
 For comparison against other tools, record:
 
@@ -178,6 +175,6 @@ a hidden target gives 0; concave targets retain self-occlusion.
 ## Acceptance
 
 Apply each analytical check plus [08 — Validation](08-Validation.md). Compare
-Python and C# only under equivalent contracts. A plausible preview is insufficient.
+Implementations only under equivalent contracts. A plausible preview is insufficient.
 
 Previous: [03](03-Inputs.md) · Next: [05 — Metrics](05-Metrics.md).

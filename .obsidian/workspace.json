@@ -1,27 +1,24 @@
 {
   "main": {
-    "id": "95c94951688ca19d",
+    "id": "fc2874cfb7f4d6a4",
     "type": "split",
     "children": [
       {
-        "id": "b82362fc673f8026",
+        "id": "456d269f6e4bb8b2",
         "type": "tabs",
         "children": [
           {
-            "id": "f8df99eb4392613e",
+            "id": "6a54dffa247f5891",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "diagram.canvas",
-                "viewState": {
-                  "x": 354.9296973618585,
-                  "y": -77.43833919264435,
-                  "zoom": -0.8560091219362198
-                }
+                "file": "workshop/Components.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "diagram"
+              "icon": "lucide-file",
+              "title": "Components"
             }
           }
         ]
@@ -30,15 +27,15 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "206285285162f089",
+    "id": "645ae58580ef45fb",
     "type": "split",
     "children": [
       {
-        "id": "d80ebbb384aa1b87",
+        "id": "3a9077fc66dc71c1",
         "type": "tabs",
         "children": [
           {
-            "id": "d4b6f5453182dc14",
+            "id": "e41613e4f8b1da9e",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
@@ -53,7 +50,7 @@
             }
           },
           {
-            "id": "b6940abf49c9c3e5",
+            "id": "13a7b9e1bb2f2bb7",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -70,11 +67,14 @@
             }
           },
           {
-            "id": "db8ae6ee0f021517",
+            "id": "5cecc7ec628dedf7",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
-              "state": {},
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
               "icon": "lucide-bookmark",
               "title": "Bookmarks"
             }
@@ -83,23 +83,23 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 300
   },
   "right": {
-    "id": "82ce1c097a036b1d",
+    "id": "d14129e32f3fcd1b",
     "type": "split",
     "children": [
       {
-        "id": "7e0bc04b5f746c46",
+        "id": "8ec74abd1061bea0",
         "type": "tabs",
         "children": [
           {
-            "id": "b7a54a296e9e8d07",
+            "id": "d173bc5e75541538",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
-                "file": "doc/02-Isovist-2D.md",
+                "file": "workshop/Components.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -109,25 +109,25 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for 02-Isovist-2D"
+              "title": "Backlinks"
             }
           },
           {
-            "id": "25f90d99770013f3",
+            "id": "5550ad4b85dfda9e",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "doc/02-Isovist-2D.md",
+                "file": "workshop/Components.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from 02-Isovist-2D"
+              "title": "Outgoing links"
             }
           },
           {
-            "id": "19fc36eeb87d7003",
+            "id": "678010797d14bf0a",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -142,7 +142,7 @@
             }
           },
           {
-            "id": "343480114b4bd5e5",
+            "id": "14ca1365ec198aea",
             "type": "leaf",
             "state": {
               "type": "all-properties",
@@ -156,12 +156,12 @@
             }
           },
           {
-            "id": "a71a8babd3431801",
+            "id": "afbe2a8d9b518467",
             "type": "leaf",
             "state": {
               "type": "outline",
               "state": {
-                "file": "diagram.canvas",
+                "file": "workshop/Components.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -170,12 +170,11 @@
               "title": "Outline"
             }
           }
-        ],
-        "currentTab": 4
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 200,
+    "width": 300,
     "collapsed": true
   },
   "left-ribbon": {
@@ -189,58 +188,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "f8df99eb4392613e",
+  "active": "6a54dffa247f5891",
   "lastOpenFiles": [
-    "beta-version-development/python/obstacle.py~",
-    "beta-version-development/python/building_obstacle.py~",
-    "beta-version-development/python/obstacle.py",
-    "beta-version-development/python/grid_observer.py~",
-    "beta-version-development/python/point_observer.py~",
-    "beta-version-development/python/tree_obstacle.py~",
-    "beta-version-development/python/tree_obstacle.py",
-    "beta-version-development/python/building_obstacle.py",
-    "beta-version-development/python/fov2d.py~",
-    "beta-version-development/python/fov1d.py",
-    "beta-version-development/python/fov1.py~",
-    "plugin architecture.md",
-    "Observer and Sampling Architecture.md",
-    "diagram.canvas",
-    "Isovist-Plugin-Architecture.canvas",
-    "docs/11-Beta.md",
-    "docs/09-Roadmap.md",
-    "docs/02-Components.md",
-    "docs/00-Start.md",
-    "docs/01-Product.md",
-    "docs/10-References.md",
-    "docs/08-Validation.md",
-    "docs/07-Architecture.md",
-    "docs/06-Graph-and-Path.md",
-    "docs/05-Metrics.md",
-    "docs/04-Visibility.md",
-    "docs/03-Inputs.md",
-    "docs/00-Isovist-Plugin-Index.md",
-    "docs/development/development-report.md",
-    "docs/development/documentation-backlog.md",
-    "docs/development/implementation-status.md",
-    "docs/README.md",
-    "docs/07-Visibility-Graph.md",
-    "docs/notes/plugin.md",
-    "docs/notes/notes.canvas",
-    "docs/research/09-AIC-Paper-Method-Map.md",
-    "docs/validation/08-Method-Comparison-and-Validation.md",
-    "docs/development/grasshopper-plugin.md",
-    "docs/development/10-CSharp-Plugin-and-Testing.md",
-    "visibilty graph 2.jpg",
-    "docs/notes.canvas",
-    "docs/images/visibilty graph.jpg",
-    "docs/images/visibilty graph heat map.jpg",
-    "docs/images/visibilty graph 2.jpg",
-    "docs/images/visibilty graph 1.jpg",
-    "docs/images/visibility methods.jpg",
-    "docs/images/viewshed.jpg",
-    "docs/images/Capture1.jpg",
-    "docs/images/3d visibility.jpg",
-    "docs/images/2.5D.jpg",
-    "notes.canvas"
+    "workshop/Components.md",
+    "workshop/README.md",
+    "workshop"
   ]
 }

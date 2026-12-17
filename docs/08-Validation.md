@@ -10,8 +10,8 @@ tags: [visibility, planning]
 
 ## Purpose and contract
 
-Define acceptance evidence and **C42–C46**. **No algorithm tests for the new
-implementation have run.** The cases below are future specifications.
+Define acceptance evidence and **C42-C46**. The matrix lists target cases.
+See the project map for executable regression scripts and host checks.
 
 - Code existence, successful compilation, language parity, and geometric accuracy
   are separate claims.
@@ -44,6 +44,82 @@ implementation have run.** The cases below are future specifications.
 | T18 | Style changes, null colors, Bake | No repeated solve; correct display and undo |
 
 ## Diagnostics
+
+### Path and surface observers
+
+Use a straight 10-unit path with Station Spacing 2 and Ribbon Width 0.5.
+Expect five cells centered at distances 1, 3, 5, 7 and 9. Repeat on a
+closed curve and verify the ribbon shares its first and last cross sections.
+Reverse an open path with Follow Path on and verify the view reverses.
+Use a surface mesh containing a triangle and quadrilateral. Expect one
+observer and one heatmap face per input face. Filter one observer by ID,
+check that only its cell is colored, then export and reopen each scene.
+
+For Brep sampling, compare Grid Spacing of 2.0 and 0.5 on an 8 × 6 planar
+Brep with a 2 × 2 opening. In Rhino 8 the two settings produced 56 and 575
+observers, respectively. Heatmap produced 575 faces for the finer run,
+and no observer center fell in the opening.
+
+### Optical obstacles and Preview Scene
+
+Wire opaque and transparent parts into Building Assembly, connect it to
+Visibility Scene, and attach Preview Scene with Run off. Check the colored
+viewport and canvas legend. In a straight-line scene with glass at 2 m and a
+wall at 5 m, expect a recorded passage at 2 m and a building hit at 5 m. Reverse
+the input order and check the same outcome. Remove the wall and expect an
+endpoint at View Depth. Restore the scene from JSON and repeat.
+
+Use an opaque wall and a crown with 60% porosity. Trace a fine fan through
+the crown and wall, then repeat with the same IDs. The individual rays should
+agree across runs and the two blockage ratios should reflect where base rays
+stop. If the crown is closed, entry and exit share a single passage decision.
+Use Result Metrics to drive one Heatmap for each ratio.
+
+Connect one Apply Filter to Result Geometry and Result Metrics. Select
+Transparent and the facade ID, then include a subset of observer IDs. Compare
+the glass contacts in Result Geometry with Contact Ratio in Result Metrics
+and Heatmap. With two matching crossings on one of four base rays, expect two
+points and a ratio of 0.25. Verify that selected observers with sampled rays
+and no match show zero, and unselected cells are absent.
+
+### Solver progress
+
+Open an existing Grasshopper definition with Solver Options and an Isovist
+solver. Check that the original wires still connect and Focus on Run starts
+off. Run a scene long enough to see the panel update. Compare final observer
+and ray counts against the result data. Test one observer with many rays and a
+grid with refinement on. The base-ray percentage should advance during tracing
+and the stage should identify mesh construction, refinement or saving when they
+take long enough to appear. Verify Loading results before results reach wired
+components, and the final status after the Grasshopper solution ends. Test Run
+off, failure and a second run for stale progress. With Focus on Run on, pan
+away and recompute with Run already on. Verify that the canvas centers before
+tracing, once for each solver even when it receives multiple scene branches.
+
+### Obstacle inputs and clearance
+
+Open an existing Grasshopper definition with Building Obstacle, Tree Obstacle
+and Scene Options. Verify the existing wires still connect. Feed each obstacle
+component a valid open polysurface, surface, extrusion and mesh. Each should
+emit one Obstacle. Replace the input with a curve or invalid mesh to check
+for an error and an empty output. Replace unsupported geometry with a surface
+or mesh to recover the definition.
+
+Use an open wall at X = 0 and a two-cell grid with eyes at X = 0.25 and
+X = 1.25 model units. Verify that Obstacle Clearance of 0.25 keeps both eyes,
+0.5 excludes the nearer eye by its existing ID, and lowering it to 0 restores
+both. Check with an open Brep and an equivalent open mesh. Use the same near
+eye as a standalone point to verify that 0.5 warns and keeps it active.
+
+### Horizontal section benchmark
+
+Compare direct obstacle intersections with sections reused at the exact
+observer eye elevation. Record section preparation time, ray tracing time,
+total time, and the number of distinct eye elevations. Compare nearest-hit
+distance within solver tolerance, hit flags, and obstacle IDs for both routes.
+Include open surfaces, meshes, tangent and coplanar faces, a shared-height
+observer grid, and observers at multiple elevations. Horizontal single rays
+can reuse an existing section. Inclined rays use direct geometry intersection.
 
 - **C42 Validate Inputs:** reuse solver policies for numbers, counts, directions,
   and supported geometry; report original IDs and rejection reasons.
@@ -113,3 +189,72 @@ Claims for a paper should distinguish:
 Test design and thresholds are project responsibilities.
 
 Previous: [07](07-Architecture.md) · Next: [09 — Roadmap](09-Roadmap.md).
+
+## Shared grid regression
+
+For Merged Boundaries, use two overlapping horizontal isovists and a third
+disjoint one at the same eye elevation. Check that the overlap loses its
+internal seam and that the disjoint loop remains. Repeat with a shared edge,
+an enclosed void, and the same plan footprint at a second eye elevation.
+
+Connect one Grid Observer to two scenes. Place a small closed obstacle at
+eye height around one cell center in scene A. Preview should place one eye
+above each face center.
+Leave scene B empty of obstacles. Solve both and build a separate heatmap
+from each result using Result Metrics. Connect Select Metric set to Ray Count
+to Metric and connect only Metric Data to Heatmap. Only A should report
+the cell with the blocked eye as excluded. Compare each colored cell against
+the metric value of its own observer. Recompute B, then A, and verify both maps stay
+unchanged. Changing Intersection Tolerance must not change scene exclusions. Connect the grid
+twice to one scene and check that duplicate IDs produce an error.
+
+For a full sphere of depth D without obstacles, select volume and compare
+against 4πD³/3 as spacing decreases. Confirm that 2D results report missing
+volume and that a valid zero hit count remains zero.
+
+With Run disabled, put a Point Observer eye inside a closed box, then
+on its face. Both cases must produce a Scene error identifying the point
+and obstacle. Raise Eye Offset Z above the box and confirm the error clears.
+Repeat with a grid. Inspect Observers must show the surviving IDs and report
+the excluded ones before a solve. A fully excluded grid produces a warning
+and empty results. Repeat with a closed mesh and test contact on an open face.
+
+## Preview and scene files
+
+In Rhino 8 connect a raw FOV, a sampled FOV, a point, a grid and a scene
+in turn to Preview. Check that connected ports survive, unwired irrelevant
+ports disappear and boundaries and rays follow the eye indices. Save and
+reopen the definition. Verify grid generation alone outputs no mesh or rays.
+
+Create a mixed scene with point and grid sources, asymmetric angular limits,
+a closed mesh and a Brep. With Write disconnected or false, check the warning, empty Scene output and
+absence of file changes. After a successful write, toggle false again and
+verify the output clears and the previous file stays intact. Enable
+Write, then connect Read JSON to the saved file. Compare the original and
+restored scenes in Preview and Inspect Observers. Confirm identical IDs,
+eye positions, exclusions, mesh faces and sampled ray counts. Repeat for
+single direction, horizontal and cone views. Recompute the reader after
+changing View Depth. Change Scene Name and verify both folders remain.
+
+## Simulation diagnostics
+
+Use a saved scene with a short horizontal view and deliberately high
+intersection tolerance. Check that the solver and Inspect Results identify
+each invalid eye and give a specific reason. Match Invalid Points to Invalid
+Observer IDs and Invalid Rays branches. Excluded points belong only to the
+filtered grid samples. Reduce tolerance and verify the previous log entry
+remains and the new run is appended. Check write failures with a read-only
+log and confirm that a successful solve still returns Results.
+
+## Observer clearance
+
+Use a one-unit square grid spacing, a closed rectangular boundary and a
+vertical box with a face 0.25 units from an eye. At Obstacle Clearance 0.25
+that sample should survive. At 0.26 it should disappear. Repeat using a mesh.
+With Boundary Clearance 0.1 only the outer row and column on each side
+should disappear from an otherwise empty rectangular grid. Change Eye Offset Z
+and verify the edge filter is unchanged. Check the original grid, validated
+scene, heatmap, log and JSON round trip. A standalone eye 0.25 units away must pass at 0.25 and warn at 0.26.
+Check both IDs and distances in the warning. Confirm the point remains in
+Scene and Results, including after Read JSON. Direct contact still gives an error.
+Changing Boundary Clearance alone must never reject a standalone eye.

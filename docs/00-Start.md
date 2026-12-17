@@ -10,10 +10,7 @@ tags: [visibility, planning]
 
 ## Purpose
 
-This is the documentation entry point for the Isovist plugin. The project is no
-longer documentation-only: a Python/GhPython beta exists in
-`beta-version-development/python/` and is being used to stabilize the contract
-before the C# plugin implementation.
+This is the documentation entry point for Galago, a C# Grasshopper plugin for visibility analysis.
 
 ## Reading order
 
@@ -31,9 +28,9 @@ before the C# plugin implementation.
 | [10 — References](10-References.md) | What supports the methods? |
 | [11 — Beta Scope](11-Beta.md) | What is the first usable beta? |
 | [12 — Research Plan](12-Research-Plan.md) | What capabilities and evidence are needed for a paper? |
+| [13 - Visibility vocabulary](13-Visibility-Vocabulary.md) | Which components and ports work together? |
 
-For current implementation work, read **map.md → 11 → TESTING.md** first. For
-broader planning, read **11 → 01 → 02 → 09**.
+Start with the [project map](../map.md) for implementation status and paths.
 
 ## Documentation rules
 
@@ -41,8 +38,8 @@ broader planning, read **11 → 01 → 02 → 09**.
 - Use stable component IDs **C01–C46** and reference IDs **R01–R20**.
 - A component family may contain several modes or outputs; these are not separate installed tools.
 - Distinguish proposed methods, implementation, and validated results.
-- Python beta files may share small local modules when that keeps the Grasshopper
-  workflow simpler.
-- C# will use Core/Wrapper separation.
+- Keep analysis in Core and Grasshopper integration in Wrapper.
 
-Next: [01 — Product](01-Product.md).
+See [Visibility Vocabulary](13-Visibility-Vocabulary.md) for the active FOV and sampling contract.
+
+Next: [01 - Product](01-Product.md).

@@ -11,7 +11,7 @@ tags: [visibility, planning]
 ## Purpose and citation rules
 
 The shared bibliography for all planned tools. Original PDFs and research images
-remain in `references/` and `images/`.
+remain in `references/` and `../graphics/research/`.
 
 References support concepts, algorithms, or APIs—not necessarily components with
 the same names. Mark project-specific formulas, schemas, defaults, and policies
@@ -180,11 +180,11 @@ citation or an algorithm requirement until identified.
 
 | Topic | Images |
 |---|---|
-| Methods | [Comparison](<images/visibility methods.jpg>), [Capture1](images/Capture1.jpg) |
-| Terrain | [Viewshed](images/viewshed.jpg), [2.5D](images/2.5D.jpg) |
-| 3D | [Visibility](<images/3d visibility.jpg>) |
-| Graph | [Graph](<images/visibilty graph.jpg>), [1](<images/visibilty graph 1.jpg>), [2](<images/visibilty graph 2.jpg>) |
-| Display | [Heatmap](<images/visibilty graph heat map.jpg>) |
+| Methods | [Comparison](<../graphics/research/visibility methods.jpg>), [Capture1](../graphics/research/Capture1.jpg) |
+| Terrain | [Viewshed](../graphics/research/viewshed.jpg), [2.5D](../graphics/research/2.5D.jpg) |
+| 3D | [Visibility](<../graphics/research/3d visibility.jpg>) |
+| Graph | [Visibility graph](../graphics/research/visibility-graph.jpg) |
+| Display | [Visibility graph heatmap](../graphics/research/visibility-graph-heatmap.jpg) |
 
 Identify original sources, captions, and reuse permissions before publication.
 These images are not numerical test fixtures.

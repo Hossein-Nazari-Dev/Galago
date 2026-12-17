@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Galago</AssemblyName>
+    <RootNamespace>Galago.Grasshopper</RootNamespace>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile
+      Include="..\Galago.Core\**\*.cs"
+      Exclude="..\Galago.Core\bin\**;..\Galago.Core\obj\**"
+      Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Reference Include="RhinoCommon">
+      <HintPath>$(Rhino8SystemDir)\RhinoCommon.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Grasshopper">
+      <HintPath>$(Rhino8GrasshopperDir)\Grasshopper.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GH_IO">
+      <HintPath>$(Rhino8GrasshopperDir)\GH_IO.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource
+      Include="..\..\icons\*.png"
+      Link="icons\%(Filename)%(Extension)"
+      LogicalName="Galago.Grasshopper.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="CreateGrasshopperPackage" AfterTargets="Build">
+    <PropertyGroup>
+      <GalagoPackageDir Condition="'$(GalagoPackageDir)' == ''">$(MSBuildProjectDirectory)\..\..\artifacts\Galago</GalagoPackageDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(GalagoPackageDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(GalagoPackageDir)\Galago.gha" />
+  </Target>
+</Project>

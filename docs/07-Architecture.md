@@ -10,54 +10,30 @@ tags: [visibility, planning]
 
 ## Purpose
 
-Define implementation boundaries and **C33–C41**. The current implementation
-work is the Python/GhPython beta in `beta-version-development/python/`.
+Define implementation boundaries and **C33-C41**.
 
 ## Architecture contract
 
-**Python beta:** GhPython-friendly files with simple inputs and outputs. Shared
-logic may live in local sibling modules when it prevents duplicated solver,
-result, obstacle, or metric behavior. Components that import local modules should
-reload those modules with `importlib.reload(...)` to avoid stale GhPython cache.
-Do not use C# plugin dependencies in the Python beta.
-
-**C#:** Core accepts Rhino geometry and numbers, owns calculations/result types,
-and does not access Grasshopper or the active document. Wrapper owns parameters,
-document settings, conversion, messages, preview, and Bake. Define Rhino object
-ownership/disposal and avoid mutating input geometry.
-
-```text
-beta-version-development/python/   Python/GhPython beta
-beta-version-development/*.gh*     Grasshopper beta definitions
-docs/                             Numbered design reference
-map.md                            Current implementation map
-```
-
-The future C# plugin should use:
-
-```text
-plugin-csharp/core/      Calculations and result contracts
-plugin-csharp/wrapper/   Grasshopper integration
-```
-
-Do not create parallel legacy/core variants.
+- `src/Galago.Core/` owns geometry calculations, metrics and result types. It uses RhinoCommon.
+- `src/Galago.Grasshopper/` owns input conversion, parameters, messages, preview and Grasshopper integration.
+- The Grasshopper build compiles Core into the single installable `Galago.gha`.
 
 ## Technical plugin architecture
 
 The plugin should be built as two assemblies or two clearly separated projects:
 
 ```text
-Isovist.Core
-Isovist.Grasshopper
+Galago.Core
+Galago.Grasshopper
 ```
 
-`Isovist.Core` is the reusable calculation layer. It owns domain records,
+`Galago.Core` is the reusable calculation layer. It owns domain records,
 validation, visibility solving, isovist assembly, and metrics. It may use
 RhinoCommon geometry types, but it must not reference Grasshopper, read the
 active Rhino document, create document objects, draw previews, or show UI
 messages.
 
-`Isovist.Grasshopper` is the wrapper layer. It owns component classes,
+`Galago.Grasshopper` is the wrapper layer. It owns component classes,
 parameters, default values, data-tree conversion, runtime messages, preview, and
 optional bake/export commands. It should translate Grasshopper inputs into Core
 requests, call Core once, and translate Core results back into Grasshopper
@@ -226,7 +202,7 @@ analytical results.
 
 ## Acceptance
 
-- Python beta logic tests pass, and Grasshopper acceptance scenes are documented.
+- Managed regression checks pass, and Grasshopper acceptance scenes are documented.
 - Future C# Core compiles without Grasshopper references.
 - Document parameter names, types, access, defaults, units, and null policies.
 - Preserve observer/obstacle/sample correspondence through Unpack and filtering.

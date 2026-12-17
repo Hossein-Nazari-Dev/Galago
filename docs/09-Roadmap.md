@@ -15,17 +15,17 @@ lives in [../map.md](../map.md). Complete one small component/mode through
 implementation and tests before expanding it. Check a task only after code,
 acceptance tests, and docs are complete.
 
-Use standalone Python first for method review, then C# Core/Wrapper. Pure GH/UI
-tools may mark Python as N/A with a reason.
+Develop methods in C# Core and integrate them through the Grasshopper wrapper.
 
 ## Decisions
 
 | Decision | Status |
 |---|---|
-| Focus beta on Rhino.Geometry Python first, then C# Core/Wrapper | Active |
+| Maintain C# Core and Grasshopper wrapper | Active |
 | Flat numbered documentation plus `map.md` for current implementation | Active |
-| Beta scope document | Added in [11 — Beta Scope](11-Beta.md) |
-| Final brand | Open; working name: Spatial Visibility Toolkit |
+| Beta scope | Include every currently implemented workflow. See [11 - Beta Scope](11-Beta.md). |
+| Version 1 | Add agent movement after beta and evaluate visibility along the route. |
+| Final brand | Galago |
 | Mesh engine with separate direct-Brep mode | Proposed; confirm before C13 |
 | Center-axis convention for limited FOV | Proposed; confirm before C01/C14 |
 | Tolerances, defaults, empty/invalid policies | Open; Stage 0 |
@@ -33,13 +33,12 @@ tools may mark Python as N/A with a reason.
 
 ## Stage 0 — Contracts
 
-- [ ] Confirm the beta scope in [11](11-Beta.md) and first-release scope in [01](01-Product.md).
+- [x] Record beta and version 1 scope in [11](11-Beta.md) and [01](01-Product.md).
 - [ ] Agree on units, Eye/Position, direction/FOV, and tolerances in [03](03-Inputs.md).
 - [ ] Define origin/target hits, ties, and empty Scene behavior.
 - [ ] Select the initial Result fields from [07](07-Architecture.md).
 - [ ] Specify T01/T02/T03/T16 thresholds before implementation.
-- [x] Create `beta-version-development/python/`.
-- [ ] Create `beta-version-development/plugin-csharp/` after Python beta contract stabilizes.
+- [x] Create the C# Core and Grasshopper wrapper projects.
 
 ## Stage 1 — Complete 2D workflow
 
@@ -91,6 +90,8 @@ See [12 — Research Plan](12-Research-Plan.md) for requirements and experiments
 
 ## Stage 5 — Paths and coverage
 
+- [ ] Version 1: define the agent movement contract, including route source,
+  steps, viewing direction and per-step visibility results.
 - [ ] C10 Path Samples → C29 Path Visibility.
 - [ ] C30 Cumulative Visibility → C31 Coverage.
 - [ ] C32 Compare Scenarios, C40 Path Profile, C41 Bake.
@@ -111,11 +112,11 @@ Outputs: name, type, access, units, null policy
 Method and sources:
 Dependencies and decisions:
 Tests and thresholds:
-Actual Python / C# / Rhino / GH outcomes:
+Actual C# / Rhino / Grasshopper outcomes:
 Status: design / developing / needs correction / accepted
 ```
 
-**Next:** validate the existing Python beta inside Grasshopper, especially
+**Next:** validate the C# beta in Grasshopper, especially
 obstacle geometry resolution and hit-point generation.
 
 This roadmap is an engineering plan; method sources are in [10](10-References.md).

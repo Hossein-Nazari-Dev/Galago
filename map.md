@@ -1,376 +1,315 @@
 # Project Map
 
-## Current Focus
+## Architecture
 
-Beta version for 2D isovist analysis in Rhino/GhPython.
+- `src/Galago.Core/` contains the RhinoCommon-based visibility solver, observer
+  and obstacle models, results, metrics and heatmap generation.
+- `src/Galago.Grasshopper/` wraps Core for Grasshopper. Generic inputs are
+  unwrapped by `GrasshopperValue` before Core validation. Single-type ports use
+  typed parameters and goo. Inputs that accept multiple domain types are generic.
+- `Galago.sln` builds the wrapper with Core compiled into the same assembly.
+  The Core project can also be built on its own.
+- `artifacts/Galago/Galago.gha` is the generated installable package.
+- `icons/` holds the plugin icons. The Hub icon is also the assembly and tab icon.
+- `docs/00-Start.md` indexes design notes. Research figures live in
+  `graphics/research/`, and reference papers live in `docs/references/`.
 
-## Working Folder
+## Component source folders
 
-```text
-beta-version-development/
-  python/
-  csharp/
-```
+`src/Galago.Grasshopper/Components/` follows the toolbar groups with `Fov/`,
+`Observers/`, `Obstacles/`, `Solve/`, `Results/` and `Utilities/`.
+The shared `GalagoComponent.cs` stays at the root of `Components/`.
 
-## C# Plugin Direction
+## Grasshopper toolbar
 
-Plugin display name: `Galago`. Assembly/file names remain `CALAGO` for compatibility.
+- **0 FOV**: Single Direction FOV, Horizontal FOV, Cone FOV, Spatial FOV,
+  Angular Map and Sample FOV.
+- **1 Observer**: Point Observer, Grid Observer, Path Observer and Surface Observer.
+- **2 Obstacle**: Building Obstacle, Building Assembly and Tree Obstacle.
+- **3 Solve**: Visibility Scene, Scene Options, Solver Options, Line of Sight, Isovist 2D and
+  Isovist 3D, each with a Quick solver.
+- **4 Results**: geometry, metrics and heatmaps.
+- **Utilities**: Preview, Preview Scene, Read JSON, Open Directory, observer and result inspection, plus Galago Hub.
 
-Use a core/wrapper structure:
+Custom parameters are hidden from the toolbar and remain available as typed
+component ports.
 
-- Core: `beta-version-development/csharp/src/Calago.Core`
-  contains analysis objects and solvers, independent from Grasshopper component
-  UI.
-- Wrappers: `beta-version-development/csharp/src/Calago.Grasshopper`
-  contains Grasshopper components that convert inputs, call core, and expose
-  user-friendly outputs.
-- Assets: `beta-version-development/csharp/assets/calago_icon_24.png` is the
-  fallback 24px toolbar icon. Component-specific icons are stored beside it
-  for clear mappings such as FOV, observer, obstacle, environment, solver, and
-  compact 2D isovist components.
-- Build entrypoint: `beta-version-development/csharp/CALAGO.sln`.
-- Current output: `Calago.Grasshopper` builds `CALAGO.dll`.
-- Packaging compiles `Calago.Core` source into the Grasshopper assembly, so the
-  installable plugin does not require a separate `Calago.Core.dll`.
-- The solution default build targets the Grasshopper project only. `Calago.Core`
-  remains buildable as a separate project for contract checks, but it is not a
-  runtime dependency of the `.gha` package.
-- Grasshopper package target copies installable files to
-  `beta-version-development/csharp/artifacts/CALAGO/`:
-  `CALAGO.gha` and `assets/calago_icon_24.png`.
-- Core code and icon assets are embedded in `CALAGO.gha`; copied `assets/`
-  files are fallback/dev artifacts, not required for normal install.
+Path Observer samples the centers of equal-length curve segments. Station
+Spacing controls the maximum segment length. Ribbon Width controls the
+display width independently. Follow Path aligns directional fields of view
+with the tangent, using its XY projection for horizontal FOVs. Surface
+Observer meshes a Surface or Brep using Grid Spacing as its target maximum
+edge length. Each mesh face has one eye. An existing mesh uses its input
+faces. Both provide cells to Result Metrics and Heatmap by observer ID.
+Heatmap uses the same eye-level offset and respects filtered and excluded
+observers. Path distances are recorded in the results manifest.
+Scene JSON v3 preserves both sources and reads existing v1 and v2 scenes.
 
-Implemented C# beta components:
+The [beta scope](docs/11-Beta.md) includes all implemented workflows, including
+Isovist 3D and Visibility Graph. The [version 1 plan](docs/01-Product.md) adds
+agent movement after beta.
 
-- FOV: `Single Ray FOV`, `Horizontal FOV`
-- Observer: `Point Observer`, `Observer Grid`
-- Obstacles: `Building Obstacle`, `Tree Obstacle`
-- Solve: `Visibility Scene`, `Ray Visibility Solver`, `Isovist 2D Solver`
-- Compact: `Quick Isovist 2D`
-- Results: `Isovist Metrics`, `Isovist Geometry`, `Metric Keys`,
-  `Select Metric`, `Heatmap`
-- Help: `Galago HUB`
+## Visibility workflow
 
-Current icon mapping:
+`FOV -> Sample FOV -> Sampled FOV -> Observer -> Visibility Scene -> Solver`
 
-- `fov_1d.png`: `Single Ray FOV`
-- `fov_2d.png`: `Horizontal FOV`
-- `point_observer.png`: `Point Observer`
-- `grid_observer.png`: `Observer Grid`
-- `building_obstacle.png`: `Building Obstacle`
-- `tree_obstacle.png`: `Tree Obstacle`
-- `environment.png`: `Visibility Scene`
-- `isovist_2d_solver.png`: `Isovist 2D Solver`
-- `isovist_2d_compact.png`: `Quick Isovist 2D`
-- `calago_icon_24.png`: fallback icon for Help and result components until
-  clearer dedicated icons are designed.
+The [visibility vocabulary](docs/13-Visibility-Vocabulary.md) defines the
+data contracts, terminology and checks for this workflow.
 
-Planned C# components:
+- FOV holds angular coverage, viewing orientation and view depth. Sample FOV
+  stores the sampled directions with the FOV. Point Observer and Grid Observer
+  take Sampled FOV and use each eye position as the ray origin.
+- Angular Map outputs Angular Limits for Spatial FOV. The four limits
+  substitute for the symmetric opening angles when connected.
+- Preview shows the FOV Boundary at world origin for raw FOV input. Sampled
+  FOV adds Sampled Rays. Observer sources preview from each eye with matching
+  branch paths. Line of Sight and Isovist 2D use those same directions.
+- Solver Options takes Refine Boundary first, followed by Intersection Tolerance,
+  Chord Error, Angular Threshold and optional Focus on Run (default off).
+  Focus on Run centers the active canvas before the solver starts, once per
+  Grasshopper solution when Run is on.
+  Reconnect the first two wires by name in definitions with the older port order
+  and check the toggle and tolerance before running.
+- Quick solvers use the standard Grasshopper component and skip panel calculations.
+- Isovist 2D summarizes scene sources across branches as Point, Points, Grid,
+  Grids or Mixed even with Run off. Symbols indicate type only, independent of results.
+  Line of Sight and Isovist 3D show the first valid observer projection and ID.
+- Scene solvers report state, solved observer count, traced ray count and elapsed solve
+  time on their Grasshopper capsule. Their first output, Results, connects to
+  Result Geometry for boundaries, traced rays and points.
+  While solving they repaint the capsule with the current stage, completed
+  observers, base-ray percentage, elapsed time and an estimated time for base
+  rays when enough work has been measured. The capsule shows Loading results
+  during result publication through the end of the Grasshopper solution, and
+  Saving results during an optional export. Repaints run on the host thread
+  with throttling during tracing. The geometry solve remains synchronous.
+- Visibility Graph consumes a verified Scene. Directed mode uses each source
+  FOV and depth. Undirected mode uses mutual line of sight. Optional graph
+  View Depth limits both modes. Quick Visibility Graph builds a centered
+  observer grid from Boundary and emits an undirected graph. Both support
+  Results and Folder. Result Geometry exposes graph eyes, edges and target
+  IDs. Result Metrics and Heatmap share graph node IDs and grids. Graph
+  folders contain edges.csv and node connectivity in metrics.csv.
+- Result Geometry appends Merged Boundaries as a curve list. It unions valid
+  2D footprints at each distinct eye elevation using the active model
+  tolerance. Separate regions and interior holes retain their own closed loops.
+  Result Geometry selects output ports by result family between solutions.
+  Line of Sight shows ray outputs, Isovist 2D adds boundaries, Isovist 3D
+  adds meshes, and Visibility Graph shows nodes, edges and target IDs.
+  Mixed inputs show the union. Wired ports remain and are empty for
+  incompatible results.
+- Apply Filter builds one optional Filter for Result Geometry and Result
+  Metrics. Hit Classes accepts Opaque, Transparent and Plant. Obstacle IDs
+  and Observer IDs match exact IDs. Values are alternatives within one list
+  and conditions combine across lists. Visibility Graph accepts Observer IDs.
+  Graph geometry shows links with both endpoints selected; metrics report
+  the selected rows of the solved graph.
+- With a contact filter, Automatic chooses Contact Ratio. It counts base rays
+  reaching at least one matching contact and divides by all base rays. Distance
+  metrics use the nearest matching contact on each selected ray. Area and
+  Volume describe the original isovist of each selected observer. Heatmap
+  receives the same values and grids restricted to the selected observer IDs.
+- Visibility Scene rejects duplicate observer and grid IDs. Each solver stores
+  blocked cell indices by grid ID in its own Results. A shared grid stays
+  unchanged when another solver runs with different obstacles.
+- Normal solvers read Visibility Scene. Quick solvers construct observers and
+  obstacles from eye points and raw geometry. Quick Line of Sight uses a shared
+  direction, Quick Isovist 2D samples a full horizontal turn, and Quick Isovist 3D
+  samples a full sphere.
+- Building Obstacle, Tree Obstacle, quick solvers and saved scenes share the
+  Core obstacle contract. Valid Breps, meshes, surfaces and extrusions can be
+  open or closed. Obstacle components report invalid or unsupported geometry at
+  the input. Quick line-of-sight and isovist solvers warn when they skip an
+  unsupported type.
+- All six solvers accept optional Solver Options and have an independent Run.
+  Refine Boundary, Chord Error and Angular Threshold apply to Isovist 2D only.
+- The spatial solver uses sampled endpoints to construct a closed mesh and
+  reports an approximate volume. Read the mesh through Result Geometry and
+  the volume through Result Metrics.
+- Result Metrics reads Results, Metric (text, Automatic) and optional Reference
+  Direction (vector), all items. Select Metric is a standalone native Grasshopper
+  Value List. A Panel can supply a metric key or label instead. Automatic chooses
+  Mean Distance for line of sight, Area for 2D and Volume for 3D. A metric
+  unsupported by the solver warns and produces no output. Drift Angle returns
+  degrees and requires a nonzero XY reference. Missing or invalid references
+  warn and suppress output only for that metric. Metric Data is an item for Heatmap.
+  Values and Observer IDs are aligned lists. Missing Value Observer IDs identifies
+  unavailable values. Use Inspect Results for statuses.
+- Results retain grid IDs, ordered cells, corner geometry, one center Observer ID per
+  cell, and excluded IDs. The eye is offset vertically from the cell center. Metric
+  Data carries these alongside the numeric lookup. No disk access is needed.
+- Heatmap takes Metric Data and optional Style (items). One Heatmap and Mesh
+  branch per grid share the visible-cell domain of the same result. Point-only
+  inputs provide values but no grid. Deconstruct Heatmap exposes the grid ID,
+  cell colors, values, indices, excluded and missing indices, range and legend.
+  Grid Preview and Heatmap mesh corners are raised using the same Eye Offset Z
+  as the observer. The Legend geometry tree has one branch per result with
+  color swatches and text dots. Heatmap Style sets the color domain, palette,
+  steps, optional legend plane and optional swatch height.
+  Optional Min and Max override the corresponding Color Range limits. Any
+  unpinned endpoint uses the data range. Step sets the numeric spacing between
+  legend samples and includes the endpoints. Round Precision defaults to four
+  decimals and applies to display labels.
+- Visibility Scene checks eyes at a contact tolerance of 0.001 model units.
+  A standalone point inside or on an obstacle is an error. For grid inputs,
+  grid samples are excluded for contact and optional clearance violations.
+  Inspect Observers summarizes exclusions by reason. The simulation log
+  lists each excluded ID under its reason.
+  Solver Options does not change validation. Cells touching excluded observers
+  are blocked. Unexpected missing observer values produce a separate warning.
+- Inspect Observers and Inspect Results expose diagnostics. Galago Hub provides
+  a link to the Galago project repository.
 
-- Solve: `Solver Settings` for tolerance and carefully tested execution options.
-- Compact: `Legacy Isovist` as a compatibility/reference component only. It may
-  implement the simple native-style algorithm inside its wrapper, but it must
-  not enter `Calago.Core` or become the recommended solver path.
-- Help: `Sample Loader` for opening bundled examples and tutorial scripts after
-  real sample files exist in the package.
+## Optical obstacles
 
-Do not port incomplete Python experiments blindly. Treat the Python beta as the
-behavioral reference, then migrate stable contracts into C# core classes.
-Current C# build is compile-verified, but Rhino/Grasshopper loading and runtime
-behavior still require manual host testing.
+Building Assembly takes optional opaque and transparent geometry lists with at
+least one part, plus an optional ID. It emits one typed Obstacle. Tree Obstacle
+appends optional Porosity as a percentage (0 by default, or 5–95). Scene
+validation uses the actual parts and their physical clearance. Sight rays
+cross glazing and use a repeatable, order-independent sample per sight line
+and tree ID at a porous crown. Use distinct tree IDs for independent samples.
+Isovist 2D skips adaptive refinement at porous contacts. Visibility Graph
+applies the same optical rule to each link.
 
-## C# Interface and Diagnostics (2026-11-18)
+Preview Scene reads one typed Scene and shades opaque parts navy, transparent
+parts light blue, and plants green. Porous crowns display a percentage label. Its canvas
+legend matches the Rhino viewport. It has no outputs and does not run a solver.
+Result Metrics exposes Building Blockage Ratio and Tree Blockage Ratio as the
+share of all base rays stopped by each type. Both feed Heatmap. Ray exports
+append ordered passages, and metric exports append the two ratios. Scene JSON
+v2 preserves assemblies and porosity. The reader also supports v1.
+Result Geometry appends Opaque Hit Points, Transparent Hit Points and Plant Hit
+Points as point trees grouped by observer. Transparent contacts are recorded
+before the ray ends. Plant points include both passages and stops. The existing
+Hit Points and Obstacle Hit? outputs describe ray stops.
 
-- Existing component GUIDs, input/output order, types, and access modes are
-  preserved. New outputs are appended. Saved-document loading still needs host QA.
-- `Depth` is displayed as `View Distance`; `Resolution` as `Ray Spacing (deg)`;
-  `Eye Height` as `Eye Offset Z` (world Z, not height above terrain).
-- Quick Isovist 2D accepts **Eye Points** and raw **Obstacle Geometry**;
-  Visibility Scene accepts observer objects and typed obstacle objects.
-  Empty obstacles are allowed for free-space analysis.
-- `Horizontal FOV` adds Ray Count and Actual Ray Spacing (deg). ActualResolution
-  now reports the actual limited-fan spacing; ray sampling itself is unchanged.
-- `Select Metric` adds Missing Value Observer IDs. `Heatmap` adds Missing Data
-  Cell Indices, separate from Excluded Cell Indices (obstacle/exclusion/no observer).
-- Debug / `Inspect Observers` accepts one point observer, grid, or scene. It
-  exposes IDs, base points, eye points, ray counts, distances and input warnings.
-- Debug / `Inspect Results` exposes recorded status, per-observer ray/hit counts,
-  exclusions, invalid IDs and warnings, including duplicate IDs. It reads stored
-  results only and does not certify geometric accuracy or repeat intersection tests.
-- The unused Grid Clearance input remains in its original slot, marked unavailable.
-  Nonzero values are rejected explicitly instead of silently having no effect.
-- HUB's `Project Page` label replaces `Check Update`; it opens the repository and
-  does not perform a version check. UI branding is Galago; namespaces and package
-  filename remain unchanged.
-- Python scripts and existing GH/GHX canvas labels remain the legacy beta interface.
+## Observer clearance
 
-## Heatmap Styling (C#, 2026-11-18)
+- Connect Scene Options to the optional sixth input of Visibility Scene.
+  Both clearances are finite nonnegative numbers in model units (item,
+  default zero). A missing connection retains the original contact checks.
+- Obstacle Clearance tests 3D eye-to-surface distance. Boundary Clearance
+  tests distance to the grid curve translated by Eye Offset Z. Exclude only
+  distances strictly below the requested clearance. Contact within 0.001
+  model units still counts as blocked. Obstacle Clearance applies to both observer types.
+  A standalone eye below clearance but outside contact tolerance stays
+  active. Visibility Scene and Read JSON warn with both IDs and distances.
+  The simulation log records these warnings. A grid eye is excluded. Boundary Clearance is grid-only.
+- Each excluded ID has one reason, in order of precedence: obstacle contact,
+  obstacle clearance, boundary clearance. The source grid remains intact.
+  Scene previews and heatmaps use the filtered IDs. Files store both settings
+  and Read JSON reapplies them. Files without sceneOptions use zero clearance.
 
-- Ready palettes: Blue - Yellow - Red (existing default), Blues, Greens, Heat,
-  Blue - White - Red, and Grayscale. These are built-in color-stop designs, not
-  claims of perceptual uniformity. Select via **right-click Heatmap Style > Palette**.
-  Custom Palette Colors override the selected preset; Reverse applies to both.
-- Preset selection is stored in the GH document and records an undo event.
-  The component caption and appended Active Palette output show the effective
-  palette (Custom when overridden), including reversal. Old documents without a
-  stored preset use the unchanged default. Host save/reload/undo testing is pending.
-- `HeatmapPalettes` in Core/Display owns the shared read-only palette catalog;
-  HeatmapStyle's default uses that catalog as well. Existing ports/GUID stay intact.
+## Scene files and preview
 
+- Grid Observer and Point Observer each return one typed item. Preview receives
+  one generic Source. It adapts the geometry outputs between solutions, keeping
+  wired ports empty when the current source has no matching data.
+- Visibility Scene accepts Observer Sources and optional Obstacles as lists.
+  Scene Name (text, Unknown), Path (text, current user Documents/Galago) and
+  Write (Boolean, false) are items. A blank name or path uses its default.
+  With Write off or unconnected, Visibility Scene warns and returns before
+  validation, file access or Scene output. Read JSON remains independent.
+  Each valid recompute with Write enabled replaces the matching Galago
+  scene.json in the named subfolder using a temporary file. Use distinct names
+  across branches to retain separate scenes. Writing is independent of Run.
+  Folder returns the absolute scene directory only after a successful write.
+  Connect one Folder to Open Directory and click Open to browse it in Windows
+  Explorer. Recomputing the definition never launches Explorer.
+- The Grasshopper Scenes folder owns file access and versioned Galago.Scene
+  JSON. It stores Rhino geometry, original sources, IDs, sampled FOV settings
+  in radians and model units. It excludes results and solver options.
+- Read JSON accepts scene JSON text or an absolute path to the project folder,
+  solver folder, scene.json or results.json. A solver folder carries an independent
+  scene.json for the run, including Quick exports. Reading results.json uses that
+  adjacent snapshot. A missing snapshot never falls back to a later project scene.
+  In the normal Results/<solver> layout the project remains the output root.
+  A detached solver folder can be read independently.
+  Recompute to reload. It rebuilds and validates sources in their original
+  order. Invalid files or mismatched units produce errors. Use the resulting
+  Scene directly with Preview, Inspect Observers or a matching scene solver.
 
-- `Display / Heatmap Style` creates immutable `HeatmapStyle` settings in Core/Display.
-  Inputs: optional **Color Range** (Construct Domain), optional **Palette Colors**
-  (two or more Color Swatches via Merge, or sampled Gradient colors), and
-  **Reverse Palette**. Stops are evenly spaced from low to high; interpolation
-  is linear in RGBA channels. Default palette remains blue-yellow-red.
-- Connect Style to Heatmap's appended **Style** input. Share a fixed range and
-  palette across maps of the same metric and units for consistent comparisons.
-- Empty Color Range means automatic min/max of the **visible cell averages**,
-  not all observer values. Excluded and missing cells do not affect the range.
-  A shared automatic style still resolves independently on each heatmap.
-- Existing Min/Max ports remain in place. Without Style they support legacy
-  manual/partial bounds; with Style, supplying either legacy bound is an error.
-  There is no silent precedence between the two controls.
-- Out-of-range values retain their numeric values and use endpoint colors.
-  Constant data retains its actual equal-ended range and uses the middle color;
-  no synthetic +1 range is added. An empty automatic map has no range/legend.
-  A complete fixed range can still produce a legend for an empty map.
-- Appended Heatmap outputs: **Used Color Range**, **Legend Values**, **Legend Colors**.
-  These are matched legend data (11 samples, or one for a constant range), not
-  a viewport legend widget. Mesh and legend use the same color-mapping function.
-- Styling consumes stored metric data only. It rebuilds display geometry without
-  rerunning visibility. Existing result, cell/exclusion/missing index outputs and
-  component GUIDs are preserved. HeatmapData stores resolved limits and legend data.
-- `csharp/tests/Test-HeatmapStyle.ps1` checks mapping, range policies, reversal,
-  palette ownership and invalid inputs without native Rhino geometry.
-  `Test-ObstacleBoundary.py` also checks styled mesh/value alignment in Rhino;
-  native host execution and saved-canvas reload remain pending.
+## Simulation diagnostics
 
-## Python Components
+- Grasshopper runtime messages carry individual warnings and errors. The
+  solver reports every distinct warning. Inspect Observers and Inspect
+  Results no longer expose warning text ports.
+- Inspect Results returns invalid eyes and excluded grid eyes as point lists
+  aligned with the corresponding ID lists. Invalid Rays uses one tree branch
+  per invalid ID in list order. No visibility queries are repeated.
+- The wrapper remembers the directory and units after saving or opening a
+  scene file. On Run, each solver appends simulation.log under Results/<solver>
+  and replaces metrics.csv, rays.csv, scene.json and results.json after solving. Quick
+  solvers accept an optional final Path (absolute project directory, text item).
+  Leave it blank for memory-only runs. Raw pasted JSON has no directory.
+  Folder is the second output (text item) and points to the dataset after
+  successful publication. Errors saving the dataset leave Results available.
+  Use separate project folders for branches or runs that must be retained.
+  CSV rows use observer IDs, invariant decimals and empty fields for missing
+  values. Drift in the CSV is measured in degrees from world X. The manifest
+  stores options, units, observer geometry, grids, exclusions and CSV names.
+  A warning records a nonfatal issue. Error records rejected runs. Severe
+  error records unexpected exceptions with a stack trace and appears as an
+  error in Grasshopper. Failure to append reports a runtime warning.
+- Observer diagnostics include the eye, tolerance, ray and vertex counts,
+  shortest endpoint, distance range, hit counts and obstacle IDs. Missing
+  curves, insufficient vertices, failed area computation, nonfinite area
+  and area below the tolerance threshold are reported separately.
 
-Setup and wrappers:
+## Updating older definitions
 
-- `../component_paths.py`: helper component next to the Grasshopper file that outputs paths to beta Python scripts.
-- `fov1d.py`: one direction and depth.
-- `fov2d.py`: horizontal ray fan for full or limited FOV.
-- `point_observer.py`: one observer with eye point and FOV.
-- `grid_observer.py`: generates point observers from a planar boundary.
-- `read_observer_data.py`: unpacks a point or grid observer into observer IDs,
-  points, eyes, FOVs, grid rows/columns, indices, and records.
-- `get_observer.py`: selects one point observer from a point/grid observer by
-  observer ID, index, or nearest point.
-- `obstacle.py`: shared obstacle logic plus `BuildingObstacle` and `TreeObstacle`.
-- `building_obstacle.py`: thin GhPython wrapper for `BuildingObstacle`.
-- `tree_obstacle.py`: thin GhPython wrapper for `TreeObstacle`.
-- `environment.py`: groups observers and obstacles.
+- Grid Observer was displayed as Observer Grid in earlier builds. The
+  component GUID and port order stay the same. Surface Observer accepts
+  existing mesh inputs and adds Grid Spacing after Surface ID for Brep and
+  surface inputs.
 
-Obstacle wrappers must store resolved Rhino geometry in `.geometry`, not a GUID,
-ID, or Grasshopper reference. If a document object ID is supplied, resolve it
-through `rhinoscriptsyntax.coercegeometry` or `RhinoDoc.ActiveDoc` during wrapper
-creation. `geometry_type` is a debug output and should show a geometry type, not
-`Guid` or `str`.
+- Replace both Inspect components and reconnect by port name. Remove any
+  old wires to Warnings. Read the component messages on the canvas instead.
 
-Solvers:
+- Inspect Observers exposes Eye Points as its only point output. Reconnect
+  downstream wires by name after removing Base Points. Scene checks each eye
+  after applying Eye Offset Z, regardless of the location of the base point.
 
-- `isovist_solver.py`: generic solver; dispatches by `FOV1D` or `FOV2D`.
-- `isovist_1d_solver.py`: explicit solver for environments containing only `FOV1D` observers.
-- `isovist_2d_solver.py`: explicit solver for environments containing only `FOV2D` observers.
-- `isovist_2d_compact.py`: ready workflow wrapper for simple 360-degree 2D
-  isovist. It accepts observer points and obstacle geometry, creates a default
-  `FOV2D`, builds internal point observers/environment, runs the 2D solver, and
-  returns the same `IsovistResultSet` used by the advanced workflow.
-- Solvers return the shared `IsovistResultSet` from `isovist_result.py`.
-- Solver geometry support currently includes `Brep`, `Box`, `BoundingBox`,
-  `Extrusion`, `Surface`, `Mesh`, and objects with `ToBrep()`.
-- Solvers resolve geometry and convert supported obstacles once per solve.
-  Breps use curve/surface intersections and meshes use mesh/ray intersections.
-  Bounding boxes never substitute for actual geometry. Invalid or unsupported
-  obstacles raise an error instead of producing an unobstructed result.
-- 2D boundaries use sampled ray endpoints plus visible obstacle-edge refinement
-  at hit/miss transitions, so coarse resolution is less likely to draw through
-  simple Brep/Box obstacles.
-- Solver also adds local angular samples between adjacent hit rays near obstacles.
-  This improves curved obstacle boundaries without raising global FOV resolution.
-- Obstacle IDs are resolved against the current script document first, then the
-  active Rhino document. Legacy wrappers containing IDs are resolved at solve time.
-- Grid sampling uses the boundary plane and accepts only inside/on-boundary points.
-  Eye height remains a world-Z offset, and FOV2D remains horizontal.
-- Grid spacing is redistributed across the boundary bounding-box extents. If the
-  requested spacing does not divide the extent evenly, the remaining length is
-  spread across existing cells so the grid mesh reaches the boundary edge.
-- Grid mesh topology keeps cells whose cell center is inside/on the boundary,
-  even when some cell corners are outside. Those outside corners do not become
-  observers; they are display topology only.
-- Observer containment is handled at solve time. A standalone point observer
-  inside an obstacle raises an error. Grid-generated observers inside obstacles
-  are skipped before solving so the remaining grid observers can still run.
-- Environment tags grid mesh cells whose centers fall inside obstacles. Heatmap
-  uses that `blocked` flag to hide obstacle cells instead of recomputing
-  obstacle containment.
-- `Environment.grid_observer_clearance` can also skip grid-generated observers
-  that are outside obstacles but closer than the requested clearance distance.
-  This clearance policy does not remove standalone point observers.
+- Replace legacy multi-output observer grids in existing definitions and reconnect the single
+  output. Use Preview for Grid Mesh and Sampled Rays. Inspect Observers
+  supplies coordinates and IDs. Visibility Scene now uses Scene Name at the
+  previous ID position. Review Path and Write before enabling writes.
 
-Results and readers:
+- Replace the old multi-output Result Metrics and embedded Select Metric
+  instances. Add one Result Metrics per desired metric, connect Select Metric
+  to Metric and reconnect Reference Direction to the third input when required.
+  Reconnect numeric wires to Values and use Volume for former Isovist Volumes.
+  Wire Metric Data and optional Style to Heatmap.
+- Move former Tolerance and Refine wires to Solver Options. Connect Options
+  to the solver and keep execution wired to Run.
 
-- `isovist_result.py`: `RayResult`, `IsovistResult`, and `IsovistResultSet`
-  raw result classes. Ray results store hit obstacle ID and obstacle type so
-  downstream metrics do not need to read the environment again.
-- `read_isovist_result.py`: reads numeric result metrics such as area,
-  perimeter, distances, circularity, total hit counts, and hit counts by
-  obstacle type such as building/tree.
-- `read_isovist_geometry.py`: reads result geometry such as boundaries, rays,
-  endpoints, hit points, hit flags, obstacle IDs, and obstacle types.
-- `read_custom_result.py`: selects one result by observer ID or nearest observer
-  point and returns that observer's result/geometry payload.
-- `read_grid_metric_data.py`: unpacks `GridMetrics` / metric data objects into
-  observer IDs, points, values, dictionaries, and obstacle-type hit counts.
-- `read_heatmap_data.py`: unpacks heatmap output into visible cell indices,
-  cell values, cell colors, blocked cell indices, and mesh.
-- `TESTING.md`: manual Grasshopper test checklist for the Python beta.
-- `test_regressions.py`: standalone logic checks using Rhino test doubles;
-  these do not validate Rhino's native intersection engine.
+- Route solver Results through Result Geometry to reconnect geometry wires
+  from former solver outputs. Its rays and points are grouped by observer.
 
-Metrics and display:
+- Building and Tree Obstacle expose one Obstacle output. Reconnect any former
+  Geometry output consumers to the original geometry. Remove any wire to the
+  retired Grid Clearance port on Visibility Scene.
 
-- `isovist_metrics.py`: global metrics for one result. Beta metrics currently
-  include area, perimeter, min/mean/max distance, radial spread, circularity,
-  inverse circularity, drift magnitude/angle, hit/miss/ray counts, hit ratio,
-  hit counts by obstacle type, convex deficiency, and area moment elongation
-  for polygonal boundaries.
-- `grid_metrics.py`: per-observer metric data object for grid workflows.
-  This object is the preferred input to `Heatmap`; raw value lists are debug
-  outputs only.
-- `heatmap.py`: maps grid metric values onto `GridObserver` mesh/topology.
-  It keeps one value per grid mesh face. Center-inside boundary cells can use
-  the available observer corner values, so every heatmap face receives one
-  aggregated value. If a center-inside face has no observer-valued corners,
-  heatmap uses the nearest available observer value to the face center. Cells
-  tagged as blocked by `Environment` are skipped and returned as
-  `blocked_cell_indices`.
+- Insert Sample FOV between each field-of-view component and Observer. Move any
+  Horizontal POV spacing wire to Sample FOV and match its angle unit setting.
+  Check Horizontal FOV input wires after removing the former spacing port.
+- Use Angular Limits from Angular Map on Spatial FOV. The output
+  formerly labeled Mask occupies the same output position.
+- Replace removed preview controls with Preview's Source input. Use
+  Inspect Observers if an older definition needs the Eye Points output.
+- Reconnect Heatmap Style to Heatmap's Style port. For fixed color limits,
+  connect a domain to Color Range on Heatmap Style.
 
-## Architecture Rule
+## Verification and next work
 
-Solvers produce one `IsovistResultSet` object. Each item inside it is an
-`IsovistResult`. A result must be self-contained: it stores observer ID,
-observer set ID, position, eye, FOV metadata, rays, boundary, status, and
-warnings. Metrics, readers, preview, and heatmap consume stored results. They
-must not read back into environment objects and must not repeat visibility
-calculations. Heatmap may consume `GridObserver` topology for display only.
+After a Release build, run `tests/Test-FovSampling.ps1`, `tests/Test-HorizontalBoundaryRefinement.ps1`,
+`tests/Test-SpatialBoundaryTopology.ps1`,
+`tests/Test-GridMetricData.ps1`, `tests/Test-HeatmapStyle.ps1`, `tests/Test-SceneValidation.ps1` `tests/Test-SolverPanels.ps1`, `tests/Test-ResultWorkflow.ps1`, `tests/Test-SceneJson.ps1` and `tests/Test-Preview.ps1` in PowerShell 7.
+Use `docs/08-Validation.md` for Rhino/Grasshopper checks.
 
-Container components should preserve objects:
-
-- `Grid Observer` outputs a `GridObserver` object, not a raw observer list.
-- `Grid Observer` stores row/column/index metadata and a grid mesh for heatmap
-  display.
-- `Grid Observer` preview rays are grouped by observer. Python exposes nested
-  lists; the C# plugin exposes a Grasshopper data tree.
-- Observer IDs remain stable join keys, but detailed observer fields should be
-  unpacked through `Read Observer Data` instead of crowding setup components.
-- Use `Get Observer` when a workflow needs one observer from a grid by ID,
-  index, or nearest location.
-- Solver components output an `IsovistResultSet` object, not a raw result list.
-- Reader components unpack objects only when the user explicitly asks for raw
-  Grasshopper data.
-- Geometry readers should group rays, hit rays, endpoints, and hit points by
-  observer as Grasshopper data trees so users can extract one observer branch.
-- `Grid Metrics` should pass its metric data object to `Heatmap`; avoid wiring
-  raw value lists into production heatmap workflows.
-
-Observer components may output preview geometry, but those outputs must be named
-as preview data. Solved rays should come from `Read Isovist Geometry`, not from
-`Point Observer` or `Grid Observer`.
-
-At Grasshopper component boundaries, prefer duck-typing over `isinstance` checks
-for local classes. GhPython objects can come from separate script contexts, so
-class identity may not match even when the object has the expected shape.
-In the C# wrapper, generic Grasshopper inputs must be unwrapped before they enter
-core. For example, `Environment` accepts only actual `PointObserver` or
-`GridObserver` objects after wrapper/Goo unwrapping; it should not accept raw
-grid meshes or arbitrary objects as observer sources. Solver components must
-apply the same unwrapping to their `Environment` input before calling core;
-otherwise Grasshopper may pass a Goo wrapper and the solver will silently
-produce no output.
-The same rule applies to nested generic inputs: `Point Observer` and `Grid
-Observer` must unwrap their `FOV` input before casting it to `IFov`. Required
-generic inputs must fail at the receiving component, not create a partially
-valid core object and fail later in a solver.
-
-All C# components receiving a Grasshopper `Generic` object must call
-`GrasshopperValue.Unwrap(...)` before type validation. This includes solvers,
-result readers, grid-metric mapping, and heatmap display; a panel showing a
-core object's `ToString()` does not mean a direct C# cast will succeed.
-
-Avoid hard imports of newly added container classes in downstream components.
-GhPython can keep older modules cached. Downstream components should accept any
-object with the expected attributes, such as `.results`, instead of requiring a
-specific class import.
-
-When one GhPython component imports another local Python file, reload that local
-module with `importlib.reload(...)` before importing symbols from it. Do not
-reload Rhino, System, or other external modules.
-
-Every GhPython script must end with a simple `# Inputs` / `# Outputs` block.
-Use a `run` input only for solvers or heavy processing components. Do not add
-`run` to lightweight setup/read components.
-
-Keep two user-facing paths:
-
-- Ready components: fewer inputs, opinionated defaults, fast Grasshopper use.
-- Advanced components: expose more settings and let users assemble the workflow
-  explicitly when they need control.
-
-Both paths must use the same core classes and solver functions. Avoid duplicating
-calculation logic in wrappers.
-`Isovist 2D Compact` is intentionally stricter than the advanced path: it accepts
-only observer points, Brep/Mesh obstacles, resolution, depth, tolerance, and run.
-It always uses 360-degree FOV and uses each point directly as the eye point.
-
-Use explicit solvers when possible:
-
-- Use `Isovist 1D Solver` for `FOV1D`.
-- Use `Isovist 2D Solver` for `FOV2D`.
-- Use generic `Isovist Solver` only as a convenience wrapper or for mixed FOV
-  environments.
-
-## Next Work
-
-Grid metrics preserve unavailable numeric values as null, aligned with observer
-IDs, and report the affected IDs as a warning. Heatmaps omit cells if any assigned
-corner observer has missing data; they do not substitute zero or a nearest value.
-`HeatmapData.MissingCellIndices` tracks these separately from blocked cells.
-An entirely unavailable metric produces an empty mesh with a warning. This does
-not repair the underlying isovist boundary or its area calculation.
-
-Obstacle containment now includes surface contact within solver tolerance.
-Grid cell centers are tested at eye height, using the same prepared obstacle
-check as observers (including converted surfaces/extrusions). Grid observers
-inside/on obstacles are skipped; point observers there are rejected. Consecutive
-boundary points within tolerance are merged; unusable area produces `invalid_2d`.
-Heatmap assignment remains by observer ID, not result/mesh list position.
-Solver exclusions are carried explicitly as `ExcludedObserverIds` through
-`IsovistResultSet` and `GridMetricData`. Cells touching excluded observers are
-omitted silently and included in `Blocked Indices`; they are not missing-data
-warnings. Null corner IDs represent outside-grid locations, not missing results.
-Unexpected missing IDs and unavailable metrics still produce warnings.
-`csharp/tests/Test-ObstacleBoundary.py` covers this in Rhino; host execution is
-still required. Managed metric tests are in `Test-GridMetricData.ps1`.
-
-Research direction: [docs/12-Research-Plan.md](docs/12-Research-Plan.md) defines
-proposed capabilities, benchmarks and a lobby-layout study. These are planned,
-not implemented or scientifically validated. The Python solver is the initial
-study reference; the current C# solver does not include its boundary refinement.
-
-1. Re-run `Isovist 2D Solver` with a Box obstacle and inspect `hit_count`.
-2. If `hit_count` remains zero, verify eye height, obstacle height, and FOV depth.
-3. Run `TESTING.md` T01 and T02 in Grasshopper.
-4. Fix solver/result bugs before adding features.
-5. Connect metrics and heatmap only after T01-T03 pass.
-
-## Cleanup Notes
-
-- Root-level duplicate design notes and canvas files were removed. Use `docs/`
-  for stable documentation and `map.md` for current implementation state.
-- Generated Python cache files and accidental Windows cache folders are not part
-  of the project.
+Verify package loading, tab icons and native intersections in Rhino. For a
+Rhino test, compare grid observers inside, on and above a box with Brep and mesh
+obstacles. Check exclusions, blocked cells and heatmap alignment by observer ID.
+The 2D solvers can locally refine hit-adjacent intervals to the configured angular threshold.
+Coarse miss/miss intervals can still hide narrow features. Geometry-guided
+event insertion and reusable obstacle sections remain planned.

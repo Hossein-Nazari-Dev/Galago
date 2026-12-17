@@ -26,11 +26,11 @@ Study horizontal 2D visibility at a fixed eye height, finite range and specified
 
 Code inspection on 2026-10-07 found:
 
-- Python implements vertex insertion and seven intermediate samples in eligible angular intervals. Eligibility depends on adjacent base-ray hits; two misses can leave an intervening obstacle undetected.
+- The retired prototype implemented vertex insertion and seven intermediate samples in eligible angular intervals. Eligibility depends on adjacent base-ray hits; two misses can leave an intervening obstacle undetected.
 - Refinement changes the boundary but its extra samples are not retained in `result.rays`. Existing ray counts and radial statistics describe base rays only.
 - Building and tree classes have the same opaque intersection behaviour, with different labels.
-- Python computes area, perimeter, radial statistics, circularity, inverse circularity and drift. Convex deficiency and area-moment elongation are not implemented.
-- C# Core exists, but its solver joins base endpoints without Python refinement. The Grasshopper project has no component source files in the inspected inventory.
+- The retired prototype computed area, perimeter, radial statistics, circularity, inverse circularity and drift. Convex deficiency and area-moment elongation are not implemented.
+- The C# solver joins base-ray endpoints. Grasshopper components expose the C# solver and its results.
 - All 49 standalone regression tests passed. They use Rhino test doubles; native Rhino/GH geometry and scientific accuracy remain unverified.
 
 These facts establish implementation, not novelty or superiority.
@@ -39,7 +39,7 @@ These facts establish implementation, not novelty or superiority.
 
 | Capability | Required change | Acceptance evidence |
 |---|---|---|
-| Versioned study solver | Freeze Python as the initial study implementation; retain existing defaults and result fields | Recorded code revision and schema version reproduce a run |
+| Versioned study solver | Version the C# study implementation and record its defaults and result schema | Recorded code revision and schema version reproduce a run |
 | Refinement settings | Modes: none, vertices, local samples, combined; expose fixed levels, optional error-driven mode, maximum depth and query budget | Same settings produce deterministic geometry; exhausted budgets are reported |
 | Separate tolerances | Distinct length, angle and refinement-error tolerances with units | Model-unit changes preserve equivalent results after scaling |
 | Complete sampling record | Preserve base rays; add refinement samples with angle, distance, first blocker ID/type, termination and sample origin | Counts reconcile with actual solver work |

@@ -8,10 +8,13 @@ Thumbs.db
 .DS_Store
 %SystemDrive%/
 
-# Generated files when development resumes
+# Generated build and Rhino files
 __pycache__/
 *.py[cod]
 bin/
 obj/
 artifacts/
 *.3dmbak
+
+# Local asset imports
+/Galago Icons.zip
