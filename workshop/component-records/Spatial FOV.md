@@ -1,0 +1,15 @@
+---
+galagoCategory: "0 FOV"
+galagoOrder: 5
+galagoDescription: "Defines 3D vision with separate horizontal and vertical angles or custom angular limits."
+galagoIcon: "icons/fov_2d.png"
+galagoIconDesigned: false
+---
+
+# Spatial FOV
+
+- Defines a 3D field of view with separate horizontal and vertical openings.
+- **View Direction** and **Up Direction** orient the viewing frame. **View Depth** limits its reach.
+- Connect **Angular Limits** from [[Angular Map]] to set asymmetric openings, then pass the FOV to [[Sample FOV]].
+
+[Component inventory](../Components.md)

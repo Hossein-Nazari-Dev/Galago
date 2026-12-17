@@ -1,0 +1,14 @@
+---
+galagoCategory: "0 FOV"
+galagoOrder: 4
+galagoDescription: "Defines a rotationally symmetric viewing cone around a direction."
+galagoIcon: "icons/3d_fov.png"
+---
+
+# Cone FOV
+
+- Defines a rotationally symmetric 3D field of view around **View Direction**.
+- **Half Angle** measures from the axis to the edge of the cone. **View Depth** caps the distance.
+- Pass the FOV through [[Sample FOV]] for a directional [[Isovist 3D]].
+
+[Component inventory](../Components.md)
