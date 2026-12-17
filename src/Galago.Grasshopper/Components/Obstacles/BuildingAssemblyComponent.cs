@@ -13,13 +13,13 @@ public sealed class BuildingAssemblyComponent()
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
         p.AddGeometryParameter("Opaque Geometry", "Opaque", "Walls, frames and other parts that stop sight rays.", GH_ParamAccess.list);
-        p.AddGeometryParameter("Transparent Geometry", "Glass", "Glazing that sight rays cross. Valid open and closed geometry is accepted.", GH_ParamAccess.list);
+        p.AddGeometryParameter("Transparent Geometry", "Transparent", "Glazing that sight rays cross. Valid open and closed geometry is accepted.", GH_ParamAccess.list);
         p.AddTextParameter("Obstacle ID", "ID", "Optional stable ID shared by all parts.", GH_ParamAccess.item, "");
         p[0].Optional = p[1].Optional = true;
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new ObstacleParameter(), "Obstacle", "O", "Connect to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
+        p.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Connect to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

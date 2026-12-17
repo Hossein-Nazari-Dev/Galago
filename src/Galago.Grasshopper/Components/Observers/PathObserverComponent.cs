@@ -16,14 +16,14 @@ public sealed class PathObserverComponent()
         p.AddCurveParameter("Path", "Path", "Curve to sample by length.", GH_ParamAccess.item);
         p.AddNumberParameter("Station Spacing", "Spacing", "Maximum distance between station centers in model units.", GH_ParamAccess.item, 1.0);
         p.AddNumberParameter("Ribbon Width", "Width", "Display width of the heatmap ribbon in model units.", GH_ParamAccess.item, 0.5);
-        p.AddNumberParameter("Eye Offset Z", "Z", "Vertical offset from the curve in model units.", GH_ParamAccess.item, 0.0);
+        p.AddNumberParameter("Eye Offset Z", "Eye Z", "Vertical offset from the curve in model units.", GH_ParamAccess.item, 0.0);
         p.AddParameter(new SampledFovParameter(), "Sampled FOV", "Sampled", "Connect Sample FOV.", GH_ParamAccess.item);
-        p.AddBooleanParameter("Follow Path", "Follow", "Point directional fields of view along the path tangent.", GH_ParamAccess.item, true);
+        p.AddBooleanParameter("Follow Path", "Follow Path", "Point directional fields of view along the path tangent.", GH_ParamAccess.item, true);
         p.AddTextParameter("Path ID", "ID", "Stable prefix for observer IDs.", GH_ParamAccess.item, "");
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new CellObserverSourceParameter(), "Path Observer", "Observers", "Connect to Visibility Scene or Preview.", GH_ParamAccess.item);
+        p.AddParameter(new CellObserverSourceParameter(), "Path Observer", "Path Obs.", "Connect to Visibility Scene or Preview.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

@@ -12,7 +12,7 @@ public sealed class Isovist2DCompactComponent()
 
     protected override void RegisterViewInput(GH_InputParamManager p)
     {
-        p.AddAngleParameter("Ray Spacing", "Step", "Angular spacing for horizontal sampling.", GH_ParamAccess.item, 5.0);
+        p.AddAngleParameter("Ray Spacing", "Resolution", "Angular spacing for horizontal sampling.", GH_ParamAccess.item, 5.0);
         ((Param_Number)p[2]).UseDegrees = true;
     }
 

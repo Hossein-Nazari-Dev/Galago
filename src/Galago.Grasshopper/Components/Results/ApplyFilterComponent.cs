@@ -11,9 +11,9 @@ public sealed class ApplyFilterComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddTextParameter("Hit Classes", "Class", "Optional hit classes: Opaque, Transparent or Plant. Empty includes all classes.", GH_ParamAccess.list);
-        p.AddTextParameter("Obstacle IDs", "Obstacle", "Optional exact obstacle IDs. Empty includes all obstacles.", GH_ParamAccess.list);
-        p.AddTextParameter("Observer IDs", "Observer", "Optional exact observer IDs. Empty includes all observers.", GH_ParamAccess.list);
+        p.AddTextParameter("Hit Classes", "Classes", "Optional hit classes: Opaque, Transparent or Plant. Empty includes all classes.", GH_ParamAccess.list);
+        p.AddTextParameter("Obstacle IDs", "Obst. IDs", "Optional exact obstacle IDs. Empty includes all obstacles.", GH_ParamAccess.list);
+        p.AddTextParameter("Observer IDs", "Obs. IDs", "Optional exact observer IDs. Empty includes all observers.", GH_ParamAccess.list);
         p[0].Optional = p[1].Optional = p[2].Optional = true;
     }
 

@@ -13,9 +13,9 @@ public sealed class GridObserverComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddCurveParameter("Boundary", "B", "Closed planar boundary that defines where observer points are generated.", GH_ParamAccess.item);
-        pManager.AddNumberParameter("Grid Spacing", "S", "Requested grid spacing. The final spacing is redistributed to fit the boundary extents.", GH_ParamAccess.item, 1.0);
-        pManager.AddNumberParameter("Eye Offset Z", "Z", "Vertical offset applied to every generated observer point.", GH_ParamAccess.item, 0.0);
+        pManager.AddCurveParameter("Boundary", "Boundary", "Closed planar boundary that defines where observer points are generated.", GH_ParamAccess.item);
+        pManager.AddNumberParameter("Grid Spacing", "Spacing", "Requested grid spacing. The final spacing is redistributed to fit the boundary extents.", GH_ParamAccess.item, 1.0);
+        pManager.AddNumberParameter("Eye Offset Z", "Eye Z", "Vertical offset applied to every generated observer point.", GH_ParamAccess.item, 0.0);
         pManager.AddParameter(new SampledFovParameter(), "Sampled FOV", "Sampled", "Connect Sample FOV to set directions for every observer.", GH_ParamAccess.item);
         pManager.AddTextParameter("Grid ID", "ID", "Optional stable id used as the prefix for generated observer ids.", GH_ParamAccess.item, "");
     }

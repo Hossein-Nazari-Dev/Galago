@@ -14,14 +14,14 @@ public sealed class SurfaceObserverComponent()
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
         p.AddGeometryParameter("Surface", "Surface", "Surface or Brep to sample, including trims. An existing mesh uses its input faces.", GH_ParamAccess.item);
-        p.AddNumberParameter("Eye Offset Z", "Z", "Vertical offset from the mesh in model units.", GH_ParamAccess.item, 0.0);
+        p.AddNumberParameter("Eye Offset Z", "Eye Z", "Vertical offset from the mesh in model units.", GH_ParamAccess.item, 0.0);
         p.AddParameter(new SampledFovParameter(), "Sampled FOV", "Sampled", "Connect Sample FOV to share a view direction across faces.", GH_ParamAccess.item);
         p.AddTextParameter("Surface ID", "ID", "Stable prefix for observer IDs.", GH_ParamAccess.item, "");
         p.AddNumberParameter("Grid Spacing", "Spacing", "Target maximum mesh edge length for surface and Brep inputs, in model units.", GH_ParamAccess.item, 1.0);
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new CellObserverSourceParameter(), "Surface Observer", "Observers", "Connect to Visibility Scene or Preview.", GH_ParamAccess.item);
+        p.AddParameter(new CellObserverSourceParameter(), "Surface Observer", "Surf. Obs.", "Connect to Visibility Scene or Preview.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

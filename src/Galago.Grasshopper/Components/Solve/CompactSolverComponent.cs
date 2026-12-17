@@ -13,7 +13,7 @@ public abstract class CompactSolverComponent(string name, string nickname, strin
     protected sealed override void RegisterInputParams(GH_InputParamManager p)
     {
         p.AddPointParameter("Eye Points", "Eyes", "One observer per eye point.", GH_ParamAccess.list);
-        p.AddGeometryParameter("Obstacle Geometry", "G", "Blocking Brep, Mesh, Surface, or Extrusion geometry.", GH_ParamAccess.list);
+        p.AddGeometryParameter("Obstacle Geometry", "Obstacles", "Blocking Brep, Mesh, Surface, or Extrusion geometry.", GH_ParamAccess.list);
         p[1].Optional = true;
         RegisterViewInput(p);
         p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);

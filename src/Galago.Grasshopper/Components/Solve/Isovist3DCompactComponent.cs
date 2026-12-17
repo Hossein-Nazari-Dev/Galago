@@ -11,7 +11,7 @@ public sealed class Isovist3DCompactComponent()
 
     protected override void RegisterViewInput(GH_InputParamManager p)
     {
-        p.AddAngleParameter("Ray Spacing", "Step", "Angular spacing for sphere sampling.", GH_ParamAccess.item, Math.PI / 12);
+        p.AddAngleParameter("Ray Spacing", "Resolution", "Angular spacing for sphere sampling.", GH_ParamAccess.item, Math.PI / 12);
     }
 
     protected override SampledFov? ReadSampledView(IGH_DataAccess da, double depth)

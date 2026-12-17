@@ -12,7 +12,7 @@ public sealed class SampleFovComponent()
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
         p.AddParameter(new FovParameter(), "FOV", "FOV", "Connect a field of view to sample.", GH_ParamAccess.item);
-        p.AddAngleParameter("Ray Spacing", "Step", "Requested angular spacing in radians. A single direction always produces one sample.", GH_ParamAccess.item, Math.PI / 36);
+        p.AddAngleParameter("Ray Spacing", "Resolution", "Requested angular spacing in radians. A single direction always produces one sample.", GH_ParamAccess.item, Math.PI / 36);
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>

@@ -11,8 +11,8 @@ public sealed class ConePovComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddAngleParameter("Half Angle", "Angle", "Angular distance from View Direction to the viewing boundary. A half turn covers the full sphere.", GH_ParamAccess.item, Math.PI / 4);
-        p.AddVectorParameter("View Direction", "Dir", "Axis of the viewing cone.", GH_ParamAccess.item, Vector3d.XAxis);
+        p.AddAngleParameter("Half Angle", "Half Angle", "Angular distance from View Direction to the viewing boundary. A half turn covers the full sphere.", GH_ParamAccess.item, Math.PI / 4);
+        p.AddVectorParameter("View Direction", "View Dir", "Axis of the viewing cone.", GH_ParamAccess.item, Vector3d.XAxis);
         p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);
     }
 

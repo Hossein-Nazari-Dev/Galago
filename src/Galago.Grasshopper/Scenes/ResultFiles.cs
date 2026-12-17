@@ -9,7 +9,7 @@ using Rhino.Geometry;
 
 namespace Galago.Grasshopper.Scenes;
 
-internal static class ResultFiles
+internal static partial class ResultFiles
 {
     private const string PreviousMetrics = "observer_id,observer_set_id,status,eye_x,eye_y,eye_z,area,perimeter,volume,min_distance,mean_distance,max_distance,radial_spread,circularity,inverse_circularity,drift_magnitude,drift_angle_world_x_deg,convex_deficiency,area_moment_elongation,ray_count,hit_count,miss_count,hit_ratio,building_hit_count,tree_hit_count,refinement_ray_count";
     private const string PreviousRays = "observer_id,ray_index,start_x,start_y,start_z,end_x,end_y,end_z,distance,hit,hit_x,hit_y,hit_z,obstacle_id,obstacle_type,is_refinement";

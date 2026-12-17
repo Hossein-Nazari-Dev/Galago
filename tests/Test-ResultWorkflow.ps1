@@ -66,6 +66,10 @@ $details = [Galago.Grasshopper.Components.DeconstructHeatmapComponent]::new()
 if (($select.Params.Input.Name -join '|') -ne 'Results|Metric|Reference Direction|Filter' -or
     !$select.Params.Input[3].Optional) { throw 'Unexpected selector ports' }
 if (($map.Params.Input.Name -join '|') -ne 'Metric Data|Style' -or !$map.Params.Input[1].Optional) { throw 'Unexpected heatmap inputs' }
+if ($map.Params.Input[0].NickName -ne 'Data' -or $select.Params.Output[0].NickName -ne 'Data' -or
+    ($details.Params.Output.NickName | Select-Object -Unique).Count -ne $details.Params.Output.Count) {
+    throw 'Heatmap data labels must match at each end of the wire and detail outputs must be distinct.'
+}
 if (($map.Params.Output.Name -join '|') -ne 'Heatmap|Mesh|Legend' -or $map.Params.Output[1].Access -ne 'tree' -or
     $map.Params.Output[2].Access -ne 'tree') { throw 'Unexpected output structure' }
 $styleComponent = [Galago.Grasshopper.Components.HeatmapStyleComponent]::new()

@@ -7,16 +7,24 @@ namespace Galago.Core.Results;
 public sealed class IsovistResult
 {
     public IsovistResult(IObserver observer, IFov? fov, Curve? boundary, IEnumerable<RayResult>? rays, string status = "valid", IEnumerable<string>? warnings = null)
+        : this(observer.ObserverId, observer.ObserverSetId, observer.Position, observer.Eye, fov?.Kind, fov?.Depth,
+            observer.SampledFov?.RaySpacing, fov is Fov2D { IsOmnidirectional: true }, boundary, rays, status, warnings)
     {
-        ObserverId = observer.ObserverId;
-        ObserverSetId = observer.ObserverSetId;
-        Position = observer.Position;
-        Eye = observer.Eye;
-        FovKind = fov?.Kind;
-        FovDepth = fov?.Depth;
-        RaySpacing = observer.SampledFov?.RaySpacing;
         SpatialLayout = observer.SampledFov?.SpatialLayout;
-        FullTurn = fov is Fov2D { IsOmnidirectional: true };
+    }
+
+    internal IsovistResult(string observerId, string? observerSetId, Point3d position, Point3d eye,
+        FovKind? kind, double? depth, double? spacing, bool fullTurn, Curve? boundary,
+        IEnumerable<RayResult>? rays, string status, IEnumerable<string>? warnings)
+    {
+        ObserverId = observerId;
+        ObserverSetId = observerSetId;
+        Position = position;
+        Eye = eye;
+        FovKind = kind;
+        FovDepth = depth;
+        RaySpacing = spacing;
+        FullTurn = fullTurn;
         Boundary = boundary;
         Rays = (rays ?? []).ToList();
         Status = status;

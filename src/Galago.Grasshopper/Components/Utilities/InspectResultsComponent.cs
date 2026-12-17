@@ -13,21 +13,21 @@ public sealed class InspectResultsComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddParameter(new ResultsParameter(), "Results", "R", "Stored results from any Galago solver.", GH_ParamAccess.item);
+        p.AddParameter(new ResultsParameter(), "Results", "Results", "Stored results from any Galago solver.", GH_ParamAccess.item);
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p)
     {
-        p.AddTextParameter("Summary", "Report", "Counts and recorded overall status. Connect to a Panel.", GH_ParamAccess.list);
-        p.AddTextParameter("Observer IDs", "IDs", "Solved observer IDs, aligned with statuses and counts below.", GH_ParamAccess.list);
+        p.AddTextParameter("Summary", "Summary", "Counts and recorded overall status. Connect to a Panel.", GH_ParamAccess.list);
+        p.AddTextParameter("Observer IDs", "Obs. IDs", "Solved observer IDs, aligned with statuses and counts below.", GH_ParamAccess.list);
         p.AddTextParameter("Observer Statuses", "Status", "Recorded status for each solved observer.", GH_ParamAccess.list);
-        p.AddIntegerParameter("Ray Counts", "Rays", "Ray count per solved observer.", GH_ParamAccess.list);
-        p.AddIntegerParameter("Obstacle Hit Counts", "Hits", "Hit count per solved observer; zero hits can be valid free space.", GH_ParamAccess.list);
-        p.AddTextParameter("Excluded Observer IDs", "Excluded", "Observers skipped by the solver. They have no result row.", GH_ParamAccess.list);
-        p.AddTextParameter("Invalid Observer IDs", "Invalid", "Solved observers without a valid visibility result.", GH_ParamAccess.list);
-        p.AddPointParameter("Invalid Points", "InvalidEyes", "Eye positions in Invalid Observer IDs order.", GH_ParamAccess.list);
-        p.AddPointParameter("Excluded Points", "ExcludedEyes", "Filtered grid eyes in Excluded Observer IDs order.", GH_ParamAccess.list);
-        p.AddLineParameter("Invalid Rays", "InvalidRays", "Stored rays per invalid observer, indexed by Invalid Observer IDs.", GH_ParamAccess.tree);
+        p.AddIntegerParameter("Ray Counts", "Ray Count", "Ray count per solved observer.", GH_ParamAccess.list);
+        p.AddIntegerParameter("Obstacle Hit Counts", "Hit Counts", "Hit count per solved observer; zero hits can be valid free space.", GH_ParamAccess.list);
+        p.AddTextParameter("Excluded Observer IDs", "Excluded IDs", "Observers skipped by the solver. They have no result row.", GH_ParamAccess.list);
+        p.AddTextParameter("Invalid Observer IDs", "Invalid IDs", "Solved observers without a valid visibility result.", GH_ParamAccess.list);
+        p.AddPointParameter("Invalid Points", "Invalid Eyes", "Eye positions in Invalid Observer IDs order.", GH_ParamAccess.list);
+        p.AddPointParameter("Excluded Points", "Excluded Eyes", "Filtered grid eyes in Excluded Observer IDs order.", GH_ParamAccess.list);
+        p.AddLineParameter("Invalid Rays", "Invalid Rays", "Stored rays per invalid observer, indexed by Invalid Observer IDs.", GH_ParamAccess.tree);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)

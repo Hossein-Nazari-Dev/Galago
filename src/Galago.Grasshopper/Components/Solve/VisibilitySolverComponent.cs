@@ -11,7 +11,7 @@ using Grasshopper.Kernel;
 namespace Galago.Grasshopper.Components;
 
 public abstract class VisibilitySolverComponent(string name, string nickname, string description, string icon, FovKind kind)
-    : GalagoComponent(name, nickname, description, "3 Solve", icon)
+    : RetainedSolverComponent(name, nickname, description, icon)
 {
     internal FovKind Kind { get; } = kind;
     internal SolverPlot? Plot { get; private protected set; }
@@ -66,7 +66,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
 
     protected sealed override void RegisterOutputParams(GH_OutputParamManager p)
     {
-        p.AddParameter(new ResultsParameter(), "Results", "R",
+        p.AddParameter(new ResultsParameter(), "Results", "Results",
             "Connect to Result Geometry, Result Metrics, or Inspect Results.", GH_ParamAccess.item);
 
         p.AddTextParameter("Folder", "Folder", "Saved dataset directory. Connect to Read JSON to rebuild the scene or Open Directory to browse. Empty for unsaved runs.", GH_ParamAccess.item);
@@ -74,7 +74,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
 
     protected static void RegisterOptionsAndRun(GH_InputParamManager p, int optionsIndex)
     {
-        p.AddParameter(new SolverOptionsParameter(), "Options", "Options", "Optional shared Solver Options.", GH_ParamAccess.item);
+        p.AddParameter(new SolverOptionsParameter(), "Options", "Solver Opts", "Optional shared Solver Options.", GH_ParamAccess.item);
         p[optionsIndex].Optional = true;
         p.AddBooleanParameter("Run", "Run", "Set true to run the solver.", GH_ParamAccess.item, false);
     }
@@ -83,12 +83,19 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
     {
         options = SolverOptions.Default;
         focusRequested = false;
+        var previous = PublishPrevious(da);
         var run = false;
         da.GetData(optionsIndex + 1, ref run);
         if (!run)
         {
-            if (!HasResults)
-                SolveState = "Run is off";
+            if (previous is not null)
+            {
+                HasResults = true;
+                SolveState = "Last result";
+                ObserverCount += previous.Count;
+                RayCount += previous.Results.Sum(result => (long)result.RayCount);
+            }
+            else if (!HasResults) SolveState = "Run is off";
             return false;
         }
         SolverOptionsGoo? supplied = null;
@@ -155,7 +162,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
                 AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, warning);
             if (results.Count == 0)
                 AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "No valid observers to solve.");
-            da.SetData(0, new ResultsGoo(results));
+            PublishResult(da, results);
         }
         catch (Exception error) when (error is not OutOfMemoryException)
         {
@@ -172,6 +179,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
                 PaintPublication("Saving results");
             LogRun(da, environment, options, successful ? results : null,
                 solveMilliseconds ?? Stopwatch.GetElapsedTime(start).TotalMilliseconds, failure, quickPath);
+            RunToggleComponent.ResetAfterSolution(Params.Input.Single(port => port.Name == "Run"));
 
             LiveProgress = null;
             if (reportProgress && successful && OnPingDocument() is { } document)
@@ -267,12 +275,12 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
                 _ => "Isovist 3D"
             };
             if (this is CompactSolverComponent) solver = "Quick " + solver;
-            var folder = ResultFiles.CreateFolder(root, solver);
+            var folder = CreateResultFolder(root, solver, da.Iteration);
             var problem = SimulationLog.Append(folder, environment, solver, options, results, milliseconds, failure);
             if (problem is not null) AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, problem);
             if (results is null) return;
             ResultFiles.Save(folder, environment, solver, options, results);
-            da.SetData(1, folder);
+            PublishSavedFolder(da, folder);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
         {

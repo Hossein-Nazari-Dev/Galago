@@ -54,23 +54,23 @@ public sealed partial class ReadIsovistGeometryComponent : IGH_VariableParameter
     {
         (IGH_Param Param, string Nickname, string Description) spec = kind switch
         {
-            Output.ObserverIds => (new Param_String(), "ID", "Observer id for each result branch."),
-            Output.Boundaries => (new Param_Curve(), "B", "Available sampled boundaries in result order. Use Inspect Results for invalid observers."),
+            Output.ObserverIds => (new Param_String(), "Obs. IDs", "Observer id for each result branch."),
+            Output.Boundaries => (new Param_Curve(), "Boundaries", "Available sampled boundaries in result order. Use Inspect Results for invalid observers."),
             Output.Rays => (new Param_Line(), "Rays", "Solved rays matching Filter, grouped by observer branch."),
-            Output.HitRays => (new Param_Line(), "HR", "Rays stopped by obstacles, grouped by observer branch."),
-            Output.EndPoints => (new Param_Point(), "E", "End point of each solved ray, grouped by observer branch."),
-            Output.HitPoints => (new Param_Point(), "HP", "Points where rays stopped, grouped by observer branch."),
+            Output.HitRays => (new Param_Line(), "Hit Rays", "Rays stopped by obstacles, grouped by observer branch."),
+            Output.EndPoints => (new Param_Point(), "End Points", "End point of each solved ray, grouped by observer branch."),
+            Output.HitPoints => (new Param_Point(), "Hit Points", "Points where rays stopped, grouped by observer branch."),
             Output.HitFlags => (new Param_Boolean(), "Hit?", "True when the corresponding ray stopped at an obstacle matching Filter."),
-            Output.ObstacleIds => (new Param_String(), "OID", "Hit obstacle id for each ray, grouped by observer branch."),
-            Output.ObstacleTypes => (new Param_String(), "OT", "Hit obstacle type for each ray, grouped by observer branch."),
+            Output.ObstacleIds => (new Param_String(), "Obst. IDs", "Hit obstacle id for each ray, grouped by observer branch."),
+            Output.ObstacleTypes => (new Param_String(), "Obst. Types", "Hit obstacle type for each ray, grouped by observer branch."),
             Output.Meshes => (new Param_Mesh(), "Meshes", "Closed sampled 3D boundaries grouped by observer."),
             Output.Merged => (new Param_Curve(), "Merged", "Union of valid 2D isovists at each eye elevation, with separate loops for interior holes."),
             Output.GraphNodes => (new Param_Point(), "Nodes", "Eye positions in Observer IDs order for Visibility Graph results."),
             Output.GraphEdges => (new Param_Line(), "Edges", "Visibility lines grouped by source index. Undirected links are reported once."),
-            Output.GraphTargets => (new Param_String(), "Targets", "Target observer IDs aligned with Graph Edges."),
-            Output.Opaque => (new Param_Point(), "Opaque", "Stops on opaque non-plant obstacles, grouped by observer branch."),
-            Output.Transparent => (new Param_Point(), "Transparent", "Sight-ray crossings on transparent geometry before the ray ends, grouped by observer branch."),
-            Output.Plant => (new Param_Point(), "Plant", "Passages through and stops on plants, grouped by observer branch."),
+            Output.GraphTargets => (new Param_String(), "Target IDs", "Target observer IDs aligned with Graph Edges."),
+            Output.Opaque => (new Param_Point(), "Opaque Hits", "Stops on opaque non-plant obstacles, grouped by observer branch."),
+            Output.Transparent => (new Param_Point(), "Transparent Hits", "Sight-ray crossings on transparent geometry before the ray ends, grouped by observer branch."),
+            Output.Plant => (new Param_Point(), "Plant Hits", "Passages through and stops on plants, grouped by observer branch."),
             _ => throw new ArgumentOutOfRangeException(nameof(kind))
         };
         spec.Param.Name = OutputNames[Array.IndexOf(OutputOrder, kind)];

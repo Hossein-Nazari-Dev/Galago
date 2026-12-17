@@ -15,13 +15,13 @@ public sealed class EnvironmentComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddGenericParameter("Observer Sources", "Sources", "Connect Point Observer, Grid Observer, Path Observer or Surface Observer outputs.", GH_ParamAccess.list);
-        pManager.AddParameter(new ObstacleParameter(), "Obstacles", "B", "Building, tree, or other obstacle objects that block visibility.", GH_ParamAccess.list);
+        pManager.AddGenericParameter("Observer Sources", "Observers", "Connect Point Observer, Grid Observer, Path Observer or Surface Observer outputs.", GH_ParamAccess.list);
+        pManager.AddParameter(new ObstacleParameter(), "Obstacles", "Obstacles", "Building, tree, or other obstacle objects that block visibility.", GH_ParamAccess.list);
         pManager[1].Optional = true;
         pManager.AddTextParameter("Scene Name", "Name", "Name of the scene and its subfolder. Defaults to Unknown.", GH_ParamAccess.item, "Unknown");
         pManager.AddTextParameter("Path", "Path", "Parent folder. Defaults to Documents/Galago on this computer.", GH_ParamAccess.item, "");
         pManager.AddBooleanParameter("Write", "Write", "Set True to build the Scene and update scene.json on every recompute. False disables the Scene output.", GH_ParamAccess.item, false);
-        pManager.AddParameter(new SceneOptionsParameter(), "Scene Options", "Options", "Optional observer clearances from Scene Options. Both default to zero.", GH_ParamAccess.item);
+        pManager.AddParameter(new SceneOptionsParameter(), "Scene Options", "Scene Opts", "Optional observer clearances from Scene Options. Both default to zero.", GH_ParamAccess.item);
         pManager[5].Optional = true;
     }
 

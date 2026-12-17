@@ -16,10 +16,10 @@ public sealed class InspectObserversComponent()
 
     protected override void RegisterOutputParams(GH_OutputParamManager p)
     {
-        p.AddTextParameter("Summary", "Report", "Input counts and grid spacing where available. Connect to a Panel.", GH_ParamAccess.list);
-        p.AddTextParameter("Observer IDs", "IDs", "IDs in input order; all per-observer outputs use this order.", GH_ParamAccess.list);
+        p.AddTextParameter("Summary", "Summary", "Input counts and grid spacing where available. Connect to a Panel.", GH_ParamAccess.list);
+        p.AddTextParameter("Observer IDs", "Obs. IDs", "IDs in input order; all per-observer outputs use this order.", GH_ParamAccess.list);
         p.AddPointParameter("Eye Points", "Eyes", "Observation points after Eye Offset Z. Scene uses these points for obstacle checks and ray origins.", GH_ParamAccess.list);
-        p.AddIntegerParameter("Ray Counts", "Rays", "Requested directions per observer; zero indicates no field of view.", GH_ParamAccess.list);
+        p.AddIntegerParameter("Ray Counts", "Ray Count", "Requested directions per observer; zero indicates no field of view.", GH_ParamAccess.list);
         p.AddNumberParameter("View Depth", "Depth", "Maximum ray distance in model units; null means no field of view.", GH_ParamAccess.list);
     }
 

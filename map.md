@@ -34,6 +34,18 @@ The shared `GalagoComponent.cs` stays at the root of `Components/`.
 Custom parameters are hidden from the toolbar and remain available as typed
 component ports.
 
+Run Toggle connects directly to a solver's Run input. Auto Reset supports
+one recipient and switches off at the end of the document solution without
+expiring published results. Stay On continues to enable runs on recomputation.
+With Run off, solvers republish the last result from memory or reload their
+saved dataset when the definition reopens. Memory-only runs last for the session.
+
+Use short port nicknames on the canvas and descriptive full names for the
+Full Names display and tooltips. For example, View Direction displays as
+`View Dir` and Sampled FOV displays as `Sampled` at both ends of the wire.
+Keep labels distinct within each input or output list. Grasshopper restores
+saved nicknames when it opens an existing definition.
+
 Path Observer samples the centers of equal-length curve segments. Station
 Spacing controls the maximum segment length. Ribbon Width controls the
 display width independently. Follow Path aligns directional fields of view
@@ -63,13 +75,15 @@ data contracts, terminology and checks for this workflow.
   substitute for the symmetric opening angles when connected.
 - Preview shows the FOV Boundary at world origin for raw FOV input. Sampled
   FOV adds Sampled Rays. Observer sources preview from each eye with matching
-  branch paths. Line of Sight and Isovist 2D use those same directions.
-- Solver Options takes Refine Boundary first, followed by Intersection Tolerance,
-  Chord Error, Angular Threshold and optional Focus on Run (default off).
-  Focus on Run centers the active canvas before the solver starts, once per
-  Grasshopper solution when Run is on.
-  Reconnect the first two wires by name in definitions with the older port order
-  and check the toggle and tolerance before running.
+  branch paths. The Rhino viewport adds arrowheads at visible ray tips, sized
+  by projected ray length and nearby tips. Crowded tips share the available
+  screen space while the Rays output still contains every sampled line.
+  Line of Sight and Isovist 2D use those same directions.
+- Solver Options starts with only an output. Connecting an Isovist or Line of
+  Sight solver adds Intersection Tolerance and Focus on Run. Isovist 2D also
+  exposes Refine Boundary, Chord Error and Angular Threshold. Chord Error and
+  Angular Threshold apply only while refinement is enabled. Shared options
+  expose the union across connected solvers and keep previously wired inputs.
 - Quick solvers use the standard Grasshopper component and skip panel calculations.
 - Isovist 2D summarizes scene sources across branches as Point, Points, Grid,
   Grids or Mixed even with Run off. Symbols indicate type only, independent of results.
@@ -171,9 +185,10 @@ and tree ID at a porous crown. Use distinct tree IDs for independent samples.
 Isovist 2D skips adaptive refinement at porous contacts. Visibility Graph
 applies the same optical rule to each link.
 
-Preview Scene reads one typed Scene and shades opaque parts navy, transparent
-parts light blue, and plants green. Porous crowns display a percentage label. Its canvas
-legend matches the Rhino viewport. It has no outputs and does not run a solver.
+Preview Scene reads one typed Scene. Its clickable legend controls Opaque,
+Transparent, Plant, Observer and Ray layers independently. Observers mark
+included eye positions. Rays depict sampled directions to View Depth before
+tracing and are off by default. Layer choices are saved in the definition.
 Result Metrics exposes Building Blockage Ratio and Tree Blockage Ratio as the
 share of all base rays stopped by each type. Both feed Heatmap. Ray exports
 append ordered passages, and metric exports append the two ratios. Scene JSON
@@ -223,7 +238,7 @@ Hit Points and Obstacle Hit? outputs describe ray stops.
   solver folder, scene.json or results.json. A solver folder carries an independent
   scene.json for the run, including Quick exports. Reading results.json uses that
   adjacent snapshot. A missing snapshot never falls back to a later project scene.
-  In the normal Results/<solver> layout the project remains the output root.
+  In the normal Results/<dataset> layout the project remains the output root.
   A detached solver folder can be read independently.
   Recompute to reload. It rebuilds and validates sources in their original
   order. Invalid files or mismatched units produce errors. Use the resulting
@@ -238,7 +253,8 @@ Hit Points and Obstacle Hit? outputs describe ray stops.
   aligned with the corresponding ID lists. Invalid Rays uses one tree branch
   per invalid ID in list order. No visibility queries are repeated.
 - The wrapper remembers the directory and units after saving or opening a
-  scene file. On Run, each solver appends simulation.log under Results/<solver>
+  scene file. On Run, each solver appends simulation.log under its own
+  Results/<dataset> folder, keyed by solver instance and iteration,
   and replaces metrics.csv, rays.csv, scene.json and results.json after solving. Quick
   solvers accept an optional final Path (absolute project directory, text item).
   Leave it blank for memory-only runs. Raw pasted JSON has no directory.

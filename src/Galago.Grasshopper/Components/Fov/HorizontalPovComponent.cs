@@ -13,7 +13,7 @@ public sealed class HorizontalPovComponent()
     {
         p.AddAngleParameter("Angle", "Angle", "Horizontal opening in radians. A full turn is 2 pi.", GH_ParamAccess.item, Math.Tau);
         p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);
-        p.AddVectorParameter("View Direction", "Dir", "Heading projected onto world XY.", GH_ParamAccess.item, Vector3d.XAxis);
+        p.AddVectorParameter("View Direction", "View Dir", "Heading projected onto world XY.", GH_ParamAccess.item, Vector3d.XAxis);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)

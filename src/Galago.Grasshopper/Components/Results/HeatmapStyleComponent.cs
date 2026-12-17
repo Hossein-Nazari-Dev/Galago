@@ -47,14 +47,14 @@ public sealed class HeatmapStyleComponent()
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
         p.AddIntervalParameter("Color Range", "Range", "Optional domain. Min and Max override the corresponding endpoints when connected.", GH_ParamAccess.item);
-        p.AddColourParameter("Palette Colors", "Colors", "Optional custom colors, ordered from low to high with even spacing. Leave empty to use the preset selected in the component's right-click Palette menu. Supplied colors override the preset.", GH_ParamAccess.list);
+        p.AddColourParameter("Palette Colors", "Palette", "Optional custom colors, ordered from low to high with even spacing. Leave empty to use the preset selected in the component's right-click Palette menu. Supplied colors override the preset.", GH_ParamAccess.list);
         p.AddBooleanParameter("Reverse Palette", "Reverse", "Reverse low-to-high color order without reversing the numeric range.", GH_ParamAccess.item, false);
         p.AddIntegerParameter("Legend Steps", "Steps", "Number of labeled color swatches when Step is empty. Constant ranges use one.", GH_ParamAccess.item, 11);
         p.AddPlaneParameter("Legend Plane", "Plane", "Optional origin and orientation of the legend.", GH_ParamAccess.item);
         p.AddNumberParameter("Legend Size", "Size", "Optional height of one legend swatch in model units.", GH_ParamAccess.item);
         p.AddNumberParameter("Min", "Min", "Optional lower color limit. Values at or below it use the first palette color.", GH_ParamAccess.item);
         p.AddNumberParameter("Max", "Max", "Optional upper color limit. Values at or above it use the last palette color.", GH_ParamAccess.item);
-        p.AddNumberParameter("Step", "Step", "Optional numeric spacing between legend labels. Both range endpoints are included.", GH_ParamAccess.item);
+        p.AddNumberParameter("Step", "Label Step", "Optional numeric spacing between legend labels. Both range endpoints are included.", GH_ParamAccess.item);
         p.AddIntegerParameter("Round Precision", "Precision", "Maximum decimal places on heatmap labels.", GH_ParamAccess.item, 4);
         p[0].Optional = true;
         p[1].Optional = true;
@@ -68,9 +68,9 @@ public sealed class HeatmapStyleComponent()
     protected override void RegisterOutputParams(GH_OutputParamManager p)
     {
         p.AddParameter(new HeatmapStyleParameter(), "Style", "Style", "Connect to Heatmap's Style input.", GH_ParamAccess.item);
-        p.AddColourParameter("Palette Colors", "Colors", "Resolved color stops in low-to-high order after reversal.", GH_ParamAccess.list);
-        p.AddTextParameter("Range Mode", "Mode", "Automatic across grids in one result or fixed across results. See Deconstruct Heatmap for legend data.", GH_ParamAccess.item);
-        p.AddTextParameter("Active Palette", "Palette", "Selected preset name or Custom; also indicates reversed color order.", GH_ParamAccess.item);
+        p.AddColourParameter("Palette Colors", "Palette", "Resolved color stops in low-to-high order after reversal.", GH_ParamAccess.list);
+        p.AddTextParameter("Range Mode", "Range Mode", "Automatic across grids in one result or fixed across results. See Deconstruct Heatmap for legend data.", GH_ParamAccess.item);
+        p.AddTextParameter("Active Palette", "Preset", "Selected preset name or Custom; also indicates reversed color order.", GH_ParamAccess.item);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)

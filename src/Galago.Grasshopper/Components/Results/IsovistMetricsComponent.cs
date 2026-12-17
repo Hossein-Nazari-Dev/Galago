@@ -31,9 +31,9 @@ public sealed class IsovistMetricsComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddParameter(new ResultsParameter(), "Results", "R", "Stored results from any Galago solver.", GH_ParamAccess.item);
-        pManager.AddTextParameter("Metric", "M", "Connect Select Metric or enter a metric name. Automatic chooses Mean Distance, Area or Volume by solver.", GH_ParamAccess.item, "Automatic");
-        pManager.AddVectorParameter("Reference Direction", "V", "Only Drift Angle requires this vector. Its XY projection defines zero for the signed angle in degrees.", GH_ParamAccess.item);
+        pManager.AddParameter(new ResultsParameter(), "Results", "Results", "Stored results from any Galago solver.", GH_ParamAccess.item);
+        pManager.AddTextParameter("Metric", "Metric", "Connect Select Metric or enter a metric name. Automatic chooses Mean Distance, Area or Volume by solver.", GH_ParamAccess.item, "Automatic");
+        pManager.AddVectorParameter("Reference Direction", "Ref. Dir", "Only Drift Angle requires this vector. Its XY projection defines zero for the signed angle in degrees.", GH_ParamAccess.item);
         pManager[2].Optional = true;
         pManager.AddParameter(new ResultFilterParameter(), "Filter", "Filter", "Optional shared filter from Apply Filter.", GH_ParamAccess.item);
         pManager[3].Optional = true;
@@ -41,10 +41,10 @@ public sealed class IsovistMetricsComponent()
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddParameter(new MetricDataParameter(), "Metric Data", "D", "Grid metric data object. Connect this to Heatmap.", GH_ParamAccess.item);
-        pManager.AddNumberParameter("Values", "V", "Metric values in observer order; null means unavailable.", GH_ParamAccess.list);
-        pManager.AddTextParameter("Observer IDs", "ID", "Observer ids matching the metric values.", GH_ParamAccess.list);
-        pManager.AddTextParameter("Missing Value Observer IDs", "Missing", "Observers whose selected metric is unavailable or nonfinite.", GH_ParamAccess.list);
+        pManager.AddParameter(new MetricDataParameter(), "Metric Data", "Data", "Grid metric data object. Connect this to Heatmap.", GH_ParamAccess.item);
+        pManager.AddNumberParameter("Values", "Values", "Metric values in observer order; null means unavailable.", GH_ParamAccess.list);
+        pManager.AddTextParameter("Observer IDs", "Obs. IDs", "Observer ids matching the metric values.", GH_ParamAccess.list);
+        pManager.AddTextParameter("Missing Value Observer IDs", "Missing IDs", "Observers whose selected metric is unavailable or nonfinite.", GH_ParamAccess.list);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)

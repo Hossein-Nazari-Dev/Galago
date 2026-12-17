@@ -16,6 +16,12 @@ if (($pathComponent.Params.Input.Name -join '|') -ne 'Path|Station Spacing|Ribbo
     ($surfaceComponent.Params.Input.Name -join '|') -ne 'Surface|Eye Offset Z|Sampled FOV|Surface ID|Grid Spacing' -or
     $pathComponent.Params.Output[0].GetType() -ne $surfaceComponent.Params.Output[0].GetType()) { throw 'Path or surface component contract' }
 $pointComponent = [Galago.Grasshopper.Components.PointObserverComponent]::new()
+if (($pointComponent.Params.Input.Name -join '|') -ne 'Base Point|Eye Offset Z|Sampled FOV|Observer ID' -or
+    ($pointComponent.Params.Input.NickName -join '|') -ne 'Point|Eye Z|Sampled|ID' -or
+    $pointComponent.Params.Output[0].Name -ne 'Point Observer' -or
+    $pointComponent.Params.Output[0].NickName -ne 'Observer') {
+    throw 'Point Observer requires distinct full names and compact canvas labels.'
+}
 if ((@($pointComponent,$pathComponent,$grid,$surfaceComponent).Name -join '|') -ne 'Point Observer|Path Observer|Grid Observer|Surface Observer' -or
     (@($pointComponent,$pathComponent,$grid,$surfaceComponent).NickName -join '|') -ne 'PointObs|PathObs|GridObs|SurfaceObs') {
     throw 'Observer titles and nicknames must use the same naming pattern.'

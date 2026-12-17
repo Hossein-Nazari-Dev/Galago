@@ -27,6 +27,20 @@ public class DisabledSceneAccess : System.Reflection.DispatchProxy
         return true;
     }
 }
+public class RetainedResultAccess : System.Reflection.DispatchProxy
+{
+    public object[] Outputs = new object[2];
+    protected override object Invoke(System.Reflection.MethodInfo method, object[] arguments)
+    {
+        if (method.Name == "get_Iteration") return 0;
+        if (method.Name == "GetData") return false;
+        if (method.Name == "SetData") {
+            Outputs[(int)arguments[0]] = arguments[1];
+            return true;
+        }
+        throw new System.InvalidOperationException("Unexpected access " + method.Name);
+    }
+}
 "@
 $access = [Reflection.DispatchProxy]::Create([Grasshopper.Kernel.IGH_DataAccess],[DisabledSceneAccess])
 $solve = $scene.GetType().GetMethod('SolveInstance',[Reflection.BindingFlags]'NonPublic,Instance')
@@ -37,6 +51,29 @@ $flags = [Reflection.BindingFlags]'Static,NonPublic'
 $write = $t.GetMethod('Write',$flags)
 $read = $t.GetMethod('Read',$flags)
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ("../artifacts/test-" + [guid]::NewGuid().ToString('N'))))
+function CheckRetainedResult($solver, $set, $folder) {
+    $instanceFlags = [Reflection.BindingFlags]'NonPublic,Instance'
+    $base = [Galago.Grasshopper.Components.RetainedSolverComponent]
+    $data = [Reflection.DispatchProxy]::Create([Grasshopper.Kernel.IGH_DataAccess],[RetainedResultAccess])
+    $solver.CreateAttributes()
+    $base.GetMethod('PublishResult',$instanceFlags).Invoke($solver,@($data,$set))
+    $data.Outputs[0] = $null
+    $solveSolver = $solver.GetType().GetMethod('SolveInstance',$instanceFlags)
+    $solveSolver.Invoke($solver,@($data))
+    if ($data.Outputs[0].Value -ne $set) { throw 'Run off lost the in-memory result' }
+    $base.GetMethod('PublishSavedFolder',$instanceFlags).Invoke($solver,@($data,$folder))
+    $archive = [GH_IO.Serialization.GH_LooseChunk]::new('Solver')
+    [void]$solver.Write($archive)
+    $reopened = [Activator]::CreateInstance($solver.GetType())
+    $reopened.CreateAttributes()
+    [void]$reopened.Read($archive)
+    $data.Outputs[0] = $null
+    $data.Outputs[1] = $null
+    $solveSolver.Invoke($reopened,@($data))
+    if ($data.Outputs[0].Value.Count -ne $set.Count -or $data.Outputs[1] -ne $folder) {
+        throw 'Reopened solver did not publish its saved result with Run off'
+    }
+}
 function NewTestScene([string]$name, [double]$depth) {
     $fov = [Galago.Core.Fov.Fov2D]::new(1.5,$depth,[Rhino.Geometry.Vector3d]::YAxis)
     $sample = [Galago.Core.Fov.FovSampler]::Sample($fov,0.12)
@@ -87,9 +124,13 @@ try {
     $files = $a.GetType('Galago.Grasshopper.Scenes.ResultFiles')
     $create = $files.GetMethod('CreateFolder',$flags)
     $save = $files.GetMethod('Save',$flags)
+    $reload = $files.GetMethod('Load',$flags)
     $graphFolder = $create.Invoke($null,@($folder,'Visibility Graph'))
     $graph = [Galago.Core.Solvers.VisibilityGraphSolver]::Solve($loaded,$false,$null,0.001)
     $save.Invoke($null,@($graphFolder,$loaded,'Visibility Graph',$settings,$graph))
+    $restoredGraph = $reload.Invoke($null,@($graphFolder,'Visibility Graph'))
+    if ($restoredGraph.Count -ne $graph.Count -or $restoredGraph.Graph.EdgeCount -ne $graph.Graph.EdgeCount) { throw 'Saved graph reload' }
+    CheckRetainedResult ([Galago.Grasshopper.Components.VisibilityGraphComponent]::new()) $graph $graphFolder
     $graphManifest = Get-Content -LiteralPath (Join-Path $graphFolder 'results.json') -Raw | ConvertFrom-Json
     if ($graphManifest.graph.directed -or $graphManifest.graph.edges -ne 'edges.csv' -or
         !(Test-Path -LiteralPath (Join-Path $graphFolder 'edges.csv')) -or
@@ -101,6 +142,10 @@ try {
     $raw = Join-Path $dataset 'rays.csv'
     $manifest = Join-Path $dataset 'results.json'
     $save.Invoke($null,@($dataset,$loaded,'Isovist 2D',$settings,$set))
+    $restoredResult = $reload.Invoke($null,@($dataset,'Isovist 2D'))
+    if ($restoredResult.Status -ne 'invalid' -or $restoredResult.Results[0].Rays[0].ObstacleId -ne 'wall' -or
+        $restoredResult.Results[0].Rays[0].Distance -ne 0.0002) { throw 'Saved isovist reload' }
+    CheckRetainedResult ([Galago.Grasshopper.Components.Isovist2DSolverComponent]::new()) $set $dataset
     $meta = Get-Content $manifest -Raw | ConvertFrom-Json
     if ($meta.format -ne 'Galago.Results' -or $meta.observers[0].observerId -ne 'eye' -or $meta.units -ne 'Meters') {throw 'Result manifest'}
     if ((Import-Csv $csv).ray_count -ne '1' -or (Import-Csv $raw).obstacle_id -ne 'wall') {throw 'CSV rows'}
@@ -144,6 +189,7 @@ public class SolverFolderAccess : System.Reflection.DispatchProxy
     public string Folder;
     protected override object Invoke(System.Reflection.MethodInfo method, object[] arguments)
     {
+        if (method.Name == "get_Iteration") return 0;
         if (method.Name != "SetData" || (int)arguments[0] != 1) throw new System.InvalidOperationException(method.Name);
         Folder = (string)arguments[1];
         return true;
@@ -164,7 +210,8 @@ public class SolverFolderAccess : System.Reflection.DispatchProxy
             $quickPath = $null
             if ($mode -eq 'Compact') { $source = $memory; $quickPath = $folder }
             $run.Invoke($solver,@($out,$source,$settings,$set,1.0,$null,$quickPath))
-            if ($out.Folder -ne (Join-Path $folder "Results/$($solver.Name)")) {throw "Folder mismatch for $($solver.Name)"}
+            $key = $solver.InstanceGuid.ToString('N')
+            if ($out.Folder -ne (Join-Path $folder "Results/$($solver.Name) - $key-0")) {throw "Folder mismatch for $($solver.Name)"}
             $restored = $read.Invoke($null,@($out.Folder,"Meters"))
             if ($restored.SceneName -ne $source.SceneName -or $restored.ScenePath -ne $folder) {throw "Solver snapshot round trip"}
             foreach ($file in "scene.json",'metrics.csv','rays.csv','results.json','simulation.log') {

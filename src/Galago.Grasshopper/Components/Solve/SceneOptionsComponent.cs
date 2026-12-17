@@ -11,12 +11,12 @@ public sealed class SceneOptionsComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddNumberParameter("Obstacle Clearance", "Obstacle", "Exclude grid eyes closer than this 3D distance to an obstacle surface, in model units. Warn for standalone eyes. Zero retains the contact check.", GH_ParamAccess.item, 0.0);
-        p.AddNumberParameter("Boundary Clearance", "Boundary", "Minimum distance to the grid boundary at eye level in model units. Zero keeps edge samples.", GH_ParamAccess.item, 0.0);
+        p.AddNumberParameter("Obstacle Clearance", "Obst. Gap", "Exclude grid eyes closer than this 3D distance to an obstacle surface, in model units. Warn for standalone eyes. Zero retains the contact check.", GH_ParamAccess.item, 0.0);
+        p.AddNumberParameter("Boundary Clearance", "Edge Gap", "Minimum distance to the grid boundary at eye level in model units. Zero keeps edge samples.", GH_ParamAccess.item, 0.0);
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new SceneOptionsParameter(), "Scene Options", "Options", "Connect to Scene Options on Visibility Scene.", GH_ParamAccess.item);
+        p.AddParameter(new SceneOptionsParameter(), "Scene Options", "Scene Opts", "Connect to Scene Options on Visibility Scene.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

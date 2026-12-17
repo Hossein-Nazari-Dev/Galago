@@ -14,7 +14,7 @@ public sealed partial class ReadIsovistGeometryComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddParameter(new ResultsParameter(), "Results", "R", "Stored results from any Galago solver.", GH_ParamAccess.item);
+        pManager.AddParameter(new ResultsParameter(), "Results", "Results", "Stored results from any Galago solver.", GH_ParamAccess.item);
         pManager.AddParameter(new ResultFilterParameter(), "Filter", "Filter", "Optional shared filter from Apply Filter.", GH_ParamAccess.item);
         pManager[1].Optional = true;
     }

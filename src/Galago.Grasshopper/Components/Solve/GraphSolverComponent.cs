@@ -13,16 +13,17 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public abstract class GraphSolverComponent(string name, string nickname, string description, string icon)
-    : GalagoComponent(name, nickname, description, "3 Solve", icon)
+    : RetainedSolverComponent(name, nickname, description, icon)
 {
     protected sealed override void RegisterOutputParams(GH_OutputParamManager p)
     {
-        p.AddParameter(new ResultsParameter(), "Results", "R", "Graph Results for Result Geometry, Result Metrics, and Inspect Results.", GH_ParamAccess.item);
+        p.AddParameter(new ResultsParameter(), "Results", "Results", "Graph Results for Result Geometry, Result Metrics, and Inspect Results.", GH_ParamAccess.item);
         p.AddTextParameter("Folder", "Folder", "Saved graph folder for Read JSON or Open Directory.", GH_ParamAccess.item);
     }
 
     protected void SolveGraph(IGH_DataAccess da, GalagoEnvironment scene, bool directed, double? depth, double tolerance, string? path = null)
     {
+        RunToggleComponent.ResetAfterSolution(Params.Input.Single(port => port.Name == "Run"));
         var watch = Stopwatch.StartNew();
         var options = new SolverOptions(intersectionTolerance: tolerance);
         var results = VisibilityGraphSolver.Solve(scene, directed, depth, tolerance);
@@ -32,17 +33,17 @@ public abstract class GraphSolverComponent(string name, string nickname, string 
             AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, "No valid observers to solve.");
         foreach (var warning in scene.ClearanceWarnings)
             AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, warning);
-        da.SetData(0, new ResultsGoo(results));
+        PublishResult(da, results);
         var root = scene.ScenePath ?? path;
         if (string.IsNullOrWhiteSpace(root)) return;
         try
         {
             scene.Units ??= RhinoDoc.ActiveDoc?.ModelUnitSystem.ToString();
-            var folder = ResultFiles.CreateFolder(root, Name);
+            var folder = CreateResultFolder(root, Name, da.Iteration);
             var problem = SimulationLog.Append(folder, scene, Name, options, results, milliseconds, null);
             if (problem is not null) AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, problem);
             ResultFiles.Save(folder, scene, Name, options, results);
-            da.SetData(1, folder);
+            PublishSavedFolder(da, folder);
         }
         catch (Exception error) when (error is not OutOfMemoryException)
         {
@@ -50,8 +51,10 @@ public abstract class GraphSolverComponent(string name, string nickname, string 
         }
     }
 
-    protected static bool IsRunning(IGH_DataAccess da, int index)
+    protected bool IsRunning(IGH_DataAccess da, int index)
     {
+        var previous = PublishPrevious(da);
+        if (previous is not null) Message = "Last result";
         var run = false;
         return da.GetData(index, ref run) && run;
     }
@@ -68,7 +71,7 @@ public sealed class VisibilityGraphComponent()
         p.AddBooleanParameter("Directed", "Directed", "Filter each outgoing connection by the source observer's FOV and View Depth.", GH_ParamAccess.item, false);
         p.AddNumberParameter("View Depth", "Depth", "Optional maximum length of an edge in model units. Applies in both modes.", GH_ParamAccess.item);
         p[2].Optional = true;
-        p.AddNumberParameter("Intersection Tolerance", "Tolerance", "Tolerance in model units for Brep intersection and single-direction alignment.", GH_ParamAccess.item, 0.001);
+        p.AddNumberParameter("Intersection Tolerance", "Intersect Tol", "Tolerance in model units for Brep intersection and single-direction alignment.", GH_ParamAccess.item, 0.001);
         p.AddBooleanParameter("Run", "Run", "Set true to solve the graph.", GH_ParamAccess.item, false);
     }
 
@@ -106,7 +109,7 @@ public sealed class QuickVisibilityGraphComponent()
         p[3].Optional = true;
         p.AddNumberParameter("View Depth", "Depth", "Optional maximum distance between linked eyes in model units.", GH_ParamAccess.item);
         p[4].Optional = true;
-        p.AddParameter(new SceneOptionsParameter(), "Options", "Options", "Optional Scene Options for obstacle and boundary clearance.", GH_ParamAccess.item);
+        p.AddParameter(new SceneOptionsParameter(), "Options", "Scene Opts", "Optional Scene Options for obstacle and boundary clearance.", GH_ParamAccess.item);
         p[5].Optional = true;
         p.AddBooleanParameter("Run", "Run", "Set true to solve the graph.", GH_ParamAccess.item, false);
         p.AddTextParameter("Path", "Path", "Optional project folder for graph export.", GH_ParamAccess.item);

@@ -10,19 +10,19 @@ public sealed class DeconstructHeatmapComponent()
     public override Guid ComponentGuid => new("5e84f7c4-dd85-4610-8d59-0699731762f1");
 
     protected override void RegisterInputParams(GH_InputParamManager p) =>
-        p.AddParameter(new HeatmapParameter(), "Heatmap", "H", "Connect Heatmap from Galago.", GH_ParamAccess.item);
+        p.AddParameter(new HeatmapParameter(), "Heatmap", "Heatmap", "Connect Heatmap from Galago.", GH_ParamAccess.item);
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddTextParameter("Grid ID", "Grid", "Source grid identifier.", GH_ParamAccess.item);
-        pManager.AddColourParameter("Cell Colors", "Colors", "Colors in the same order as Cell Values.", GH_ParamAccess.list);
-        pManager.AddNumberParameter("Cell Values", "V", "Metric value assigned to each visible mesh cell.", GH_ParamAccess.list);
-        pManager.AddIntegerParameter("Cell Indices", "I", "Grid cell indices that are visible in the heatmap mesh.", GH_ParamAccess.list);
+        pManager.AddTextParameter("Grid ID", "Grid ID", "Source grid identifier.", GH_ParamAccess.item);
+        pManager.AddColourParameter("Cell Colors", "Cell Colors", "Colors in the same order as Cell Values.", GH_ParamAccess.list);
+        pManager.AddNumberParameter("Cell Values", "Cell Values", "Metric value assigned to each visible mesh cell.", GH_ParamAccess.list);
+        pManager.AddIntegerParameter("Cell Indices", "Indices", "Grid cell indices that are visible in the heatmap mesh.", GH_ParamAccess.list);
         pManager.AddIntegerParameter("Excluded Cell Indices", "Excluded", "Cells omitted due to obstacles, excluded observers, or no in-grid observers.", GH_ParamAccess.list);
         pManager.AddIntegerParameter("Missing Data Cell Indices", "Missing", "Cells omitted because assigned observer values are unexpectedly absent or unavailable. Separate from expected exclusions.", GH_ParamAccess.list);
-        pManager.AddIntervalParameter("Used Color Range", "Range", "Actual numeric color limits. Empty if no visible data and no complete fixed range. Constant data retains an equal-ended range.", GH_ParamAccess.item);
-        pManager.AddNumberParameter("Legend Values", "Labels", "Ascending values across the color range, or one for a constant range. Pair with Legend Colors.", GH_ParamAccess.list);
-        pManager.AddColourParameter("Legend Colors", "Colors", "Colors matching Legend Values, using exactly the same mapping as the mesh. These are legend data, not viewport text.", GH_ParamAccess.list);
+        pManager.AddIntervalParameter("Used Color Range", "Used Range", "Actual numeric color limits. Empty if no visible data and no complete fixed range. Constant data retains an equal-ended range.", GH_ParamAccess.item);
+        pManager.AddNumberParameter("Legend Values", "Legend Vals", "Ascending values across the color range, or one for a constant range. Pair with Legend Colors.", GH_ParamAccess.list);
+        pManager.AddColourParameter("Legend Colors", "Legend Colors", "Colors matching Legend Values, using exactly the same mapping as the mesh. These are legend data, not viewport text.", GH_ParamAccess.list);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)

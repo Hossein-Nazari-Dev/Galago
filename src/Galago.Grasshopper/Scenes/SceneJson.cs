@@ -144,7 +144,7 @@ internal static class SceneJson
         return JsonSerializer.Deserialize<JsonElement>(geometry.ToJSON(options));
     }
 
-    private static GeometryBase Decode(JsonElement data)
+    internal static GeometryBase Decode(JsonElement data)
     {
         if (data.ValueKind != JsonValueKind.Object || CommonObject.FromJSON(data.GetRawText()) is not GeometryBase geometry ||
             !geometry.IsValid) throw new JsonException("Invalid embedded Rhino geometry.");

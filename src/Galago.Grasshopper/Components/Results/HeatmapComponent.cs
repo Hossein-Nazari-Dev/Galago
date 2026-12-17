@@ -24,15 +24,15 @@ public sealed class HeatmapComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddParameter(new MetricDataParameter(), "Metric Data", "D", "Connect Metric Data from a grid, path or surface observer result.", GH_ParamAccess.item);
+        p.AddParameter(new MetricDataParameter(), "Metric Data", "Data", "Connect Metric Data from a grid, path or surface observer result.", GH_ParamAccess.item);
         p.AddParameter(new HeatmapStyleParameter(), "Style", "Style", "Optional Heatmap Style. Automatic limits span all grids in each result.", GH_ParamAccess.item);
         p[1].Optional = true;
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p)
     {
-        p.AddParameter(new HeatmapParameter(), "Heatmap", "H", "One branch per grid. Connect to Deconstruct Heatmap for cells and legend.", GH_ParamAccess.tree);
-        p.AddMeshParameter("Mesh", "M", "Colored mesh at eye level per grid, excluding blocked and missing cells.", GH_ParamAccess.tree);
+        p.AddParameter(new HeatmapParameter(), "Heatmap", "Heatmap", "One branch per grid. Connect to Deconstruct Heatmap for cells and legend.", GH_ParamAccess.tree);
+        p.AddMeshParameter("Mesh", "Mesh", "Colored mesh at eye level per grid, excluding blocked and missing cells.", GH_ParamAccess.tree);
         p.AddGeometryParameter("Legend", "Legend", "Color swatches and text dots for the shared range of each result. Adjust them with Heatmap Style.", GH_ParamAccess.tree);
     }
 

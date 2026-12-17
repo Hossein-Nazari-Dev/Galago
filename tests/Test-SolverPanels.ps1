@@ -7,10 +7,30 @@ $a = [Reflection.Assembly]::LoadFrom((Join-Path $PSScriptRoot '../artifacts/Gala
 $ns = 'Galago.Grasshopper.Components'
 $flags = [Reflection.BindingFlags]'Instance,NonPublic'
 $options = [Galago.Grasshopper.Components.SolverOptionsComponent]::new()
+$options.CreateAttributes()
+if ($options.Params.Input.Count -ne 0 -or $options.Params.Output.Count -ne 1) { throw 'Unwired options must start with only an output' }
+$syncInputs = $options.GetType().GetMethod('SyncInputs',$flags)
+$line = [Galago.Grasshopper.Components.Isovist1DSolverComponent]::new()
+$line.CreateAttributes()
+$line.Params.Input[1].AddSource($options.Params.Output[0])
+$syncInputs.Invoke($options,$null)
+if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Focus on Run') { throw 'Line of Sight options' }
+$tolerance = $options.Params.Input[0]
+$planar = [Galago.Grasshopper.Components.Isovist2DSolverComponent]::new()
+$planar.CreateAttributes()
+$planar.Params.Input[1].AddSource($options.Params.Output[0])
+$syncInputs.Invoke($options,$null)
 if (($options.Params.Input.Name -join '|') -ne 'Refine Boundary|Intersection Tolerance|Chord Error|Angular Threshold|Focus on Run') { throw 'Incorrect port order' }
+if ($options.Params.Input[1] -ne $tolerance -or !$options.Params.Input[3].AngleParameter) { throw 'Existing tolerance port or angle metadata lost' }
 if (!$options.Params.Input[4].Optional -or $options.Params.Input[4].PersistentData.AllData($true).Value -ne $false) {
     throw 'Focus on Run must be optional and default off.'
 }
+$number = [Grasshopper.Kernel.Parameters.Param_Number]::new()
+$options.Params.Input[2].AddSource($number)
+$planar.Params.Input[1].RemoveAllSources()
+$syncInputs.Invoke($options,$null)
+if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Chord Error|Focus on Run' -or
+    $options.Params.Input[1].Sources[0] -ne $number) { throw 'Changing solver type disconnected an existing settings wire' }
 if ([Galago.Grasshopper.Components.SpatialPovComponent]::new().Name -ne 'Spatial FOV') { throw 'Spatial FOV name changed' }
 $progressType = $a.GetType('Galago.Core.Solvers.SolveProgress')
 $progressAction = [Action`1].MakeGenericType($progressType)

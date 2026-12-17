@@ -11,7 +11,7 @@ public sealed class RayPovComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddVectorParameter("View Direction", "Dir", "Direction of the viewing ray.", GH_ParamAccess.item, Vector3d.XAxis);
+        p.AddVectorParameter("View Direction", "View Dir", "Direction of the viewing ray.", GH_ParamAccess.item, Vector3d.XAxis);
         p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);
     }
 

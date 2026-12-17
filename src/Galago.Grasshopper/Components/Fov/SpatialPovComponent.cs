@@ -12,11 +12,11 @@ public sealed class SpatialPovComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddAngleParameter("Horizontal Angle", "Width", "Total horizontal opening in radians when no Angular Limits are connected.", GH_ParamAccess.item, Math.Tau);
-        p.AddAngleParameter("Vertical Angle", "Height", "Total vertical opening in radians when no Angular Limits are connected.", GH_ParamAccess.item, Math.PI);
+        p.AddAngleParameter("Horizontal Angle", "H Angle", "Total horizontal opening in radians when no Angular Limits are connected.", GH_ParamAccess.item, Math.Tau);
+        p.AddAngleParameter("Vertical Angle", "V Angle", "Total vertical opening in radians when no Angular Limits are connected.", GH_ParamAccess.item, Math.PI);
         p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);
-        p.AddVectorParameter("View Direction", "Dir", "Forward direction of the local viewing frame.", GH_ParamAccess.item, Vector3d.XAxis);
-        p.AddVectorParameter("Up Direction", "Up", "Up reference for the local viewing frame.", GH_ParamAccess.item, Vector3d.ZAxis);
+        p.AddVectorParameter("View Direction", "View Dir", "Forward direction of the local viewing frame.", GH_ParamAccess.item, Vector3d.XAxis);
+        p.AddVectorParameter("Up Direction", "Up Dir", "Up reference for the local viewing frame.", GH_ParamAccess.item, Vector3d.ZAxis);
         p.AddParameter(new AngularLimitsParameter(), "Angular Limits", "Limits", "Connect Angular Map to set independent limits in the local viewing frame.", GH_ParamAccess.item);
         p[5].Optional = true;
     }

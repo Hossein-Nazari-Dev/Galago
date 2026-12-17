@@ -13,8 +13,8 @@ public sealed class PointObserverComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddPointParameter("Base Point", "P", "Observer location on the model or analysis plane.", GH_ParamAccess.item);
-        pManager.AddNumberParameter("Eye Offset Z", "Z", "Vertical offset added to the observer point to create the eye point.", GH_ParamAccess.item, 0.0);
+        pManager.AddPointParameter("Base Point", "Point", "Observer location on the model or analysis plane.", GH_ParamAccess.item);
+        pManager.AddNumberParameter("Eye Offset Z", "Eye Z", "Vertical offset added to the observer point to create the eye point.", GH_ParamAccess.item, 0.0);
         pManager.AddParameter(new SampledFovParameter(), "Sampled FOV", "Sampled", "Connect Sample FOV to set the observer's viewing directions.", GH_ParamAccess.item);
         pManager.AddTextParameter("Observer ID", "ID", "Optional stable id used to match results, metrics, and heatmap values.", GH_ParamAccess.item, "");
     }

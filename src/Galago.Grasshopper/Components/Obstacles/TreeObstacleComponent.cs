@@ -12,14 +12,14 @@ public sealed class TreeObstacleComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddGeometryParameter("Geometry", "G", "Valid Brep (including polysurfaces), Mesh, Surface, or Extrusion. Open and closed geometry are accepted.", GH_ParamAccess.item);
+        pManager.AddGeometryParameter("Geometry", "Geometry", "Valid Brep (including polysurfaces), Mesh, Surface, or Extrusion. Open and closed geometry are accepted.", GH_ParamAccess.item);
         pManager.AddTextParameter("Obstacle ID", "ID", "Optional stable id reported by result rays and obstacle-type metrics.", GH_ParamAccess.item, "");
         pManager.AddNumberParameter("Porosity", "Porosity", "Percentage of rays that can pass through the crown. Use 5–95, or 0 for an opaque crown.", GH_ParamAccess.item, 0);
         pManager[2].Optional = true;
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager) =>
-        pManager.AddParameter(new ObstacleParameter(), "Obstacle", "O", "Tree obstacle object. Connect this to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
+        pManager.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Tree obstacle object. Connect this to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {
