@@ -1,61 +1,51 @@
 # Galago
 
-Galago is a Rhino 8 Grasshopper plugin for line of sight, horizontal 2D
-isovists and sampled 3D visibility. It is in beta.
+Galago is a visibility analysis plugin for Grasshopper in Rhino 8 on Windows.
+Use it to study what can be seen from a point, how visibility changes along
+a route, or how sightlines connect across an architectural space.
 
-## Workflow
+## Download and installation
 
-Use a Quick solver for eye points and raw obstacle geometry. For custom
-fields of view, connect Sample FOV to Point Observer or Grid Observer.
-Combine observers and obstacles in Visibility Scene, choose the matching
-solver and enable Run. Solver Options is optional. Only 2D solvers refine
-boundaries.
+**Galago is in development and has yet to be published.** The public release
+will be available exclusively through Food4Rhino. Download and installation
+instructions will appear on the Food4Rhino listing when the plugin is released.
 
-Connect Results to Result Geometry or Result Metrics. For heatmaps,
-connect Grid Observer to Visibility Scene. Wire Select Metric to the Metric
-input of Result Metrics, then connect Metric Data to Heatmap. Only Drift Angle
-requires a Reference Direction with a nonzero XY projection. Automatic selects mean distance
-for line of sight, area for 2D and volume for 3D. Deconstruct Heatmap exposes
-cell diagnostics and legend data.
+**Requirements** — Rhino 8 for Windows with Grasshopper.
 
-On Run, solvers with a saved scene write to `Results/<solver name>/` inside
-the scene folder. Connect the solver Folder to Open Directory. Each new run
-replaces `metrics.csv`, `rays.csv` and `results.json` and appends to
-`simulation.log`. Use a different Scene Name to keep a separate dataset.
-Quick solvers save only when given an absolute project Path.
-Each export includes its own scene.json. Connect Folder from a solver to Read JSON
-to rebuild the scene for that run, even after moving the dataset. Connect Folder
-from Visibility Scene to read the current project instead.
+## What you can analyze
 
-Visibility Scene requires Write to be true to build and save the scene. Set Scene
-Name and an optional parent Path, then set Write to true. The default file is
-`Documents/Galago/Unknown/scene.json`. Read JSON accepts a file path, a named
-scene folder or JSON text and returns a Scene for Preview or a solver. Match
-the original Rhino model units. Solver results are not part of this file.
-
-## Build and install
-
-Use Windows, Rhino 8 with Grasshopper, and the .NET 8 SDK. If Rhino is
-installed elsewhere, pass `Rhino8SystemDir` and `Rhino8GrasshopperDir` as MSBuild
-properties.
-
-```powershell
-dotnet build Galago.sln -c Release
-```
-
-Copy `artifacts/Galago/Galago.gha` to the Grasshopper Libraries folder and restart
-Rhino. Replace any previous Galago beta package in that folder before restarting.
-
-## Repository
-
-| Path | Contents |
+| Analysis | What it shows |
 | --- | --- |
-| `src/Galago.Core/` | Analysis, results and metrics |
-| `src/Galago.Grasshopper/` | Grasshopper components and packaging |
-| `tests/` | Managed regression checks |
-| `docs/` | Design and validation notes |
-| `icons/` | Plugin icons |
-| `graphics/` | Research figures |
-| `artifacts/` | Generated packages, ignored by Git |
+| Line of Sight | The first blocking obstacle along a viewing direction, or the end of the ray at the specified view depth. |
+| Isovist 2D | A sampled horizontal boundary of the visible area from an observer. |
+| Isovist 3D | A sampled mesh of the visible volume from an observer. |
+| Visibility Graph | Direct visibility connections between observers, with metrics such as connectivity and mean depth. |
 
-See the [project map](map.md) and [documentation index](docs/00-Start.md).
+Place observers at individual points, across a planar grid, along a curve, or
+over a surface. Fields of view define where each observer looks. The scene
+can include opaque building parts, transparent glazing, and porous tree crowns.
+
+## Grasshopper workflow
+
+1. **Set up observers.** Define a field of view, connect it to Sample FOV, and
+   use it with Point Observer, Grid Observer, Path Observer, or Surface Observer.
+2. **Build the scene.** Connect the observers and obstacles to Visibility Scene.
+   Set Write to True to build and save the scene. Use Preview Scene to check
+   the obstacle classes before solving.
+3. **Run an analysis.** Connect the scene to Line of Sight, Isovist 2D,
+   Isovist 3D, or Visibility Graph, then enable Run. Quick solvers offer a
+   shorter setup for common cases.
+4. **Read the results.** Use Result Geometry for rays, boundaries, or graph
+   edges, and Result Metrics for quantitative comparison. Connect Metric Data
+   to Heatmap to color a grid, a path ribbon, or a surface mesh.
+
+Apply Filter lets you focus on selected observers or obstacle contacts while
+working with the same solved results. Saved runs can export metrics and ray or
+graph data as CSV alongside a JSON scene snapshot.
+
+## Documentation
+
+- [Documentation index](docs/00-Start.md)
+- [Visibility terminology and workflow](docs/13-Visibility-Vocabulary.md)
+- [Validation cases](docs/08-Validation.md)
+- [Project map](map.md)
