@@ -2,8 +2,8 @@
 galagoCategory: "3 Solve"
 galagoOrder: 19
 galagoDescription: "Traces sight rays directly from eye points and obstacles using a shared direction."
-galagoIcon: "icons/fov_1d.png"
-galagoIconDesigned: false
+galagoIcon: "icons/quick_line_of_sight.png"
+galagoIconDesigned: true
 ---
 
 # Quick Line of Sight

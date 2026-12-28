@@ -39,8 +39,8 @@ $assembly = [Galago.Grasshopper.Components.BuildingAssemblyComponent]::new()
 $tree = [Galago.Grasshopper.Components.TreeObstacleComponent]::new()
 $preview = [Galago.Grasshopper.Components.PreviewSceneComponent]::new()
 if (($assembly.Params.Input.Name -join '|') -ne 'Opaque Geometry|Transparent Geometry|Obstacle ID' -or
-    ($tree.Params.Input.Name -join '|') -ne 'Geometry|Obstacle ID|Porosity' -or
-    $tree.Params.Input[2].PersistentData.AllData($true).Value -ne 0 -or
+    ($tree.Params.Input.Name -join '|') -ne 'Geometry|Porosity|Obstacle ID' -or
+    !$tree.Params.Input[1].Optional -or $tree.Params.Input[1].PersistentData.AllData($true).Value -ne 0 -or
     $preview.Params.Input[0].Name -ne 'Scene' -or !$preview.IsPreviewCapable) { throw 'Optical component ports' }
 $preview.CreateAttributes()
 $preview.Attributes.PerformLayout()

@@ -9,37 +9,33 @@ public abstract class SceneSolverComponent(string name, string nickname, string 
     FovKind kind) : VisibilitySolverComponent(name, nickname, description, icon, kind)
 {
     protected sealed override bool ShowPanel => true;
+    protected sealed override int RunInputIndex => 2;
 
     protected sealed override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddParameter(new SceneParameter(), "Scene", "Scene", "Connect Visibility Scene. Run saves results under the scene folder when available.", GH_ParamAccess.item);
+        p.AddParameter(new SceneParameter(), "Scene", "Scene", "Connect Scene. Run saves results under the scene folder when available.", GH_ParamAccess.item);
+        p[0].Optional = true;
         RegisterOptionsAndRun(p, 1);
     }
 
-    protected sealed override void SolveInstance(IGH_DataAccess da)
+    protected sealed override string SolveRun(IGH_DataAccess da, ref Guid runId)
     {
         SceneGoo? scene = null;
         da.GetData(0, ref scene);
-        if (Kind == FovKind.TwoDimensional && scene?.Value is GalagoEnvironment input)
-            Plot = new SolverPlot(input.ObserverSources, Plot);
-
-        if (!TryReadOptionsAndRun(da, 1, out var options))
-            return;
-
         if (scene?.Value is not GalagoEnvironment environment)
-        {
-            AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Connect a Galago Visibility Scene.");
-            return;
-        }
+            throw new ArgumentException("Connect a Galago Scene.");
+
+        if (Kind == FovKind.TwoDimensional)
+            Plot = new SolverPlot(environment.ObserverSources, Plot);
+        var options = ReadOptions(da, 1, out _);
 
         if (environment.Observers.Any(observer => observer.Fov?.Kind != Kind))
         {
-            var message = $"{Name} requires observers sampled for this visibility family.";
-            AddRuntimeMessage(GH_RuntimeMessageLevel.Error, message);
-            LogRun(da, environment, options, null, 0, new ArgumentException(message));
-            return;
+            var failure = new ArgumentException($"{Name} requires observers sampled for this visibility family.");
+            LogRun(da, runId, environment, options, null, 0, failure);
+            throw failure;
         }
 
-        SolveScene(da, environment, options);
+        return SolveScene(da, runId, environment, options);
     }
 }

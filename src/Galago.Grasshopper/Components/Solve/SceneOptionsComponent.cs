@@ -5,7 +5,7 @@ using Grasshopper.Kernel;
 namespace Galago.Grasshopper.Components;
 
 public sealed class SceneOptionsComponent()
-    : GalagoComponent("Scene Options", "SceneOptions", "Validate point and grid eyes before solving. Obstacle clearance warns for standalone points and filters grid samples. Contact still stops standalone points.", "3 Solve", "param_scene.png")
+    : GalagoComponent("Scene Options", "SceneOptions", "Validate point and grid eyes before solving. Obstacle clearance warns for standalone points and filters grid samples. Contact still stops standalone points.", "3 Solve", "scene_options.png")
 {
     public override Guid ComponentGuid => new("5D2951E3-B757-4DDB-8B27-465FE89B53F3");
 
@@ -16,7 +16,7 @@ public sealed class SceneOptionsComponent()
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new SceneOptionsParameter(), "Scene Options", "Scene Opts", "Connect to Scene Options on Visibility Scene.", GH_ParamAccess.item);
+        p.AddParameter(new SceneOptionsParameter(), "Scene Options", "Scene Opts", "Connect to Scene Options on Scene.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

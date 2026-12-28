@@ -6,12 +6,12 @@ using Rhino;
 namespace Galago.Grasshopper.Components;
 
 public sealed class ReadJsonComponent()
-    : GalagoComponent("Read JSON", "ReadJSON", "Rebuild and validate a saved Galago scene.", "Utilities", "param_scene.png")
+    : GalagoComponent("Read JSON", "ReadJSON", "Rebuild and validate a saved Galago scene.", "Utilities", "read_json.png")
 {
     public override Guid ComponentGuid => new("87B94437-8017-4DCF-864D-D821CAE31D18");
 
     protected override void RegisterInputParams(GH_InputParamManager p) =>
-        p.AddTextParameter("JSON", "JSON", "Connect Folder from Visibility Scene or a solver, a scene.json or results.json path, or scene JSON text. Recompute to reload changes.", GH_ParamAccess.item);
+        p.AddTextParameter("JSON", "JSON", "Connect Folder from Scene or a solver, a scene.json or results.json path, or scene JSON text. Recompute to reload changes.", GH_ParamAccess.item);
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
         p.AddParameter(new SceneParameter(), "Scene", "Scene", "Connect to Preview, Inspect Observers or a solver.", GH_ParamAccess.item);

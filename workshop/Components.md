@@ -8,7 +8,7 @@ tags:
 
 [Workshop home](README.md)
 
-Select a component name to open its workshop notes. Check **Icon designed** when the new design is ready. An empty cell means no redesign is planned. The Icon column shows the image currently assigned in code. The ribbon tab, plugin assembly and Galago HUB currently use the same PNG.
+Select a component name to open its workshop notes. Check **Icon designed** when the new design is ready. An empty cell means no redesign is planned. The Icon column shows the image currently assigned in code. The ribbon tab, plugin assembly and Galago HUB share the Galago logo.
 
 ```base
 filters:

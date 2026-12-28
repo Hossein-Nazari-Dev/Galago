@@ -2,8 +2,8 @@
 galagoCategory: "3 Solve"
 galagoOrder: 25
 galagoDescription: "Builds an undirected visibility graph directly from a grid boundary and obstacles."
-galagoIcon: "icons/isovist_2d_compact.png"
-galagoIconDesigned: false
+galagoIcon: "icons/quick_visibility_graph.png"
+galagoIconDesigned: true
 ---
 
 # Quick Visibility Graph

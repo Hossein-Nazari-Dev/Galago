@@ -10,8 +10,9 @@ tags: [visibility, planning]
 
 ## Purpose
 
-The single catalog of **46 planned component families**. None is implemented.
-Modes are selected incrementally; development status belongs in [09](09-Roadmap.md).
+The planning catalog for 46 component families. For the shipped and implemented
+components, see the [project map](../map.md) and [beta scope](11-Beta.md).
+Track development status in [09](09-Roadmap.md).
 Reference IDs link conceptually to the bibliography in [10](10-References.md).
 
 ## 1. Setup

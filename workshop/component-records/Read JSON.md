@@ -2,8 +2,8 @@
 galagoCategory: "Utilities"
 galagoOrder: 37
 galagoDescription: "Rebuilds and validates a scene from saved JSON or pasted scene JSON text."
-galagoIcon: "icons/param_scene.png"
-galagoIconDesigned: false
+galagoIcon: "icons/read_json.png"
+galagoIconDesigned: true
 ---
 
 # Read JSON

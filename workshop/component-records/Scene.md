@@ -5,7 +5,7 @@ galagoDescription: "Validates observers and obstacles and saves the scene as JSO
 galagoIcon: "icons/environment.png"
 ---
 
-# Visibility Scene
+# Scene
 
 - Combines observer sources and optional obstacles into a scene for the solvers.
 - Checks eye positions against obstacles. Blocked grid samples are excluded and invalid standalone points stop scene creation.

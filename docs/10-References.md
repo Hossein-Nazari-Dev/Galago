@@ -10,8 +10,8 @@ tags: [visibility, planning]
 
 ## Purpose and citation rules
 
-The shared bibliography for all planned tools. Original PDFs and research images
-remain in `references/` and `../graphics/research/`.
+The shared bibliography for planned and implemented tools. Follow the citation
+links for research sources.
 
 References support concepts, algorithms, or APIs—not necessarily components with
 the same names. Mark project-specific formulas, schemas, defaults, and policies
@@ -52,7 +52,6 @@ DOI: [10.1177/2399808317739893](https://doi.org/10.1177/2399808317739893).
 “Embodied 3D Isovists: A Method to Model the Visual Perception of Space.”
 *Environment and Planning B: Urban Analytics and City Science*, **48**(8), 2307–2325.
 DOI: [10.1177/2399808320974533](https://doi.org/10.1177/2399808320974533).
-[Local PDF](<references/Krukar et al. - 2020 - Embodied 3D isovists A method to model the visual perception of space.pdf>).
 **Use:** embodied visibility and directional distinctions; C23–C25, not the NURBS cutter/split algorithm.
 
 ### R06
@@ -60,7 +59,6 @@ DOI: [10.1177/2399808320974533](https://doi.org/10.1177/2399808320974533).
 Incorporating Cognitively-Motivated Semantics of ‘Space’ and the Architectural
 Environment in 3D Visibility Analysis.” *Proceedings of the 11th Space Syntax
 Symposium*, Lisbon, paper **166**, pp. **166.1–166.13**.
-[Local PDF](<references/Krukar, Schultz, Bhatt - 2017 - Towards Embodied 3D Isovists.pdf>).
 **Use:** §3 and pp. 166.3–166.7 for source surfaces, normal thresholds, pyramids,
 and metrics; pp. 166.7–166.8 for ramp movement. No verified DOI is recorded here.
 Thresholds describe the paper's prototype, not universal perceptual limits.
@@ -172,26 +170,9 @@ target .NET 8. [Reference](https://learn.microsoft.com/en-us/dotnet/api/system.d
 Accessed 2026-09-13. **Use:** elapsed time, timer resolution, and repeated timing
 examples. Benchmark design is project-specific; Stopwatch does not measure memory.
 
-## Other local material
-
-[EPB-2023-0294.R3 proof](references/EPB-2023-0294.R3_Proof_hi.pdf): title, authors,
-DOI, and final publication status remain unverified. Do not use it as a final
-citation or an algorithm requirement until identified.
-
-| Topic | Images |
-|---|---|
-| Methods | [Comparison](<../graphics/research/visibility methods.jpg>), [Capture1](../graphics/research/Capture1.jpg) |
-| Terrain | [Viewshed](../graphics/research/viewshed.jpg), [2.5D](../graphics/research/2.5D.jpg) |
-| 3D | [Visibility](<../graphics/research/3d visibility.jpg>) |
-| Graph | [Visibility graph](../graphics/research/visibility-graph.jpg) |
-| Display | [Visibility graph heatmap](../graphics/research/visibility-graph-heatmap.jpg) |
-
-Identify original sources, captions, and reuse permissions before publication.
-These images are not numerical test fixtures.
-
 ## Acceptance
 
 Before implementing a method, read its relevant source sections and record any
-deviation in [09 — Roadmap](09-Roadmap.md). Keep local source links valid.
+deviation in [09 — Roadmap](09-Roadmap.md). Keep citation links valid.
 
 Previous: [09](09-Roadmap.md) · Back to [00 — Start](00-Start.md).

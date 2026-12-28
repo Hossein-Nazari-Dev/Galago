@@ -8,15 +8,18 @@ using Grasshopper.Kernel.Types;
 namespace Galago.Grasshopper.Components;
 
 public sealed class SolverOptionsComponent()
-    : GalagoComponent("Solver Options", "SolverOptions", "Shows settings for the connected visibility solvers.", "3 Solve", "param_scene.png"),
+    : GalagoComponent("Solver Options", "SolverOptions", "Shows settings for the connected visibility solvers.", "3 Solve", "solver_options.png"),
         IGH_VariableParameterComponent
 {
     private const string Refine = "Refine Boundary";
     private const string Tolerance = "Intersection Tolerance";
     private const string Chord = "Chord Error";
     private const string Angle = "Angular Threshold";
+    private const string Directed = "Directed";
+    private const string GraphDepth = "View Depth";
     private const string Focus = "Focus on Run";
-    private static readonly string[] Order = [Refine, Tolerance, Chord, Angle, Focus];
+    private const string Interactive = "Interactive";
+    private static readonly string[] Order = [Refine, Tolerance, Chord, Angle, Directed, GraphDepth, Focus, Interactive];
 
     public override Guid ComponentGuid => new("5C512C27-A14A-4665-8DE8-B83A9C6EA959");
 
@@ -47,16 +50,23 @@ public sealed class SolverOptionsComponent()
 
     private VisibilitySolverComponent[] ConnectedSolvers() => Params.Output[0].Recipients
         .Select(port => (Port: port, Solver: port.Attributes.Parent?.DocObject as VisibilitySolverComponent))
-        .Where(item => item.Solver is not null && item.Port.Name == "Options")
+        .Where(item => item.Solver is not null && item.Port is SolverOptionsParameter)
         .Select(item => item.Solver!)
         .ToArray();
 
     private string[] RequiredInputs()
     {
         var solvers = ConnectedSolvers();
+        var graph = solvers.Any(solver => solver.Kind is null);
+        var refine = solvers.Any(solver => solver.Kind == FovKind.TwoDimensional);
         return Order.Where(name => Params.Input.Any(port => port.Name == name && port.SourceCount > 0) ||
-            (name is Tolerance or Focus ? solvers.Length > 0 :
-                solvers.Any(solver => solver.Kind == FovKind.TwoDimensional))).ToArray();
+            (name switch
+            {
+                Tolerance or Focus => solvers.Length > 0,
+                Directed or GraphDepth => graph,
+                Interactive => solvers.Any(solver => solver is VisibilityGraphComponent),
+                _ => refine
+            })).ToArray();
     }
 
     private bool InputsNeedUpdate()
@@ -85,10 +95,13 @@ public sealed class SolverOptionsComponent()
         IGH_Param port = name switch
         {
             Refine => Boolean("Refine", "Refine obstacle-adjacent boundary intervals in the 2D solvers."),
-            Tolerance => Number("Intersect Tol", "Tolerance for Brep ray intersections and 2D boundary construction, in model units."),
+            Tolerance => Number("Intersect Tol", "Intersection tolerance in model units for rays, 2D boundaries and graph links."),
             Chord => Number("Chord Error", "Allowed midpoint-to-chord deviation in model units. Used only when Refine is on."),
             Angle => Number("Angle Limit", "Stop subdividing at this angle. Used only when Refine is on.", Math.PI / 180, true),
+            Directed => Boolean("Directed", "Restrict outgoing graph links by the source observer's field of view and View Depth."),
+            GraphDepth => new Param_Number { NickName = "Depth", Description = "Optional maximum length of a graph link in model units." },
             Focus => Boolean("Focus", "Center the Grasshopper canvas on the solver before running."),
+            Interactive => Boolean("Interactive", "Defaults to True for responsive Visibility Graph progress. Set False for Study mode within one Grasshopper solution.", true),
             _ => throw new ArgumentOutOfRangeException(nameof(name))
         };
         port.Name = name;
@@ -96,10 +109,10 @@ public sealed class SolverOptionsComponent()
         port.Optional = true;
         return port;
 
-        static Param_Boolean Boolean(string nickname, string description)
+        static Param_Boolean Boolean(string nickname, string description, bool defaultValue = false)
         {
             var input = new Param_Boolean { NickName = nickname, Description = description };
-            input.PersistentData.Append(new GH_Boolean(false));
+            input.PersistentData.Append(new GH_Boolean(defaultValue));
             return input;
         }
 
@@ -112,7 +125,7 @@ public sealed class SolverOptionsComponent()
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new SolverOptionsParameter(), "Options", "Solver Options", "Connect to Options on Line of Sight, Isovist 2D, Isovist 3D or their Quick variants.", GH_ParamAccess.item);
+        p.AddParameter(new SolverOptionsParameter(), "Options", "Solver Options", "Connect to Options on Line of Sight, Isovist 2D, Isovist 3D, their Quick variants, or Visibility Graph.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {
@@ -121,10 +134,21 @@ public sealed class SolverOptionsComponent()
         var chord = 0.001;
         var threshold = Math.PI / 180;
         var focus = false;
-        var supportsRefinement = ConnectedSolvers().Any(solver => solver.Kind == FovKind.TwoDimensional);
-        if (supportsRefinement) Read(Refine, ref refine);
+        var directed = false;
+        var interactive = true;
+        var graphDepth = 0.0;
+        double? maxGraphDepth = null;
+        var solvers = ConnectedSolvers();
+        if (solvers.Any(solver => solver.Kind == FovKind.TwoDimensional)) Read(Refine, ref refine);
+        if (solvers.Any(solver => solver.Kind is null))
+        {
+            Read(Directed, ref directed);
+            if (Read(GraphDepth, ref graphDepth) >= 0)
+                maxGraphDepth = graphDepth;
+        }
         Read(Tolerance, ref tolerance);
         Read(Focus, ref focus);
+        if (solvers.Any(solver => solver is VisibilityGraphComponent)) Read(Interactive, ref interactive);
 
         try
         {
@@ -135,7 +159,13 @@ public sealed class SolverOptionsComponent()
                 if (angleIndex >= 0) threshold = AngleInput.ToRadians(Params.Input[angleIndex], threshold);
             }
             var options = new SolverOptions(tolerance, refine, chord, threshold);
-            da.SetData(0, new SolverOptionsGoo(options) { FocusOnRun = focus });
+            da.SetData(0, new SolverOptionsGoo(options)
+            {
+                FocusOnRun = focus,
+                GraphDirected = directed,
+                GraphViewDepth = maxGraphDepth,
+                GraphInteractive = interactive
+            });
         }
         catch (ArgumentException error)
         {

@@ -2,8 +2,8 @@
 galagoCategory: "0 FOV"
 galagoOrder: 7
 galagoDescription: "Samples viewing directions at a specified angular spacing."
-galagoIcon: "icons/param_fov.png"
-galagoIconDesigned: false
+galagoIcon: "icons/sample_fov.png"
+galagoIconDesigned: true
 ---
 
 # Sample FOV

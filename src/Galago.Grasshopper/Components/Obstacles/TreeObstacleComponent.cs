@@ -13,13 +13,13 @@ public sealed class TreeObstacleComponent()
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddGeometryParameter("Geometry", "Geometry", "Valid Brep (including polysurfaces), Mesh, Surface, or Extrusion. Open and closed geometry are accepted.", GH_ParamAccess.item);
-        pManager.AddTextParameter("Obstacle ID", "ID", "Optional stable id reported by result rays and obstacle-type metrics.", GH_ParamAccess.item, "");
         pManager.AddNumberParameter("Porosity", "Porosity", "Percentage of rays that can pass through the crown. Use 5–95, or 0 for an opaque crown.", GH_ParamAccess.item, 0);
-        pManager[2].Optional = true;
+        pManager[1].Optional = true;
+        pManager.AddTextParameter("Obstacle ID", "ID", "Optional stable id reported by result rays and obstacle-type metrics.", GH_ParamAccess.item, "");
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager) =>
-        pManager.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Tree obstacle object. Connect this to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
+        pManager.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Tree obstacle object. Connect this to Scene or Quick Visibility Graph.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {
@@ -27,9 +27,9 @@ public sealed class TreeObstacleComponent()
         var obstacleId = "";
         if (!da.GetData(0, ref geometry) || geometry is null)
             return;
-        da.GetData(1, ref obstacleId);
         var porosity = 0.0;
-        if (!da.GetData(2, ref porosity) && Params.Input[2].SourceCount > 0) return;
+        if (!da.GetData(1, ref porosity) && Params.Input[1].SourceCount > 0) return;
+        da.GetData(2, ref obstacleId);
         try
         {
             var obstacle = new TreeObstacle(geometry, obstacleId, porosity);

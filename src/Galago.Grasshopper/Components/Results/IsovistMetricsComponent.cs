@@ -29,10 +29,19 @@ public sealed class IsovistMetricsComponent()
         _ => [.. Plan, "volume", .. Common]
     };
 
+    internal static IReadOnlyList<string> ChoicesFor(IsovistResultSet results, bool includeUnclassified = false)
+    {
+        if (results.Graph is not null) return VisibilityGraphData.MetricNames;
+        var kind = results.Results.FirstOrDefault()?.FovKind ?? results.Grids.FirstOrDefault()?.Kind;
+        return kind.HasValue || includeUnclassified ? Choices(kind) : [];
+    }
+
+    internal static bool IsValidReference(Vector3d vector) => vector.IsValid && (vector.X != 0 || vector.Y != 0);
+
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddParameter(new ResultsParameter(), "Results", "Results", "Stored results from any Galago solver.", GH_ParamAccess.item);
-        pManager.AddTextParameter("Metric", "Metric", "Connect Select Metric or enter a metric name. Automatic chooses Mean Distance, Area or Volume by solver.", GH_ParamAccess.item, "Automatic");
+        pManager.AddTextParameter("Metric", "Metric", "Connect Select Metric to see compatible choices, or enter a metric name. Automatic follows the result family.", GH_ParamAccess.item, "Automatic");
         pManager.AddVectorParameter("Reference Direction", "Ref. Dir", "Only Drift Angle requires this vector. Its XY projection defines zero for the signed angle in degrees.", GH_ParamAccess.item);
         pManager[2].Optional = true;
         pManager.AddParameter(new ResultFilterParameter(), "Filter", "Filter", "Optional shared filter from Apply Filter.", GH_ParamAccess.item);
@@ -57,10 +66,9 @@ public sealed class IsovistMetricsComponent()
             return;
         }
         if (!ApplyFilterComponent.TryReadFilter(this, da, 3, resultSet, out var filter)) return;
-        var kind = resultSet.Results.FirstOrDefault()?.FovKind ?? resultSet.Grids.FirstOrDefault()?.Kind;
         var selection = "Automatic";
         if (!da.GetData(1, ref selection)) return;
-        var choices = resultSet.Graph is null ? Choices(kind) : VisibilityGraphData.MetricNames;
+        var choices = ChoicesFor(resultSet, includeUnclassified: true);
         var key = selection.Trim().Replace(' ', '_').ToLowerInvariant();
         var metricName = key == "automatic" ? (filter?.FiltersContacts == true ? "contact_ratio" : choices[0]) : key;
         if (!choices.Contains(metricName))
@@ -74,7 +82,7 @@ public sealed class IsovistMetricsComponent()
         if (metricName == "drift_angle")
         {
             var direction = Vector3d.Unset;
-            if (!da.GetData(2, ref direction) || !direction.IsValid || (direction.X == 0 && direction.Y == 0))
+            if (!da.GetData(2, ref direction) || !IsValidReference(direction))
             {
                 AddRuntimeMessage(GH_RuntimeMessageLevel.Warning,
                     "Drift Angle requires Reference Direction. Connect a vector with a nonzero XY projection.");

@@ -2,7 +2,7 @@
 galagoCategory: "0 FOV"
 galagoOrder: 4
 galagoDescription: "Defines a rotationally symmetric viewing cone around a direction."
-galagoIcon: "icons/3d_fov.png"
+galagoIcon: "icons/cone_fov.png"
 ---
 
 # Cone FOV

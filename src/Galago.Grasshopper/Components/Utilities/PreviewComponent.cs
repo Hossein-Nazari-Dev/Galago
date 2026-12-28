@@ -9,7 +9,7 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public sealed partial class PreviewComponent()
-    : GalagoComponent("Preview", "Preview", "Display viewing geometry without running a solver.", "Utilities", "fov_2d.png")
+    : GalagoComponent("Preview", "Preview", "Display viewing geometry without running a solver.", "Utilities", "preview.png")
 {
     public override Guid ComponentGuid => new("C5B266EF-C78C-4428-BD06-6CE9645C3351");
 

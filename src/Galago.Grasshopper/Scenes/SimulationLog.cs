@@ -14,12 +14,12 @@ internal static class SimulationLog
     private static string Line(string text) => text.Replace('\r', ' ').Replace('\n', ' ');
 
     internal static string? Append(string folder, GalagoEnvironment scene, string solver, SolverOptions options,
-        IsovistResultSet? results, double milliseconds, Exception? failure)
+        IsovistResultSet? results, double milliseconds, Exception? failure, Guid? runId)
     {
         try
         {
             var path = Path.Combine(folder, "simulation.log");
-            var report = Format(scene, solver, options, results, milliseconds, failure);
+            var report = Format(scene, solver, options, results, milliseconds, failure, runId);
             lock (Gate)
             {
                 if (File.GetAttributes(folder).HasFlag(FileAttributes.ReparsePoint) ||
@@ -48,7 +48,7 @@ internal static class SimulationLog
     internal static bool IsSevere(Exception e) => e is not (ArgumentException or InvalidOperationException);
 
     private static string Format(GalagoEnvironment scene, string solver, SolverOptions options,
-        IsovistResultSet? results, double milliseconds, Exception? failure)
+        IsovistResultSet? results, double milliseconds, Exception? failure, Guid? runId)
     {
         var warnings = scene.ClearanceWarnings.Concat(results?.Warnings ?? []).Distinct().ToList();
         if (results?.Count == 0) warnings.Add("No valid observers to solve.");
@@ -56,6 +56,7 @@ internal static class SimulationLog
         var b = new StringBuilder();
         b.AppendLine().AppendLine(new string('=', 72));
         b.AppendLine(Invariant($"{DateTimeOffset.Now:O} | {Line(scene.SceneName)} | {Line(solver)} | {results?.Status ?? "failed"} | {milliseconds:F2} ms"));
+        if (runId is Guid id) b.AppendLine($"Run ID: {id:D}");
         b.AppendLine($"Units: {scene.Units} | Active eyes: {scene.Observers.Count} | Excluded: {scene.ExcludedObserverIds.Count} | Obstacles: {scene.Obstacles.Count}");
         b.AppendLine(Invariant($"Clearance | All eyes to obstacles: {scene.Options.ObstacleClearance:G9} | Grid boundary: {scene.Options.BoundaryClearance:G9}"));
         foreach (var group in scene.Exclusions.GroupBy(pair => pair.Value))

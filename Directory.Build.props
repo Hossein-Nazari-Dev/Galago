@@ -5,7 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <Rhino8SystemDir>C:\Program Files\Rhino 8\System\netcore</Rhino8SystemDir>
-    <Rhino8GrasshopperDir>C:\Program Files\Rhino 8\Plug-ins\Grasshopper</Rhino8GrasshopperDir>
+    <Rhino8InstallDir Condition="'$(Rhino8InstallDir)' == ''">$(ProgramFiles)\Rhino 8</Rhino8InstallDir>
+    <Rhino8SystemDir Condition="'$(Rhino8SystemDir)' == ''">$(Rhino8InstallDir)\System\netcore</Rhino8SystemDir>
+    <Rhino8GrasshopperDir Condition="'$(Rhino8GrasshopperDir)' == ''">$(Rhino8InstallDir)\Plug-ins\Grasshopper</Rhino8GrasshopperDir>
   </PropertyGroup>
 </Project>

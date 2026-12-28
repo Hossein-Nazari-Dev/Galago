@@ -2,8 +2,8 @@
 galagoCategory: "1 Observer"
 galagoOrder: 10
 galagoDescription: "Places observers along a curve and provides a ribbon for heatmaps."
-galagoIcon: "icons/grid_observer.png"
-galagoIconDesigned: false
+galagoIcon: "icons/path_observer.png"
+galagoIconDesigned: true
 ---
 
 # Path Observer

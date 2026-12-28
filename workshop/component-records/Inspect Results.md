@@ -2,8 +2,8 @@
 galagoCategory: "Utilities"
 galagoOrder: 36
 galagoDescription: "Reports stored solve status, invalid observers and exclusions."
-galagoIcon: "icons/read_isovist_result.png"
-galagoIconDesigned: false
+galagoIcon: "icons/inspect_results.png"
+galagoIconDesigned: true
 ---
 
 # Inspect Results

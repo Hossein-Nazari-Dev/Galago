@@ -5,13 +5,13 @@ using Grasshopper.Kernel;
 namespace Galago.Grasshopper.Components;
 
 public sealed class InspectObserversComponent()
-    : GalagoComponent("Inspect Observers", "CheckObservers", "Inspect observer IDs, eye points and sampling before solving. Shows stored exclusions for a validated scene.", "Utilities", "point_observer.png")
+    : GalagoComponent("Inspect Observers", "CheckObservers", "Inspect observer IDs, eye points and sampling before solving. Shows stored exclusions for a validated scene.", "Utilities", "inspect_observers.png")
 {
     public override Guid ComponentGuid => new("37B01F34-2B20-4648-8D63-145F514CE6CF");
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddGenericParameter("Observers or Scene", "Source", "One observer source or Visibility Scene object.", GH_ParamAccess.item);
+        p.AddGenericParameter("Observers or Scene", "Source", "One observer source or Scene object.", GH_ParamAccess.item);
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p)
@@ -58,7 +58,7 @@ public sealed class InspectObserversComponent()
                 observers = new[] { observer };
                 break;
             default:
-                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Connect an observer source or Visibility Scene output.");
+                AddRuntimeMessage(GH_RuntimeMessageLevel.Error, "Connect an observer source or Scene output.");
                 return;
         }
         summary.Add($"Observers: {observers.Count}");

@@ -31,6 +31,17 @@ $planar.Params.Input[1].RemoveAllSources()
 $syncInputs.Invoke($options,$null)
 if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Chord Error|Focus on Run' -or
     $options.Params.Input[1].Sources[0] -ne $number) { throw 'Changing solver type disconnected an existing settings wire' }
+$fovPorts = [ordered]@{
+    RayPovComponent = 'View Direction|View Depth'
+    HorizontalPovComponent = 'View Direction|View Depth|Angle'
+    ConePovComponent = 'View Direction|View Depth|Half Angle'
+    SpatialPovComponent = 'View Direction|View Depth|Horizontal Angle|Vertical Angle|Up Direction|Angular Limits'
+}
+foreach ($entry in $fovPorts.GetEnumerator()) {
+    $fov = [Activator]::CreateInstance($a.GetType("$ns.$($entry.Key)"))
+    if (($fov.Params.Input.Name -join '|') -ne $entry.Value -or
+        ($fov.Params.Output.Name -join '|') -ne 'FOV') { throw "Unexpected port order on $($fov.Name)" }
+}
 if ([Galago.Grasshopper.Components.SpatialPovComponent]::new().Name -ne 'Spatial FOV') { throw 'Spatial FOV name changed' }
 $progressType = $a.GetType('Galago.Core.Solvers.SolveProgress')
 $progressAction = [Action`1].MakeGenericType($progressType)
@@ -121,7 +132,7 @@ try {
             $c = [Activator]::CreateInstance($a.GetType("$ns.Isovist${d}D${mode}Component"))
             $c.CreateAttributes()
             $c.Attributes.PerformLayout()
-            if (($c.Params.Output.Name -join "|") -ne "Results|Folder") { throw $c.Name }
+            if (($c.Params.Output.Name -join "|") -ne "Results|Folder|Status|Run ID") { throw $c.Name }
             if ($mode -eq 'Compact') {
                 if ($c.Attributes.GetType() -ne [Grasshopper.Kernel.Attributes.GH_ComponentAttributes]) { throw "Unexpected Quick panel on $($c.Name)" }
                 if ($c.Params.Input.Count -ne 7 -or !$c.Params.Input[6].Optional -or $c.Params.Input[6].Name -ne "Path") { throw $c.Name }
@@ -154,3 +165,56 @@ try {
     }
     if ($PreviewPath) { $bitmap.Save($PreviewPath,[Drawing.Imaging.ImageFormat]::Png) }
 } finally { $g.Dispose(); $bitmap.Dispose() }
+
+$animated = [Galago.Grasshopper.Components.Isovist2DSolverComponent]::new()
+$animated.CreateAttributes()
+$draw = $animated.Attributes.GetType().GetMethod('DrawPanel',$flags)
+$activity = [Drawing.Bitmap]::new(220,104)
+$g = [Drawing.Graphics]::FromImage($activity)
+try {
+    $ownerType.GetProperty('LiveProgress',$flags).SetValue($animated,$liveSample)
+    $ownerType.GetProperty('LiveElapsed',$flags).SetValue($animated,[TimeSpan]::Zero)
+    $g.Clear([Drawing.Color]::Black)
+    $draw.Invoke($animated.Attributes,@($g))
+    $startColor = $activity.GetPixel(16,24).ToArgb()
+    $ownerType.GetProperty('LiveElapsed',$flags).SetValue($animated,[TimeSpan]::FromMilliseconds(800))
+    $g.Clear([Drawing.Color]::Black)
+    $draw.Invoke($animated.Attributes,@($g))
+    if ($activity.GetPixel(16,24).ToArgb() -eq $startColor -or
+        $activity.GetPixel(108,24).ToArgb() -ne $startColor) { throw 'Activity sweep must advance on successive progress snapshots' }
+    $ownerType.GetProperty('LiveProgress',$flags).SetValue($animated,$null)
+    $g.Clear([Drawing.Color]::Black)
+    $draw.Invoke($animated.Attributes,@($g))
+    if ($activity.GetPixel(108,24).ToArgb() -eq $startColor) { throw 'Activity sweep must stop when the solver is idle' }
+} finally { $g.Dispose(); $activity.Dispose() }
+
+$animatedGraph = [Galago.Grasshopper.Components.VisibilityGraphComponent]::new()
+$animatedGraph.CreateAttributes()
+$draw = $animatedGraph.Attributes.GetType().GetMethod('DrawPanel',$flags)
+$checking = [Enum]::Parse($a.GetType('Galago.Core.Solvers.SolveStage'),'CheckingPairs')
+$graphProgress = $progressType.GetConstructors()[0].Invoke(@($checking,0,60,0L,0L))
+$ownerType.GetProperty('LiveProgress',$flags).SetValue($animatedGraph,$graphProgress)
+$activity = [Drawing.Bitmap]::new(220,104)
+$g = [Drawing.Graphics]::FromImage($activity)
+try {
+    function DrawGraphActivity([int]$milliseconds) {
+        $ownerType.GetProperty('LivePairElapsed',$flags).SetValue($animatedGraph,[TimeSpan]::FromMilliseconds($milliseconds))
+        $g.Clear([Drawing.Color]::Black)
+        $draw.Invoke($animatedGraph.Attributes,@($g))
+    }
+
+    DrawGraphActivity 0
+    $seed = $activity.GetPixel(18,68).ToArgb()
+    $unreached = $activity.GetPixel(30,48).ToArgb()
+    $edge = $activity.GetPixel(24,58).ToArgb()
+    if ($seed -eq $unreached) { throw 'Only the first graph node should start lit' }
+    DrawGraphActivity 320
+    if ($activity.GetPixel(24,58).ToArgb() -eq $edge -or
+        $activity.GetPixel(30,48).ToArgb() -ne $unreached) { throw 'The pulse must travel along the edge before lighting the next node' }
+    DrawGraphActivity 700
+    if ($activity.GetPixel(30,48).ToArgb() -ne $seed -or
+        $activity.GetPixel(34,83).ToArgb() -ne $unreached) { throw 'Graph nodes must light in sequence' }
+    $ownerType.GetProperty('LiveProgress',$flags).SetValue($animatedGraph,$null)
+    DrawGraphActivity 700
+    if ($activity.GetPixel(18,68).ToArgb() -ne $unreached) { throw 'An idle graph must stop the wave' }
+} finally { $g.Dispose(); $activity.Dispose() }

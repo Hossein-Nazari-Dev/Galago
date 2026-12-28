@@ -1,9 +1,9 @@
 ---
-galagoCategory: "0 FOV"
+galagoCategory: 0 FOV
 galagoOrder: 6
-galagoDescription: "Sets asymmetric angular limits for Spatial FOV on a flattened sphere."
-galagoIcon: "icons/param_observergrid.png"
-galagoIconDesigned: false
+galagoDescription: Sets asymmetric angular limits for Spatial FOV on a flattened sphere.
+galagoIcon: "icons/angular_map.png"
+galagoIconDesigned: true
 ---
 
 # Angular Map

@@ -17,7 +17,7 @@ public sealed class BuildingObstacleComponent()
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager) =>
-        pManager.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Building obstacle object. Connect this to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
+        pManager.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Building obstacle object. Connect this to Scene or Quick Visibility Graph.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

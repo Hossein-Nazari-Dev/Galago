@@ -2,8 +2,8 @@
 galagoCategory: "4 Results"
 galagoOrder: 31
 galagoDescription: "Sets the palette, value range and legend settings for Heatmap."
-galagoIcon: "icons/heatmap.png"
-galagoIconDesigned: false
+galagoIcon: "icons/heatmap_style.png"
+galagoIconDesigned: true
 ---
 
 # Heatmap Style

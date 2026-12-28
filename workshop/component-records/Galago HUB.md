@@ -1,13 +1,13 @@
 ---
 galagoCategory: "Utilities"
 galagoOrder: 39
-galagoDescription: "Opens the Galago project page from the Grasshopper canvas."
+galagoDescription: "Opens the project page and sample files from the Grasshopper canvas."
 galagoIcon: "icons/galago.png"
 ---
 
 # Galago HUB
 
-- Provides a button on the Grasshopper canvas for the Galago project page.
-- Click the button to open the project website.
+- **Project Page** opens the Galago repository.
+- **Sample Files** opens the GitHub folder containing sample Grasshopper definitions.
 
 [Component inventory](../Components.md)

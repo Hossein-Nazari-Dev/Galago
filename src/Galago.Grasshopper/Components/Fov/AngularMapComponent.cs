@@ -6,7 +6,7 @@ using Grasshopper.Kernel.Parameters;
 namespace Galago.Grasshopper.Components;
 
 public sealed class AngularMapComponent()
-    : GalagoComponent("Angular Map", "AngularMap", "Set an asymmetric viewing region on a flat map of the sphere.", "0 FOV", "param_observergrid.png")
+    : GalagoComponent("Angular Map", "AngularMap", "Set an asymmetric viewing region on a flat map of the sphere.", "0 FOV", "angular_map.png")
 {
     public override Guid ComponentGuid => new("32EABB7C-B2C5-4A92-A163-D94CCE260055");
 

@@ -7,7 +7,7 @@ using Grasshopper.Kernel.Types;
 namespace Galago.Grasshopper.Components;
 
 public sealed class InspectResultsComponent()
-    : GalagoComponent("Inspect Results", "CheckResults", "Inspect stored solve status and exclusions without rerunning visibility. A valid solve status is not a geometric accuracy certificate.", "Utilities", "read_isovist_result.png")
+    : GalagoComponent("Inspect Results", "CheckResults", "Inspect stored solve status and exclusions without rerunning visibility. A valid solve status is not a geometric accuracy certificate.", "Utilities", "inspect_results.png")
 {
     public override Guid ComponentGuid => new("B8D83DB0-A714-4A90-82A6-5575865011D0");
 
@@ -18,7 +18,7 @@ public sealed class InspectResultsComponent()
 
     protected override void RegisterOutputParams(GH_OutputParamManager p)
     {
-        p.AddTextParameter("Summary", "Summary", "Counts and recorded overall status. Connect to a Panel.", GH_ParamAccess.list);
+        p.AddTextParameter("Summary", "Summary", "Run ID, counts and recorded overall status. Connect to a Panel.", GH_ParamAccess.list);
         p.AddTextParameter("Observer IDs", "Obs. IDs", "Solved observer IDs, aligned with statuses and counts below.", GH_ParamAccess.list);
         p.AddTextParameter("Observer Statuses", "Status", "Recorded status for each solved observer.", GH_ParamAccess.list);
         p.AddIntegerParameter("Ray Counts", "Ray Count", "Ray count per solved observer.", GH_ParamAccess.list);
@@ -49,7 +49,16 @@ public sealed class InspectResultsComponent()
         foreach (var warning in warnings)
             AddRuntimeMessage(GH_RuntimeMessageLevel.Warning, warning);
 
-        da.SetDataList(0, new[] { $"Status: {set.Status}", $"Solved observers: {set.Count}", $"Excluded observers: {set.ExcludedObserverIds.Count}", $"Invalid results: {invalid.Count}", $"Total rays: {set.Results.Sum(r => (long)r.RayCount)}", "Stored status only; geometric accuracy has not been revalidated." });
+        da.SetDataList(0, new[]
+        {
+            $"Status: {set.Status}",
+            $"Solved observers: {set.Count}",
+            $"Excluded observers: {set.ExcludedObserverIds.Count}",
+            $"Invalid results: {invalid.Count}",
+            $"Total rays: {set.Results.Sum(r => (long)r.RayCount)}",
+            "Stored status only; geometric accuracy has not been revalidated.",
+            $"Run ID: {set.RunId?.ToString("D") ?? "unavailable"}"
+        });
         da.SetDataList(1, set.ObserverIds);
         da.SetDataList(2, set.Statuses);
         da.SetDataList(3, set.Results.Select(r => r.RayCount));

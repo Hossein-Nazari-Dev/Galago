@@ -171,7 +171,7 @@ internal static partial class ResultFiles
         using var stream = File.Create(path);
         JsonSerializer.Serialize(stream, new
         {
-            format = "Galago.Results", version = 1, solver, scene.SceneName, scene.Units, options,
+            format = "Galago.Results", version = 1, solver, set.RunId, scene.SceneName, scene.Units, options,
             savedUtc = DateTimeOffset.UtcNow, sceneFile = "scene.json", metrics = "metrics.csv",
             rays = set.Graph is null ? "rays.csv" : null,
             graph = set.Graph is { } graph ? new { graph.Directed, graph.ViewDepth, edges = "edges.csv" } : null,

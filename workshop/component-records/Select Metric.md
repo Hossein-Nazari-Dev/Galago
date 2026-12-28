@@ -1,14 +1,14 @@
 ---
 galagoCategory: "4 Results"
 galagoOrder: 29
-galagoDescription: "Provides a dropdown of supported metric names for Result Metrics."
+galagoDescription: "Shows a dropdown of metrics supported by the connected Results."
 galagoIcon: "icons/grid_metrics.png"
 ---
 
 # Select Metric
 
-- Provides a dropdown of Galago visibility metrics, including graph measures.
-- Connect it to **Metric** on [[Result Metrics]].
+- Connect it directly to **Metric** on [[Result Metrics]]. The dropdown shows measures supported by the incoming Results.
+- If shared across result branches or components, it offers the metrics they have in common.
 - **Automatic** lets Result Metrics choose a measure based on the solver family.
 
 [Component inventory](../Components.md)

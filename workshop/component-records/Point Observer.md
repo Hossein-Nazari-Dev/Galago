@@ -9,6 +9,6 @@ galagoIcon: "icons/point_observer.png"
 
 - Creates one observer from a **Base Point**, a vertical **Eye Offset Z** and a sampled field of view.
 - Set **Observer ID** to match that viewpoint with its geometry and metrics.
-- Connect the observer to [[Visibility Scene]] for a solve or to [[Inspect Observers]] to check its eye position.
+- Connect the observer to [[Scene]] for a solve or to [[Inspect Observers]] to check its eye position.
 
 [Component inventory](../Components.md)

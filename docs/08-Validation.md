@@ -63,7 +63,7 @@ and no observer center fell in the opening.
 ### Optical obstacles and Preview Scene
 
 Wire opaque and transparent parts into Building Assembly, connect it to
-Visibility Scene, and attach Preview Scene with Run off. Check the colored
+Scene, and attach Preview Scene with Run off. Check the colored
 viewport and canvas legend. In a straight-line scene with glass at 2 m and a
 wall at 5 m, expect a recorded passage at 2 m and a building hit at 5 m. Reverse
 the input order and check the same outcome. Remove the wall and expect an
@@ -196,6 +196,10 @@ For Merged Boundaries, use two overlapping horizontal isovists and a third
 disjoint one at the same eye elevation. Check that the overlap loses its
 internal seam and that the disjoint loop remains. Repeat with a shared edge,
 an enclosed void, and the same plan footprint at a second eye elevation.
+Start with Merged Boundaries unwired and confirm that the individual boundaries
+remain visible. Connect Merged Boundaries after the solve and confirm that the
+union appears from the stored result. Disconnect it and use the component's
+Preview Merged Boundaries menu option to check unwired preview.
 
 Connect one Grid Observer to two scenes. Place a small closed obstacle at
 eye height around one cell center in scene A. Preview should place one eye

@@ -2,8 +2,8 @@
 galagoCategory: "1 Observer"
 galagoOrder: 11
 galagoDescription: "Places one observer on each face of an input mesh or a mesh generated from a surface or Brep."
-galagoIcon: "icons/grid_observer.png"
-galagoIconDesigned: false
+galagoIcon: "icons/surface_observer.png"
+galagoIconDesigned: true
 ---
 
 # Surface Observer

@@ -2,8 +2,8 @@
 galagoCategory: "3 Solve"
 galagoOrder: 23
 galagoDescription: "Builds full-sphere visibility meshes directly from eye points and obstacles."
-galagoIcon: "icons/3d_fov.png"
-galagoIconDesigned: false
+galagoIcon: "icons/isovist_3d_compact.png"
+galagoIconDesigned: true
 ---
 
 # Quick Isovist 3D

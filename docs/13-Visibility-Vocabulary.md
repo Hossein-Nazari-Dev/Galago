@@ -6,7 +6,7 @@
 | Angular Map | **Angular Limits** specifies four extents around the viewing frame. Left and right each extend to pi, while up and down each extend to pi/2. |
 | Sample FOV | **Sampled FOV** contains the original FOV and an ordered set of sampled directions. Ray Spacing defaults to five degrees expressed in radians. The native angle input also accepts Degrees mode. |
 | Point Observer and Grid Observer | An **observer** combines Sampled FOV with an eye position. A grid reuses the same directions at every eye. |
-| Visibility Scene | An environment containing observers and obstacles. |
+| Scene | An environment containing observers and obstacles. |
 | Line of Sight, Isovist 2D and Isovist 3D | A **visibility result** records traced rays. The 2D family additionally emits a sampled boundary curve. The 3D family emits a closed sampled mesh and approximate volume when valid. |
 | Solver Options | Optional **Options** shared by all solver components. The intersection tolerance applies everywhere. Boundary refinement applies to the 2D family. |
 

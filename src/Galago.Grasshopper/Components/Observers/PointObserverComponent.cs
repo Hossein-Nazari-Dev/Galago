@@ -21,7 +21,7 @@ public sealed class PointObserverComponent()
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddParameter(new PointObserverParameter(), "Point Observer", "Observer", "Point observer object. Connect to Observer Sources in Visibility Scene or to Preview.", GH_ParamAccess.item);
+        pManager.AddParameter(new PointObserverParameter(), "Observer", "Observer", "Point observer source. Connect to Observer Sources in Scene or Preview.", GH_ParamAccess.item);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)

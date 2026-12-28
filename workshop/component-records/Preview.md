@@ -2,8 +2,8 @@
 galagoCategory: "Utilities"
 galagoOrder: 33
 galagoDescription: "Shows viewing geometry for an FOV, sampled FOV, observer source or scene."
-galagoIcon: "icons/fov_2d.png"
-galagoIconDesigned: false
+galagoIcon: "icons/preview.png"
+galagoIconDesigned: true
 ---
 
 # Preview

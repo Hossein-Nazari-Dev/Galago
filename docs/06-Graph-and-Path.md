@@ -17,12 +17,14 @@ Coverage comparisons require a shared sample domain, IDs, and weights.
 
 ## C26 — Build Graph
 
-The Grasshopper **Visibility Graph** solver implements undirected and
-directed-FOV modes. It checks the finite segment between the two eye points
+The Grasshopper **Visibility Graph** solver takes Scene, Options and Run
+and shows node and edge counts on its canvas panel. Set Directed, View Depth and
+Intersection Tolerance through Solver Options. It checks the finite segment between the two eye points
 against scene geometry. Distinct eye elevations are supported. Horizontal FOV
 uses the plan angle. The optional graph View Depth caps the 3D segment length.
 Coincident eyes keep their separate IDs and produce no edge between them.
-**Quick Visibility Graph** creates a grid and uses the undirected mode.
+**Quick Visibility Graph** accepts a boundary and obstacles directly, creates
+a grid and uses the undirected mode. It uses the standard Grasshopper capsule.
 
 | Mode | Construction |
 |---|---|
@@ -45,6 +47,11 @@ value when any are unreachable. Visual Integration is the reciprocal of
 that mean. Clustering measures links among outgoing neighbors and is zero
 with fewer than two neighbors. Visual Control sums reciprocal degree of
 neighbors, using incoming degree for directed graphs.
+
+The saved graph stores its topology. Result Metrics computes the chosen measure
+on demand and evaluates only selected source nodes when observer IDs are filtered.
+Mean Depth and Visual Integration reuse the same shortest-path totals within
+the current result. The first request still has to find paths for those nodes.
 
 | Metric | Proposed definition | Edge cases |
 |---|---|---|

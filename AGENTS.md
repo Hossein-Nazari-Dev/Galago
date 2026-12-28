@@ -43,6 +43,10 @@ targets .NET 8 and provides line-of-sight and sampled horizontal 2D isovists.
 - Put the primary data output first in new components. Match port names across
   direct connections and name multi-type inputs by their role. Name compatible
   destinations in tooltips. Keep geometric previews distinct from domain objects.
+- Every observer generator exposes an output named Observer. Use one
+  Scene for all scene-based solvers. A regular solver uses Scene, Options and
+  Run, with the shared canvas panel. Its Quick counterpart takes geometry
+  directly and uses the standard Grasshopper capsule.
 - Treat user-chosen port names and nicknames in the source as intentional.
   Preserve them unless the user asks for that specific change. Use View Depth for
   viewing distance and View Direction for the viewing axis. Keep angle units

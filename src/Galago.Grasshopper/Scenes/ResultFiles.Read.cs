@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using Galago.Core.Fov;
 using Galago.Core.Observers;
@@ -30,17 +31,8 @@ internal static partial class ResultFiles
             if (root.GetProperty("graph") is { ValueKind: JsonValueKind.Object } graphData)
             {
                 var directed = graphData.GetProperty("directed").GetBoolean();
-                var links = rows.Select(_ => new SortedSet<int>()).ToArray();
-                using var csv = OpenTable(folder, "edges.csv", GraphEdges);
-                while (csv.ReadFields() is { } fields)
-                {
-                    if (fields.Length != 3) throw new FormatException("Invalid visibility edge.");
-                    var source = indices[fields[0]];
-                    var target = indices[fields[1]];
-                    links[source].Add(target);
-                    if (!directed) links[target].Add(source);
-                }
-                graph = new VisibilityGraphData(directed, NumberAt(graphData, "viewDepth"), links.Select(s => s.ToArray()).ToArray());
+                graph = VisibilityGraphData.FromOwnedAdjacency(directed, NumberAt(graphData, "viewDepth"),
+                    ReadGraphLinks(folder, indices, directed));
             }
             else
             {
@@ -60,6 +52,7 @@ internal static partial class ResultFiles
 
             return new IsovistResultSet(rows, TextAt(root, "status"), Strings(root, "warnings"), Strings(root, "excludedObserverIds"))
             {
+                RunId = root.TryGetProperty("runId", out var runId) && runId.ValueKind != JsonValueKind.Null ? runId.GetGuid() : null,
                 Graph = graph,
                 ExcludedEyes = root.GetProperty("excludedEyes").EnumerateArray().ToDictionary(
                     eye => TextAt(eye, "id"), eye => Point(eye.GetProperty("eye")), StringComparer.Ordinal),
@@ -67,6 +60,63 @@ internal static partial class ResultFiles
                     TextAt(grid, "gridId"), grid.GetProperty("cells").EnumerateArray().Select(ReadCell).ToArray(), Kind(grid))).ToArray()
             };
         }
+    }
+
+    private static int[][] ReadGraphLinks(string folder, Dictionary<string, int> indices, bool directed)
+    {
+        var links = Enumerable.Range(0, indices.Count).Select(_ => new List<int>()).ToArray();
+        if (!TryReadCanonical())
+        {
+            foreach (var row in links) row.Clear();
+            using var csv = OpenTable(folder, "edges.csv", GraphEdges);
+            while (csv.ReadFields() is { } fields)
+            {
+                if (fields.Length != 3) throw new FormatException("Invalid visibility edge.");
+                Add(fields[0], fields[1]);
+            }
+        }
+        return links.Select(SortedDistinct).ToArray();
+
+        void Add(string sourceId, string targetId)
+        {
+            var source = indices[sourceId];
+            var target = indices[targetId];
+            links[source].Add(target);
+            if (!directed) links[target].Add(source);
+        }
+
+        bool TryReadCanonical()
+        {
+            // Galago writes two quoted IDs and a numeric field. Use the existing CSV reader for escaped or multiline IDs.
+            if (indices.Keys.Any(id => id.AsSpan().IndexOfAny('"', '\r', '\n') >= 0)) return false;
+            using var reader = new StreamReader(Path.Combine(folder, "edges.csv"), Encoding.UTF8, true, 65536);
+            if (reader.ReadLine() != GraphEdges) return false;
+            while (reader.ReadLine() is { } line)
+            {
+                if (line.Length == 0 || line[0] != '"') return false;
+                var sourceEnd = line.IndexOf('"', 1);
+                if (sourceEnd < 0 || sourceEnd + 3 >= line.Length || line[sourceEnd + 1] != ',' ||
+                    line[sourceEnd + 2] != '"') return false;
+                var targetStart = sourceEnd + 3;
+                var targetEnd = line.IndexOf('"', targetStart);
+                if (targetEnd < 0 || targetEnd + 1 >= line.Length || line[targetEnd + 1] != ',' ||
+                    line.AsSpan(targetEnd + 2).IndexOfAny(',', '"') >= 0) return false;
+                Add(line[1..sourceEnd], line[targetStart..targetEnd]);
+            }
+            return true;
+        }
+    }
+
+    private static int[] SortedDistinct(List<int> links)
+    {
+        if (links.Count < 2) return links.ToArray();
+        links.Sort();
+        var count = 1;
+        for (var index = 1; index < links.Count; index++)
+            if (links[index] != links[count - 1]) links[count++] = links[index];
+        var sorted = new int[count];
+        links.CopyTo(0, sorted, 0, count);
+        return sorted;
     }
 
     private static TextFieldParser OpenTable(string folder, string name, params string[] headers)

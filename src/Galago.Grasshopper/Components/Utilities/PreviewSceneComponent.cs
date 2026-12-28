@@ -15,7 +15,7 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public sealed class PreviewSceneComponent()
-    : GalagoComponent("Preview Scene", "SceneView", "Preview scene obstacles, observer eyes and sampled rays. Click a legend row to toggle a layer.", "Utilities", "environment.png")
+    : GalagoComponent("Preview Scene", "SceneView", "Preview scene obstacles, observer eyes and sampled rays. Click a legend row to toggle a layer.", "Utilities", "preview_scene.png")
 {
     internal enum Layer { Opaque, Transparent, Plant, Observer, Ray }
     internal static readonly Color OpaqueColor = Color.FromArgb(16, 44, 75);
@@ -36,7 +36,7 @@ public sealed class PreviewSceneComponent()
     public override void CreateAttributes() => m_attributes = new PreviewSceneAttributes(this);
 
     protected override void RegisterInputParams(GH_InputParamManager p) =>
-        p.AddParameter(new SceneParameter(), "Scene", "Scene", "Connect Visibility Scene or Read JSON.", GH_ParamAccess.item);
+        p.AddParameter(new SceneParameter(), "Scene", "Scene", "Connect Scene or Read JSON.", GH_ParamAccess.item);
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) { }
 

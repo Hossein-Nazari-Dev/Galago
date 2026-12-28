@@ -6,7 +6,7 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public sealed class BuildingAssemblyComponent()
-    : GalagoComponent("Building Assembly", "Assembly", "Group opaque building parts and transparent glazing under one obstacle ID.", "2 Obstacle", "building_obstacle.png")
+    : GalagoComponent("Building Assembly", "Assembly", "Group opaque building parts and transparent glazing under one obstacle ID.", "2 Obstacle", "building_assembly.png")
 {
     public override Guid ComponentGuid => new("87CB68BE-1948-49E4-AD43-DAB2CC697165");
 
@@ -19,7 +19,7 @@ public sealed class BuildingAssemblyComponent()
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager p) =>
-        p.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Connect to Visibility Scene or Quick Visibility Graph.", GH_ParamAccess.item);
+        p.AddParameter(new ObstacleParameter(), "Obstacle", "Obstacle", "Connect to Scene or Quick Visibility Graph.", GH_ParamAccess.item);
 
     protected override void SolveInstance(IGH_DataAccess da)
     {

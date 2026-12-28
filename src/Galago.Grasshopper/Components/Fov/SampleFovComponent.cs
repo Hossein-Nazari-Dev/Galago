@@ -5,7 +5,7 @@ using Grasshopper.Kernel;
 namespace Galago.Grasshopper.Components;
 
 public sealed class SampleFovComponent()
-    : GalagoComponent("Sample FOV", "SampleFOV", "Sample viewing directions for an observer and visibility solver.", "0 FOV", "param_fov.png")
+    : GalagoComponent("Sample FOV", "SampleFOV", "Sample viewing directions for an observer and visibility solver.", "0 FOV", "sample_fov.png")
 {
     public override Guid ComponentGuid => new("3CD9088E-5062-4A4E-A4D2-E55AE81B2F12");
 

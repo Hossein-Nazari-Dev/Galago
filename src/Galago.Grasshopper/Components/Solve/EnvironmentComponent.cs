@@ -9,13 +9,13 @@ using Grasshopper.Kernel;
 namespace Galago.Grasshopper.Components;
 
 public sealed class EnvironmentComponent()
-    : GalagoComponent("Visibility Scene", "Scene", "Validate observer eyes against obstacles. Invalid points stop the scene. Blocked grid samples are excluded. Contact tolerance is 0.001 model units.", "3 Solve", "environment.png")
+    : GalagoComponent("Scene", "Scene", "Build the shared scene for Line of Sight, Isovist 2D, Isovist 3D and Visibility Graph. Invalid points stop the scene. Blocked grid samples are excluded.", "3 Solve", "environment.png")
 {
     public override Guid ComponentGuid => new("71E1567E-72A8-4349-B3E8-36B931308E52");
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddGenericParameter("Observer Sources", "Observers", "Connect Point Observer, Grid Observer, Path Observer or Surface Observer outputs.", GH_ParamAccess.list);
+        pManager.AddGenericParameter("Observer Sources", "Observers", "Connect Observer outputs from Point Observer, Grid Observer, Path Observer or Surface Observer.", GH_ParamAccess.list);
         pManager.AddParameter(new ObstacleParameter(), "Obstacles", "Obstacles", "Building, tree, or other obstacle objects that block visibility.", GH_ParamAccess.list);
         pManager[1].Optional = true;
         pManager.AddTextParameter("Scene Name", "Name", "Name of the scene and its subfolder. Defaults to Unknown.", GH_ParamAccess.item, "Unknown");
@@ -27,7 +27,7 @@ public sealed class EnvironmentComponent()
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddParameter(new SceneParameter(), "Scene", "Scene", "Visibility scene containing observer objects and typed obstacles. Connect to a visibility solver or Preview.", GH_ParamAccess.item);
+        pManager.AddParameter(new SceneParameter(), "Scene", "Scene", "Connect to Scene on Line of Sight, Isovist 2D, Isovist 3D or Visibility Graph, or use Preview Scene.", GH_ParamAccess.item);
         pManager.AddTextParameter("Folder", "Folder", "Full path of the folder containing the saved scene.json. Connect to Open Directory.", GH_ParamAccess.item);
     }
 

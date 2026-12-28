@@ -1,6 +1,6 @@
 # Local editor state
-.obsidian/workspace*.json
-.obsidian/cache/
+/.obsidian/*
+!/.obsidian/core-plugins.json
 .trash/
 .idea/
 .vscode/
@@ -18,3 +18,4 @@ artifacts/
 
 # Local asset imports
 /Galago Icons.zip
+/icons/new_icons/

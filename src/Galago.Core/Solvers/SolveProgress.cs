@@ -5,8 +5,14 @@ internal enum SolveStage
     Preparing,
     Tracing,
     Refining,
-    BuildingBoundary
+    BuildingBoundary,
+    CheckingPairs,
+    BuildingGraph
 }
 
 internal readonly record struct SolveProgress(
-    SolveStage Stage, int CompletedObservers, int TotalObservers, long TracedRays, long TotalRays);
+    SolveStage Stage, int CompletedObservers, int TotalObservers, long TracedRays, long TotalRays)
+{
+    public long CheckedPairs { get; init; }
+    public long TotalPairs { get; init; }
+}

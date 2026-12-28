@@ -5,7 +5,7 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public sealed class Isovist3DCompactComponent()
-    : CompactSolverComponent("Quick Isovist 3D", "QuickIso3D", "Run sphere visibility directly from eye points and obstacles.", "3d_fov.png", FovKind.ThreeDimensional)
+    : CompactSolverComponent("Quick Isovist 3D", "QuickIso3D", "Run sphere visibility directly from eye points and obstacles.", "isovist_3d_compact.png", FovKind.ThreeDimensional)
 {
     public override Guid ComponentGuid => new("78A98220-6420-4F07-8D47-AAF39C27FC25");
 

@@ -5,7 +5,7 @@ using Grasshopper.Kernel;
 namespace Galago.Grasshopper.Components;
 
 public sealed class ApplyFilterComponent()
-    : GalagoComponent("Apply Filter", "Filter", "Build a filter shared by Result Geometry and Result Metrics.", "4 Results", "param_results.png")
+    : GalagoComponent("Apply Filter", "Filter", "Build a filter shared by Result Geometry and Result Metrics.", "4 Results", "apply_filter.png")
 {
     public override Guid ComponentGuid => new("B0EB4E8D-2AEA-4229-853C-63F89CAB767A");
 

@@ -1,9 +1,9 @@
 ---
-galagoCategory: "0 FOV"
+galagoCategory: 0 FOV
 galagoOrder: 5
-galagoDescription: "Defines 3D vision with separate horizontal and vertical angles or custom angular limits."
-galagoIcon: "icons/fov_2d.png"
-galagoIconDesigned: false
+galagoDescription: Defines 3D vision with separate horizontal and vertical angles or custom angular limits.
+galagoIcon: "icons/spatial_fov.png"
+galagoIconDesigned: true
 ---
 
 # Spatial FOV

@@ -22,6 +22,7 @@ public sealed class IsovistResultSet
 
     public List<IsovistResult> Results { get; }
     public string Status { get; }
+    public Guid? RunId { get; internal set; }
     public VisibilityGraphData? Graph { get; internal init; }
     public List<string> Warnings { get; }
     public IReadOnlyDictionary<string, Point3d> ExcludedEyes { get; internal init; } = new Dictionary<string, Point3d>();

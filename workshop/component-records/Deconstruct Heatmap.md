@@ -2,8 +2,8 @@
 galagoCategory: "4 Results"
 galagoOrder: 32
 galagoDescription: "Extracts stored cell values, colors, exclusions and legend data from a heatmap."
-galagoIcon: "icons/param_heatmap.png"
-galagoIconDesigned: false
+galagoIcon: "icons/deconstruct_heatmap.png"
+galagoIconDesigned: true
 ---
 
 # Deconstruct Heatmap

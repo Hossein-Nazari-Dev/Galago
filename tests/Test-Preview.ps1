@@ -9,18 +9,20 @@ if (($inspect.Params.Output.Name -join '|') -ne 'Summary|Observer IDs|Eye Points
 $inspectResults = [Galago.Grasshopper.Components.InspectResultsComponent]::new()
 if (($inspectResults.Params.Output.Name -join '|') -ne 'Summary|Observer IDs|Observer Statuses|Ray Counts|Obstacle Hit Counts|Excluded Observer IDs|Invalid Observer IDs|Invalid Points|Excluded Points|Invalid Rays') {throw 'Inspect Results port order'}
 $grid = [Galago.Grasshopper.Components.GridObserverComponent]::new()
-if ($grid.Params.Output.Count -ne 1 -or $grid.Params.Output[0].Name -ne 'Grid Observer') { throw 'Unexpected grid outputs' }
+if (($grid.Params.Input.Name -join '|') -ne 'Boundary|Eye Offset Z|Sampled FOV|Grid Spacing|Grid ID') { throw 'Grid Observer port contract' }
 $pathComponent = [Galago.Grasshopper.Components.PathObserverComponent]::new()
 $surfaceComponent = [Galago.Grasshopper.Components.SurfaceObserverComponent]::new()
-if (($pathComponent.Params.Input.Name -join '|') -ne 'Path|Station Spacing|Ribbon Width|Eye Offset Z|Sampled FOV|Follow Path|Path ID' -or
-    ($surfaceComponent.Params.Input.Name -join '|') -ne 'Surface|Eye Offset Z|Sampled FOV|Surface ID|Grid Spacing' -or
+if (($pathComponent.Params.Input.Name -join '|') -ne 'Path|Eye Offset Z|Sampled FOV|Station Spacing|Ribbon Width|Follow Path|Path ID' -or
+    ($surfaceComponent.Params.Input.Name -join '|') -ne 'Surface|Eye Offset Z|Sampled FOV|Grid Spacing|Surface ID' -or
     $pathComponent.Params.Output[0].GetType() -ne $surfaceComponent.Params.Output[0].GetType()) { throw 'Path or surface component contract' }
 $pointComponent = [Galago.Grasshopper.Components.PointObserverComponent]::new()
 if (($pointComponent.Params.Input.Name -join '|') -ne 'Base Point|Eye Offset Z|Sampled FOV|Observer ID' -or
-    ($pointComponent.Params.Input.NickName -join '|') -ne 'Point|Eye Z|Sampled|ID' -or
-    $pointComponent.Params.Output[0].Name -ne 'Point Observer' -or
-    $pointComponent.Params.Output[0].NickName -ne 'Observer') {
+    ($pointComponent.Params.Input.NickName -join '|') -ne 'Point|Eye Z|Sampled|ID') {
     throw 'Point Observer requires distinct full names and compact canvas labels.'
+}
+foreach ($observer in @($pointComponent,$grid,$pathComponent,$surfaceComponent)) {
+    if ($observer.Params.Output.Count -ne 1 -or $observer.Params.Output[0].Name -ne 'Observer' -or
+        $observer.Params.Output[0].NickName -ne 'Observer') { throw "Expected one Observer output on $($observer.Name)" }
 }
 if ((@($pointComponent,$pathComponent,$grid,$surfaceComponent).Name -join '|') -ne 'Point Observer|Path Observer|Grid Observer|Surface Observer' -or
     (@($pointComponent,$pathComponent,$grid,$surfaceComponent).NickName -join '|') -ne 'PointObs|PathObs|GridObs|SurfaceObs') {

@@ -64,7 +64,7 @@ public sealed partial class ReadIsovistGeometryComponent : IGH_VariableParameter
             Output.ObstacleIds => (new Param_String(), "Obst. IDs", "Hit obstacle id for each ray, grouped by observer branch."),
             Output.ObstacleTypes => (new Param_String(), "Obst. Types", "Hit obstacle type for each ray, grouped by observer branch."),
             Output.Meshes => (new Param_Mesh(), "Meshes", "Closed sampled 3D boundaries grouped by observer."),
-            Output.Merged => (new Param_Curve(), "Merged", "Union of valid 2D isovists at each eye elevation, with separate loops for interior holes."),
+            Output.Merged => (new Param_Curve(), "Merged", "Connect this output or enable Preview Merged Boundaries to union valid 2D isovists at each eye elevation."),
             Output.GraphNodes => (new Param_Point(), "Nodes", "Eye positions in Observer IDs order for Visibility Graph results."),
             Output.GraphEdges => (new Param_Line(), "Edges", "Visibility lines grouped by source index. Undirected links are reported once."),
             Output.GraphTargets => (new Param_String(), "Target IDs", "Target observer IDs aligned with Graph Edges."),
@@ -93,6 +93,7 @@ public sealed partial class ReadIsovistGeometryComponent : IGH_VariableParameter
     protected override void BeforeSolveInstance()
     {
         requested = Output.ObserverIds;
+        mergedRequested = WantsMergedBoundaries();
         base.BeforeSolveInstance();
     }
 

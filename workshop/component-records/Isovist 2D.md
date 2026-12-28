@@ -7,7 +7,7 @@ galagoIcon: "icons/isovist_2d_solver.png"
 
 # Isovist 2D
 
-- Builds a sampled horizontal visibility boundary for each observer in a [[Visibility Scene]].
+- Builds a sampled horizontal visibility boundary for each observer in a [[Scene]].
 - Traces rays at eye level. Ray spacing affects how well narrow obstacles appear in the sampled boundary.
 - Use [[Result Geometry]] for boundary curves and [[Result Metrics]] for area or perimeter.
 

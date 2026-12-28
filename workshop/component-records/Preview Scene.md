@@ -2,8 +2,8 @@
 galagoCategory: "Utilities"
 galagoOrder: 34
 galagoDescription: "Colors opaque, transparent and plant geometry by its visibility behavior."
-galagoIcon: "icons/environment.png"
-galagoIconDesigned: false
+galagoIcon: "icons/preview_scene.png"
+galagoIconDesigned: true
 ---
 
 # Preview Scene

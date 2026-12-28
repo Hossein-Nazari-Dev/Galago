@@ -5,7 +5,7 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public sealed class DeconstructHeatmapComponent()
-    : GalagoComponent("Deconstruct Heatmap", "DeMap", "Read grid cells and the color scale stored in a Heatmap.", "4 Results", "param_heatmap.png")
+    : GalagoComponent("Deconstruct Heatmap", "DeMap", "Read grid cells and the color scale stored in a Heatmap.", "4 Results", "deconstruct_heatmap.png")
 {
     public override Guid ComponentGuid => new("5e84f7c4-dd85-4610-8d59-0699731762f1");
 

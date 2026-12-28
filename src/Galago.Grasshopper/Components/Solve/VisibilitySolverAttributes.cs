@@ -70,11 +70,30 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
             _ => owner.SolveState
         };
         var active = !owner.Locked && owner.HasResults;
+        var graph = owner.Kind is null;
         g.DrawString(owner.Name, title, text, 7, 4);
         g.DrawLine(rule, 9, 24, 209, 24);
+        if (!graph && !owner.Locked &&
+            (owner.LiveProgress is not null || owner.PublicationStatus is not null || state == "Computing"))
+        {
+            // Advance with the solver's existing host-thread repaint snapshots.
+            const float length = 22;
+            var phase = (float)(owner.LiveElapsed.TotalMilliseconds % 1600 / 1600);
+            var x = 9 + (200 - length) * phase;
+            using var activity = new Pen(HubTheme.AccentWeak, 1.5f);
+            g.DrawLine(activity, x, 24, x + length, 24);
+        }
         HubTheme.Box(g, new RectangleF(8, 29, 70, 70), HubTheme.AccentDark, HubTheme.AccentDark, 5);
         var plot = owner.Locked ? null : owner.Plot;
-        if (plot is null)
+        if (graph && !owner.Locked)
+        {
+            var saved = g.Save();
+            g.TranslateTransform(43, 64);
+            var checking = owner.PublicationStatus is null && owner.LiveProgress?.Stage == SolveStage.CheckingPairs;
+            GraphActivityPlot.Draw(g, checking ? owner.LivePairElapsed : null);
+            g.Restore(saved);
+        }
+        else if (plot is null)
         {
             g.DrawEllipse(rule, 21, 42, 44, 44);
             g.DrawLine(rule, 16, 64, 70, 64);
@@ -86,13 +105,22 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
             g.TranslateTransform(43, 64);
             plot.Draw(g);
             g.Restore(saved);
-            g.DrawString(plot.Caption, label, muted, new RectangleF(139, 8, 71, 14), right);
         }
+        if (plot is not null)
+            g.DrawString(plot.Caption, label, muted, new RectangleF(139, 8, 71, 14), right);
 
         void Row(int y, string name, string value, Brush ink)
         {
             g.DrawString(name, label, muted, 85, y);
-            g.DrawString(value, label, ink, new RectangleF(140, y, 70, 14), right);
+            g.DrawString(value, label, ink, new RectangleF(132, y, 78, 14), right);
+        }
+
+        void DrawProgressBar(double fraction)
+        {
+            var progressBar = new RectangleF(85, 94, 125, 4);
+            g.FillRectangle(muted, progressBar);
+            if (fraction > 0)
+                g.FillRectangle(accent, progressBar.X, progressBar.Y, (float)fraction * progressBar.Width, progressBar.Height);
         }
 
         if (!owner.Locked && owner.PublicationStatus is { } publication)
@@ -104,6 +132,28 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
 
         if (!owner.Locked && owner.LiveProgress is { } progress)
         {
+            if (graph)
+            {
+                var pairFraction = progress.TotalPairs > 0 ? (double)progress.CheckedPairs / progress.TotalPairs : 0;
+                var graphStage = progress.Stage switch
+                {
+                    SolveStage.Preparing => "Preparing obstacles",
+                    SolveStage.BuildingGraph => "Building graph",
+                    _ => $"Checking pairs {pairFraction:P1}"
+                };
+                g.DrawString(graphStage, label, accent, 85, 30);
+                Row(42, "Checked", $"{progress.CheckedPairs:N0}", text);
+                Row(54, "Total", $"{progress.TotalPairs:N0}", text);
+                Row(66, "Elapsed", FormatTime(owner.LiveElapsed.TotalSeconds), text);
+                var checkingSeconds = owner.LivePairElapsed.TotalSeconds;
+                var minimumSample = Math.Clamp(progress.TotalPairs / 4, 1, 8);
+                if (progress.Stage == SolveStage.CheckingPairs &&
+                    progress.CheckedPairs >= minimumSample && pairFraction < 1 && checkingSeconds >= 1)
+                    Row(78, "Pair ETA", $"~{FormatTime(checkingSeconds * (1 - pairFraction) / pairFraction)}", text);
+                DrawProgressBar(pairFraction);
+                return;
+            }
+
             var stage = progress.Stage switch
             {
                 SolveStage.Preparing => "Preparing obstacles",
@@ -123,19 +173,17 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
             if (showEstimate)
                 Row(78, "Ray ETA", $"~{FormatTime(owner.LiveElapsed.TotalSeconds * (1 - fraction) / fraction)}", text);
 
-            var progressBar = new RectangleF(85, 94, 125, 4);
-            g.FillRectangle(muted, progressBar);
-            if (fraction > 0)
-                g.FillRectangle(accent, progressBar.X, progressBar.Y, (float)fraction * progressBar.Width, progressBar.Height);
+            DrawProgressBar(fraction);
             return;
         }
 
         g.DrawString(state, label, state == "Solved" || state == "Computing" ? accent : muted, 85, 30);
         if (!active) return;
         Row(44, "Time", $"{owner.SolveMilliseconds:N0} ms", text);
-        Row(58, "Observers", $"{owner.ObserverCount:N0}", text);
-        Row(72, "Rays", $"{owner.RayCount:N0}", text);
+        Row(58, graph ? "Nodes" : "Observers", $"{owner.ObserverCount:N0}", text);
+        Row(72, graph ? "Edges" : "Rays", $"{(graph ? owner.EdgeCount : owner.RayCount):N0}", text);
         if (owner.Refined) Row(86, "Refined", $"+{owner.AddedRays:N0}", accent);
+        else if (owner.ResultRunId is Guid runId) Row(86, "Run ID", runId.ToString("N")[..8], text);
     }
 
     private static string FormatTime(double seconds)

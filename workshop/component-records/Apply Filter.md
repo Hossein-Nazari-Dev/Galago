@@ -2,8 +2,8 @@
 galagoCategory: "4 Results"
 galagoOrder: 26
 galagoDescription: "Filters Result Geometry and Result Metrics by hit class, obstacle ID or observer ID."
-galagoIcon: "icons/param_results.png"
-galagoIconDesigned: false
+galagoIcon: "icons/apply_filter.png"
+galagoIconDesigned: true
 ---
 
 # Apply Filter

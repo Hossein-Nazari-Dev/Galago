@@ -93,20 +93,70 @@ foreach ($i in 0..2) {
 $set = [Galago.Core.Results.IsovistResultSet]::new($null,'empty',$null,[string[]]@('blocked'))
 if (!$select.Params.Input[2].Optional -or $select.Params.Input[2].PersistentDataCount -ne 0) {throw 'Reference must have no fallback'}
 if ($select.Params.Output[0].GetType() -ne $map.Params.Input[0].GetType()) {throw 'Metric Data wiring'}
-$keys = $choices.Invoke($null,(,$null))
-if (($picker.ListItems.Value -join '|') -ne ('automatic|' + ((@($keys) + @([Galago.Core.Results.VisibilityGraphData]::MetricNames)) -join '|'))) {throw 'Metric key mismatch'}
-$picker.ListItems[0].Selected = $false
-$picker.ListItems[3].Selected = $true
+if (($picker.ListItems.Value -join '|') -ne 'automatic') { throw 'A picker without Results must start with Automatic' }
+$select.Params.Input[1].AddSource($picker)
+$availableKeys = $picker.GetType().GetMethod('AvailableKeys',$flags)
+$syncItems = $picker.GetType().GetMethod('SyncItems',$flags)
+$resultPath = [Grasshopper.Kernel.Data.GH_Path]::new(0)
+function SetMetricResults($target,$results) {
+    $target.Params.Input[0].ClearData()
+    if (!$target.Params.Input[0].AddVolatileData($resultPath,0,[Galago.Grasshopper.Parameters.ResultsGoo]::new($results))) {
+        throw 'Failed to seed Results on the live metric input'
+    }
+}
+function UpdateMetricPicker {
+    $keys = $availableKeys.Invoke($picker,$null)
+    $null = $syncItems.Invoke($picker,(,$keys))
+}
+SetMetricResults $select $results2d
+UpdateMetricPicker
+$menu = @($picker.ListItems.Value | ForEach-Object ToString)
+if ($menu -notcontains 'area' -or $menu -contains 'volume' -or $menu -contains 'connectivity' -or $menu -contains 'drift_angle') {
+    throw '2D Results must show 2D metrics, with Drift Angle gated by its reference'
+}
+$null = $select.Params.Input[2].AddVolatileData($resultPath,0,[Grasshopper.Kernel.Types.GH_Vector]::new([Rhino.Geometry.Vector3d]::XAxis))
+UpdateMetricPicker
+if (@($picker.ListItems.Value | ForEach-Object ToString) -notcontains 'drift_angle') { throw 'A valid XY reference must enable Drift Angle' }
+foreach ($item in $picker.ListItems) { $item.Selected = $item.Name -eq 'Circularity' }
 $chunk = [GH_IO.Serialization.GH_LooseChunk]::new("Metric")
 $restored = [Galago.Grasshopper.Components.SelectMetricComponent]::new()
 $restored.CreateAttributes()
 if (!$picker.Write($chunk) -or !$restored.Read($chunk) -or $restored.SelectedItems.Count -ne 1 -or
     $restored.SelectedItems[0].Name -ne "Circularity" -or $restored.ListItems.Count -ne $picker.ListItems.Count) {throw "Metric selection round trip"}
+foreach ($item in $picker.ListItems) { $item.Selected = $item.Name -eq 'Ray Count' }
+SetMetricResults $select $results3d
+UpdateMetricPicker
+$menu = @($picker.ListItems.Value | ForEach-Object ToString)
+if ($menu -notcontains 'volume' -or $menu -contains 'area' -or
+    $picker.SelectedItems[0].Name -ne 'Ray Count') { throw 'A compatible metric selection must survive a family change' }
+SetMetricResults $select $graphResults
+UpdateMetricPicker
+$expectedGraph = @('automatic') + @([Galago.Core.Results.VisibilityGraphData]::MetricNames)
+if (($picker.ListItems.Value -join '|') -ne ($expectedGraph -join '|') -or
+    $picker.SelectedItems[0].Name -ne 'Automatic') { throw 'Graph Results must offer graph metrics and fall back to Automatic for an incompatible selection' }
+$select.Params.Input[0].AddVolatileData([Grasshopper.Kernel.Data.GH_Path]::new(1),0,[Galago.Grasshopper.Parameters.ResultsGoo]::new($results3d)) > $null
+UpdateMetricPicker
+if (($picker.ListItems.Value -join '|') -ne 'automatic') { throw 'Mixed result branches must only offer shared metrics' }
+SetMetricResults $select $results2d
+$other = [Galago.Grasshopper.Components.IsovistMetricsComponent]::new()
+$other.CreateAttributes()
+$other.Params.Input[1].AddSource($picker)
+SetMetricResults $other $results3d
+UpdateMetricPicker
+$menu = @($picker.ListItems.Value | ForEach-Object ToString)
+if ($menu -notcontains 'ray_count' -or $menu -contains 'area' -or $menu -contains 'volume') {
+    throw 'A shared picker must offer only metrics common to its destinations'
+}
+$select.Params.Input[1].RemoveAllSources()
+$other.Params.Input[1].RemoveAllSources()
+UpdateMetricPicker
+if (($picker.ListItems.Value -join '|') -ne 'automatic') { throw 'The picker must reset when disconnected' }
 Add-Type -TypeDefinition @"
 public class MetricAccess : System.Reflection.DispatchProxy
 {
     public object Results, Direction, Data;
     public string Metric;
+    public readonly System.Collections.Generic.Dictionary<int, object> Lists = new();
     protected override object Invoke(System.Reflection.MethodInfo method, object[] arguments)
     {
         int i = (int)arguments[0];
@@ -116,11 +166,46 @@ public class MetricAccess : System.Reflection.DispatchProxy
             return true;
         }
         if (method.Name == "SetData") Data = arguments[1];
+        if (method.Name == "SetDataList") Lists[i] = arguments[1];
         return true;
     }
 }
 "@
 $access = [Reflection.DispatchProxy]::Create([Grasshopper.Kernel.IGH_DataAccess],[MetricAccess])
+SetGeometryPorts $planarMask
+$geometryType = $geometry.GetType()
+$mergedPort = $geometry.Params.Output | Where-Object Name -eq 'Merged Boundaries'
+$mergeDemand = $geometryType.GetMethod('WantsMergedBoundaries',$flags)
+$demandChanged = $geometryType.GetMethod('MergedDemandChanged',$flags)
+$beforeGeometry = $geometryType.GetMethod('BeforeSolveInstance',$flags)
+$boundary = [Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject([Rhino.Geometry.LineCurve])
+$eye = [Galago.Core.Observers.PointObserver]::new([Rhino.Geometry.Point3d]::Origin,0,$null,'test_eye')
+$row = [Galago.Core.Results.IsovistResult]::new($eye,$null,$boundary,$null,'valid_2d',$null)
+$access.Results = [Galago.Core.Results.IsovistResultSet]::new([Galago.Core.Results.IsovistResult[]]@($row),'valid',$null)
+$beforeGeometry.Invoke($geometry,$null)
+$geometryType.GetMethod('SolveInstance',$flags).Invoke($geometry,@($access))
+$boundaryIndex = [Array]::IndexOf(@($geometry.Params.Output.Name),'Isovist Boundaries')
+$mergedIndex = [Array]::IndexOf(@($geometry.Params.Output.Name),'Merged Boundaries')
+if (!$access.Lists.ContainsKey($boundaryIndex) -or $access.Lists.ContainsKey($mergedIndex) -or
+    $mergeDemand.Invoke($geometry,$null)) { throw 'Unwired Merged Boundaries must skip the union and publish the ordinary boundaries' }
+$mergedRecipient = [Grasshopper.Kernel.Parameters.Param_Curve]::new()
+$mergedRecipient.AddSource($mergedPort)
+if (!$mergeDemand.Invoke($geometry,$null) -or !$demandChanged.Invoke($geometry,$null)) {
+    throw 'Adding a wire must request a new solve of the merged output'
+}
+$beforeGeometry.Invoke($geometry,$null)
+$requestedPorts.SetValue($geometry,[Enum]::ToObject($requestedPorts.FieldType,$planarMask))
+$mergedRecipient.RemoveAllSources()
+if ($mergeDemand.Invoke($geometry,$null) -or !$demandChanged.Invoke($geometry,$null)) {
+    throw 'Removing the last wire must clear the merged preview unless explicitly enabled'
+}
+$geometryType.GetField('previewMerged',$flags).SetValue($geometry,$true)
+$geometryChunk = [GH_IO.Serialization.GH_LooseChunk]::new('Geometry')
+$restoredGeometry = [Galago.Grasshopper.Components.ReadIsovistGeometryComponent]::new()
+if (!$mergeDemand.Invoke($geometry,$null) -or !$geometry.Write($geometryChunk) -or
+    !$restoredGeometry.Read($geometryChunk) -or !$mergeDemand.Invoke($restoredGeometry,$null)) {
+    throw 'Explicit merged preview must work without wires and persist in the definition'
+}
 $access.Results = $set
 $solve = $select.GetType().GetMethod('SolveInstance',$flags)
 foreach ($metric in 'Automatic','Ray Count','drift_angle','bad_metric') {

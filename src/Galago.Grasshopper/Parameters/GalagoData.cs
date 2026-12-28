@@ -74,14 +74,17 @@ public sealed class SampledFovGoo() : GalagoGoo<SampledFov>("Sampled FOV", "Fiel
     public SampledFovGoo(SampledFov value) : this() => Value = value;
 }
 
-public sealed class SolverOptionsGoo() : GalagoGoo<SolverOptions>("Solver Options", "Intersection and refinement settings.")
+public sealed class SolverOptionsGoo() : GalagoGoo<SolverOptions>("Solver Options", "Settings for visibility and graph solvers.")
 {
     public SolverOptionsGoo(SolverOptions value) : this() => Value = value;
 
     internal bool FocusOnRun { get; init; }
+    internal bool GraphDirected { get; init; }
+    internal bool GraphInteractive { get; init; } = true;
+    internal double? GraphViewDepth { get; init; }
 }
 
-public sealed class SceneOptionsGoo() : GalagoGoo<SceneOptions>("Scene Options", "Observer clearances for Visibility Scene.")
+public sealed class SceneOptionsGoo() : GalagoGoo<SceneOptions>("Scene Options", "Observer clearances for Scene.")
 {
     public SceneOptionsGoo(SceneOptions value) : this() => Value = value;
 }

@@ -9,7 +9,7 @@ using Rhino.Geometry;
 namespace Galago.Grasshopper.Components;
 
 public sealed class HeatmapStyleComponent()
-    : GalagoComponent("Heatmap Style", "MapStyle", "Set a reusable numeric color range and ordered color palette. Share a fixed range between heatmaps to compare the same metric.", "4 Results", "heatmap.png")
+    : GalagoComponent("Heatmap Style", "MapStyle", "Set a reusable numeric color range and ordered color palette. Share a fixed range between heatmaps to compare the same metric.", "4 Results", "heatmap_style.png")
 {
     private string _paletteName = HeatmapPalettes.DefaultName;
 

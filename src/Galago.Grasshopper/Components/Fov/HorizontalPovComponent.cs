@@ -11,9 +11,9 @@ public sealed class HorizontalPovComponent()
 
     protected override void RegisterInputParams(GH_InputParamManager p)
     {
-        p.AddAngleParameter("Angle", "Angle", "Horizontal opening in radians. A full turn is 2 pi.", GH_ParamAccess.item, Math.Tau);
-        p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);
         p.AddVectorParameter("View Direction", "View Dir", "Heading projected onto world XY.", GH_ParamAccess.item, Vector3d.XAxis);
+        p.AddNumberParameter("View Depth", "Depth", "Maximum view distance in model units.", GH_ParamAccess.item, 10.0);
+        p.AddAngleParameter("Angle", "Angle", "Horizontal opening in radians. A full turn is 2 pi.", GH_ParamAccess.item, Math.Tau);
     }
 
     protected override void SolveInstance(IGH_DataAccess da)
@@ -21,7 +21,7 @@ public sealed class HorizontalPovComponent()
         var angle = Math.Tau;
         var range = 10.0;
         var direction = Vector3d.XAxis;
-        if (da.GetData(0, ref angle) && da.GetData(1, ref range) && da.GetData(2, ref direction))
-            SetFov(da, () => new Fov2D(AngleInput.ToRadians(Params.Input[0], angle), range, direction));
+        if (da.GetData(0, ref direction) && da.GetData(1, ref range) && da.GetData(2, ref angle))
+            SetFov(da, () => new Fov2D(AngleInput.ToRadians(Params.Input[2], angle), range, direction));
     }
 }

@@ -21,9 +21,13 @@ public sealed class GridMetricData
         if (resultSet.Graph is { } graph)
         {
             if (filter?.FiltersContacts == true) throw new ArgumentException("Visibility Graph results support Observer IDs only.");
-            var values = graph.Measure(MetricName);
-            Rows = resultSet.Results.Select((result, index) => (Result: result, Index: index))
-                .Where(row => Includes(row.Result)).Select(row => new GridMetricRow(row.Result, MetricName, values[row.Index])).ToList();
+            var sources = filter?.FiltersObservers == true
+                ? Enumerable.Range(0, resultSet.Count).Where(index => Includes(resultSet.Results[index])).ToArray()
+                : null;
+            var values = graph.Measure(MetricName, sources);
+            Rows = Enumerable.Range(0, sources?.Length ?? resultSet.Count)
+                .Select(index => new GridMetricRow(resultSet.Results[sources?[index] ?? index], MetricName, values[index]))
+                .ToList();
         }
         else
             Rows = resultSet.Results.Where(Includes)
