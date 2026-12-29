@@ -8,8 +8,8 @@ galagoIconDesigned: true
 
 # Line of Sight
 
-- Traces one ray per single-direction observer in a [[Scene]].
+- Traces one ray per single-direction observer in a [Scene](Scene.md).
 - Ends each ray at the first blocking hit or at **View Depth** if the direction remains clear.
-- Connect **Results** to [[Result Geometry]] for traced rays and hit points, or to [[Result Metrics]] for distances.
+- Connect **Results** to [Result Geometry](Result%20Geometry.md) for traced rays and hit points, or to [Result Metrics](Result%20Metrics.md) for distances.
 
 [Component inventory](../Components.md)

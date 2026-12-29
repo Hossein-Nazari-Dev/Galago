@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Places observers at the centers of equal-length segments along a curve.
 - **Station Spacing** sets the maximum segment length. **Follow Path** can align directional views with the curve tangent.
-- **Ribbon Width** controls the display width of the [[Heatmap]] along the route.
+- **Ribbon Width** controls the display width of the [Heatmap](Heatmap.md) along the route.
 
 [Component inventory](../Components.md)

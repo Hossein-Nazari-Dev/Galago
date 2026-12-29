@@ -9,6 +9,6 @@ galagoIcon: "icons/building_obstacle.png"
 
 - Wraps a Brep, mesh, surface or extrusion as opaque geometry that stops sight rays.
 - Use **Obstacle ID** to identify hits on a particular wall or building in the results.
-- Connect **Obstacle** to [[Scene]]. Use [[Building Assembly]] when you need transparent parts.
+- Connect **Obstacle** to [Scene](Scene.md). Use [Building Assembly](Building%20Assembly.md) when you need transparent parts.
 
 [Component inventory](../Components.md)

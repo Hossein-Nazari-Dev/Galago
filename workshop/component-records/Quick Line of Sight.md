@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Traces one ray per eye point against raw obstacle geometry.
 - Uses a shared **View Direction** and **View Depth** for all eye points.
-- Connect **Results** to [[Result Geometry]] or [[Result Metrics]]. Supply **Path** to save the run.
+- Connect **Results** to [Result Geometry](Result%20Geometry.md) or [Result Metrics](Result%20Metrics.md). Supply **Path** to save the run.
 
 [Component inventory](../Components.md)

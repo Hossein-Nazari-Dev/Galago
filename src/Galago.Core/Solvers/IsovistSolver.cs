@@ -19,132 +19,183 @@ public sealed class IsovistSolver
     {
         Environment = environment ?? throw new ArgumentNullException(nameof(environment));
         Options = options ?? SolverOptions.Default;
-        this.progress = progress;
-        if (progress is not null)
-            totalRays = Environment.Observers.Sum(observer => (long)(observer.SampledFov?.Directions.Count ?? 0));
-        ResultSet = Solve();
+        IsovistResultSet? result = null;
+        foreach (var update in SolveSteps(Environment, Options, value => result = value,
+                     interactive: false, report: progress is not null))
+            progress?.Invoke(update);
+        ResultSet = result!;
     }
 
     public GalagoEnvironment Environment { get; }
     public SolverOptions Options { get; }
-    private double Tolerance => Options.IntersectionTolerance;
-    private readonly Action<SolveProgress>? progress;
-    private readonly long totalRays;
-    private long tracedRays;
-    private int completedObservers;
     public IsovistResultSet ResultSet { get; }
     public IReadOnlyList<IsovistResult> Results => ResultSet.Results;
 
-    private IsovistResultSet Solve()
+    internal static IEnumerable<SolveProgress> SolveSteps(GalagoEnvironment environment, SolverOptions options,
+        Action<IsovistResultSet> complete, bool interactive = true, bool report = true)
     {
-        Report(SolveStage.Preparing);
+        foreach (var update in new IsovistCalculation(environment, options, interactive, report).Solve(complete))
+            yield return update;
+    }
+}
+
+internal sealed class IsovistCalculation(GalagoEnvironment environment, SolverOptions options, bool interactive, bool report)
+{
+    private const int BoundaryCheckpoint = 32;
+    private double Tolerance => options.IntersectionTolerance;
+    private readonly long totalRays = report
+        ? environment.Observers.Sum(observer => (long)(observer.SampledFov?.Directions.Count ?? 0)) : 0;
+    private long tracedRays;
+    private long refinementProbes;
+    private int completedObservers;
+    private bool hasBreps;
+
+    internal IEnumerable<SolveProgress> Solve(Action<IsovistResultSet> complete)
+    {
+        if (report) yield return Progress(SolveStage.Preparing);
         var obstacles = new List<PreparedObstacle>();
+        var results = new List<IsovistResult>();
+        var delivered = false;
         try
         {
-            foreach (var source in Environment.Obstacles)
+            foreach (var source in environment.Obstacles)
             for (var index = 0; index < source.Parts.Count; index++)
+            {
                 obstacles.Add(new PreparedObstacle(source, index));
+                if (interactive) yield return Progress(SolveStage.Preparing);
+            }
             hasBreps = obstacles.Any(item => item.Brep is not null);
-            return SolvePrepared(obstacles);
+
+            var warnings = new List<string>();
+            foreach (var observer in environment.Observers)
+            {
+                foreach (var update in SolveObserver(observer, obstacles, results.Add))
+                    yield return update;
+                warnings.AddRange(results[^1].Warnings);
+                completedObservers++;
+                if (report) yield return Progress(SolveStage.Tracing);
+            }
+
+            var validCount = results.Count(result => result.Status is "valid_1d" or "valid_2d" or "valid_3d");
+            var status = results.Count == 0 ? "empty" : validCount == results.Count ? "valid" : validCount == 0 ? "invalid" : "partial";
+            var grids = environment.ObserverSources.OfType<ICellObserverSource>().ToArray();
+            complete(new IsovistResultSet(results, status, warnings, environment.ExcludedObserverIds)
+            {
+                ExcludedEyes = grids.SelectMany(g => g.Observers).Where(o => environment.ExcludedObserverIds.Contains(o.ObserverId))
+                    .ToDictionary(o => o.ObserverId, o => o.Eye, StringComparer.Ordinal),
+                Grids = grids.Select(grid => new ResultGrid(grid.GridId, grid.Cells.ToArray(), grid.SampledFov?.Fov.Kind)).ToArray()
+            });
+            delivered = true;
         }
         finally
         {
             foreach (var obstacle in obstacles) obstacle.Dispose();
+            if (!delivered)
+                foreach (var result in results)
+                {
+                    result.Boundary?.Dispose();
+                    result.BoundaryMesh?.Dispose();
+                }
         }
     }
 
-    private bool hasBreps;
+    private SolveProgress Progress(SolveStage stage) =>
+        new(stage, completedObservers, environment.Observers.Count, tracedRays, totalRays)
+        { RefinementProbes = refinementProbes };
 
-    private IsovistResultSet SolvePrepared(IReadOnlyList<PreparedObstacle> obstacles)
-    {
-        var warnings = new List<string>();
-        var results = new List<IsovistResult>();
-        foreach (var observer in Environment.Observers)
-        {
-            var result = SolveObserver(observer, obstacles);
-            results.Add(result);
-            warnings.AddRange(result.Warnings);
-            completedObservers++;
-            Report(SolveStage.Tracing);
-        }
-
-        var validCount = results.Count(result => result.Status is "valid_1d" or "valid_2d" or "valid_3d");
-        var status = results.Count == 0 ? "empty" : validCount == results.Count ? "valid" : validCount == 0 ? "invalid" : "partial";
-        return new IsovistResultSet(results, status, warnings, Environment.ExcludedObserverIds)
-        {
-            ExcludedEyes = Environment.ObserverSources.OfType<ICellObserverSource>().SelectMany(g => g.Observers)
-                .Where(o => Environment.ExcludedObserverIds.Contains(o.ObserverId))
-                .ToDictionary(o => o.ObserverId, o => o.Eye, StringComparer.Ordinal),
-            Grids = Environment.ObserverSources.OfType<ICellObserverSource>()
-                .Select(grid => new ResultGrid(grid.GridId, grid.Cells.ToArray(), grid.SampledFov?.Fov.Kind)).ToArray()
-        };
-    }
-
-    private void Report(SolveStage stage) =>
-        progress?.Invoke(new SolveProgress(stage, completedObservers, Environment.Observers.Count, tracedRays, totalRays));
-
-    private IsovistResult SolveObserver(IObserver observer, IReadOnlyList<PreparedObstacle> obstacles)
+    private IEnumerable<SolveProgress> SolveObserver(IObserver observer, IReadOnlyList<PreparedObstacle> obstacles,
+        Action<IsovistResult> complete)
     {
         var sampled = observer.SampledFov;
         if (sampled is null)
-            return new IsovistResult(observer, null, null, [], "invalid", [$"Observer {observer.ObserverId}: no sampled field of view. Connect Sample FOV."]);
+        {
+            complete(new IsovistResult(observer, null, null, [], "invalid",
+                [$"Observer {observer.ObserverId}: no sampled field of view. Connect Sample FOV."]));
+            yield break;
+        }
 
         var fov = sampled.Fov;
-        Report(SolveStage.Tracing);
+        if (report) yield return Progress(SolveStage.Tracing);
         var rays = new List<RayResult>(sampled.Directions.Count);
         foreach (var direction in sampled.Directions)
         {
-            rays.Add(FirstHit(observer.Eye, direction, fov.Depth, obstacles));
-            if (progress is not null && (++tracedRays % 32 == 0 || tracedRays == totalRays))
-                Report(SolveStage.Tracing);
+            rays.Add(Trace(direction));
+            tracedRays++;
+            if (report && (interactive || tracedRays % 32 == 0 || tracedRays == totalRays))
+                yield return Progress(SolveStage.Tracing);
         }
         if (fov.Kind == FovKind.OneDimensional)
-            return new IsovistResult(observer, fov, null, rays, "valid_1d");
+        {
+            complete(new IsovistResult(observer, fov, null, rays, "valid_1d"));
+            yield break;
+        }
 
         if (fov.Kind == FovKind.ThreeDimensional)
         {
-            Report(SolveStage.BuildingBoundary);
-            var (mesh, volume) = SpatialIsovistBoundary.Build(sampled, rays, observer.Eye);
-            return mesh is null
-                ? new IsovistResult(observer, fov, null, rays, "invalid_3d",
-                    [$"Observer {observer.ObserverId}: could not build a closed spatial boundary from {rays.Count} rays. Check sampling and View Depth."])
-                : new IsovistResult(observer, fov, null, rays, "valid_3d")
-                {
-                    BoundaryMesh = mesh,
-                    Volume = volume
-                };
+            if (report) yield return Progress(SolveStage.BuildingBoundary);
+            foreach (var _ in SpatialIsovistBoundary.BuildSteps(sampled, rays, observer.Eye, BuildSpatialResult, interactive))
+                yield return Progress(SolveStage.BuildingBoundary);
+            yield break;
         }
 
-        if (Options.RefineBoundary && fov is Fov2D horizontal)
+        if (options.RefineBoundary && fov is Fov2D horizontal)
         {
-            Report(SolveStage.Refining);
-            rays = HorizontalBoundaryRefiner.Refine(horizontal, rays, Options,
-                direction =>
+            if (report)
+            {
+                yield return Progress(SolveStage.Refining);
+                var previousProbes = refinementProbes;
+                foreach (var probes in HorizontalBoundaryRefiner.RefineSteps(horizontal, rays, options,
+                             Trace, value => rays = value, interactive))
                 {
-                    var ray = FirstHit(observer.Eye, direction, fov.Depth, obstacles);
-                    Report(SolveStage.Refining);
-                    return ray;
-                });
+                    refinementProbes = previousProbes + probes;
+                    yield return Progress(SolveStage.Refining);
+                }
+            }
+            else rays = HorizontalBoundaryRefiner.Refine(horizontal, rays, options, Trace);
         }
 
-        Report(SolveStage.BuildingBoundary);
-        var boundary = MakeBoundary(observer, fov, rays, out var vertices, out var invalidRay);
-        using var area = boundary is null ? null : AreaMassProperties.Compute(boundary);
-        if (area is null || !double.IsFinite(area.Area) || area.Area <= Tolerance * Tolerance)
-            return new IsovistResult(observer, fov, boundary, rays, "invalid_2d",
-                [BoundaryDiagnostic.Describe(observer, rays, vertices, invalidRay, boundary is not null, area?.Area, Tolerance)])
-            { RefinementRayCount = rays.Count - sampled.Directions.Count };
-        return new IsovistResult(observer, fov, boundary, rays, "valid_2d")
-        { RefinementRayCount = rays.Count - sampled.Directions.Count };
+        if (report) yield return Progress(SolveStage.BuildingBoundary);
+        foreach (var _ in MakeBoundarySteps(observer, fov, rays, BuildPlanarResult))
+            yield return Progress(SolveStage.BuildingBoundary);
+
+        RayResult Trace(Vector3d direction) => FirstHit(observer.Eye, direction, fov.Depth, obstacles);
+
+        void BuildSpatialResult(Mesh? mesh, double? volume) => complete(mesh is null
+            ? new IsovistResult(observer, fov, null, rays, "invalid_3d",
+                [$"Observer {observer.ObserverId}: could not build a closed spatial boundary from {rays.Count} rays. Check sampling and View Depth."])
+            : new IsovistResult(observer, fov, null, rays, "valid_3d") { BoundaryMesh = mesh, Volume = volume });
+
+        void BuildPlanarResult(Curve? boundary, int vertices, int invalidRay)
+        {
+            var delivered = false;
+            try
+            {
+                using var area = boundary is null ? null : AreaMassProperties.Compute(boundary);
+                var addedRays = rays.Count - sampled.Directions.Count;
+                var valid = area is not null && double.IsFinite(area.Area) && area.Area > Tolerance * Tolerance;
+                var result = valid
+                    ? new IsovistResult(observer, fov, boundary, rays, "valid_2d") { RefinementRayCount = addedRays }
+                    : new IsovistResult(observer, fov, boundary, rays, "invalid_2d",
+                        [BoundaryDiagnostic.Describe(observer, rays, vertices, invalidRay, boundary is not null, area?.Area, Tolerance)])
+                    { RefinementRayCount = addedRays };
+                complete(result);
+                delivered = true;
+            }
+            finally
+            {
+                if (!delivered) boundary?.Dispose();
+            }
+        }
     }
 
-    private Curve? MakeBoundary(IObserver observer, IFov fov, IReadOnlyList<RayResult> rays,
-        out int vertices, out int invalidRay)
+    private IEnumerable<int> MakeBoundarySteps(IObserver observer, IFov fov, IReadOnlyList<RayResult> rays,
+        Action<Curve?, int, int> complete)
     {
-        vertices = 0;
-        invalidRay = -1;
         if (rays.Count == 0)
-            return null;
+        {
+            complete(null, 0, -1);
+            yield break;
+        }
 
         var polyline = new Polyline();
         if (fov is Fov2D { IsDirectional: true })
@@ -155,22 +206,25 @@ public sealed class IsovistSolver
             var ray = rays[i];
             if (!ray.EndPoint.IsValid)
             {
-                invalidRay = i;
-                vertices = polyline.Count;
-                return null;
+                complete(null, polyline.Count, i);
+                yield break;
             }
             if (polyline.Count == 0 || polyline[^1].DistanceTo(ray.EndPoint) > Tolerance)
                 polyline.Add(ray.EndPoint);
+            if (interactive && i % BoundaryCheckpoint == BoundaryCheckpoint - 1) yield return i + 1;
         }
 
         if (polyline.Count > 1 && polyline[^1].DistanceTo(polyline[0]) <= Tolerance)
             polyline.RemoveAt(polyline.Count - 1);
-        vertices = polyline.Count;
+        var vertices = polyline.Count;
         if (vertices < 3)
-            return null;
+        {
+            complete(null, vertices, -1);
+            yield break;
+        }
 
         polyline.Add(polyline[0]);
-        return polyline.ToNurbsCurve();
+        complete(polyline.ToNurbsCurve(), vertices, -1);
     }
 
     private RayResult FirstHit(Point3d origin, Vector3d direction, double depth, IReadOnlyList<PreparedObstacle> obstacles)

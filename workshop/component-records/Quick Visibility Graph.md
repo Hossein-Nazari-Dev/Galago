@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Creates a regular observer grid inside a closed planar **Boundary** and solves an undirected visibility graph.
 - Use **Grid Spacing** and **Eye Offset Z** to place nodes. Supply obstacles and optionally cap links with **View Depth**.
-- Use [[Result Metrics]] and [[Heatmap]] to compare connectivity across the grid.
+- Use [Result Metrics](Result%20Metrics.md) and [Heatmap](Heatmap.md) to compare connectivity across the grid.
 
 [Component inventory](../Components.md)

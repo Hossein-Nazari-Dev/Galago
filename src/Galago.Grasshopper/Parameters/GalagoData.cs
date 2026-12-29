@@ -80,7 +80,7 @@ public sealed class SolverOptionsGoo() : GalagoGoo<SolverOptions>("Solver Option
 
     internal bool FocusOnRun { get; init; }
     internal bool GraphDirected { get; init; }
-    internal bool GraphInteractive { get; init; } = true;
+    internal bool Interactive { get; init; } = true;
     internal double? GraphViewDepth { get; init; }
 }
 

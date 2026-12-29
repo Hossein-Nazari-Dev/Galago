@@ -64,7 +64,7 @@ public sealed class SolverOptionsComponent()
             {
                 Tolerance or Focus => solvers.Length > 0,
                 Directed or GraphDepth => graph,
-                Interactive => solvers.Any(solver => solver is VisibilityGraphComponent),
+                Interactive => solvers.Any(solver => solver.SupportsInteractive),
                 _ => refine
             })).ToArray();
     }
@@ -101,7 +101,7 @@ public sealed class SolverOptionsComponent()
             Directed => Boolean("Directed", "Restrict outgoing graph links by the source observer's field of view and View Depth."),
             GraphDepth => new Param_Number { NickName = "Depth", Description = "Optional maximum length of a graph link in model units." },
             Focus => Boolean("Focus", "Center the Grasshopper canvas on the solver before running."),
-            Interactive => Boolean("Interactive", "Defaults to True for responsive Visibility Graph progress. Set False for Study mode within one Grasshopper solution.", true),
+            Interactive => Boolean("Interactive", "Defaults to True for responsive progress on solvers with a panel. Set False for Study mode within one Grasshopper solution.", true),
             _ => throw new ArgumentOutOfRangeException(nameof(name))
         };
         port.Name = name;
@@ -148,7 +148,7 @@ public sealed class SolverOptionsComponent()
         }
         Read(Tolerance, ref tolerance);
         Read(Focus, ref focus);
-        if (solvers.Any(solver => solver is VisibilityGraphComponent)) Read(Interactive, ref interactive);
+        if (solvers.Any(solver => solver.SupportsInteractive)) Read(Interactive, ref interactive);
 
         try
         {
@@ -164,7 +164,7 @@ public sealed class SolverOptionsComponent()
                 FocusOnRun = focus,
                 GraphDirected = directed,
                 GraphViewDepth = maxGraphDepth,
-                GraphInteractive = interactive
+                Interactive = interactive
             });
         }
         catch (ArgumentException error)

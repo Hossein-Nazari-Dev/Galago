@@ -8,7 +8,7 @@ galagoIconDesigned: true
 
 # Deconstruct Heatmap
 
-- Reads the data stored in a [[Heatmap]], including cell values, colors and indices.
+- Reads the data stored in a [Heatmap](Heatmap.md), including cell values, colors and indices.
 - Reports excluded cells separately from cells whose data is missing.
 - Exposes the color range and legend values and colors for custom graphics or checks.
 

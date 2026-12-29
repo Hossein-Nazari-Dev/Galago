@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Defines a 3D field of view with separate horizontal and vertical openings.
 - **View Direction** and **Up Direction** orient the viewing frame. **View Depth** limits its reach.
-- Connect **Angular Limits** from [[Angular Map]] to set asymmetric openings, then pass the FOV to [[Sample FOV]].
+- Connect **Angular Limits** from [Angular Map](Angular%20Map.md) to set asymmetric openings, then pass the FOV to [Sample FOV](Sample%20FOV.md).
 
 [Component inventory](../Components.md)

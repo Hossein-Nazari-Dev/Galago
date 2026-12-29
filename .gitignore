@@ -3,7 +3,9 @@
 !/.obsidian/core-plugins.json
 .trash/
 .idea/
+.vs/
 .vscode/
+*.user
 Thumbs.db
 .DS_Store
 %SystemDrive%/
@@ -13,7 +15,15 @@ __pycache__/
 *.py[cod]
 bin/
 obj/
-artifacts/
+/artifacts/*
+!/artifacts/Galago/
+/artifacts/Galago/*
+!/artifacts/Galago/samples/
+/artifacts/Galago/samples/*
+!/artifacts/Galago/samples/*.gh
+!/artifacts/Galago/samples/*.ghx
+!/artifacts/Galago/samples/README.md
+*.gha
 *.3dmbak
 
 # Local asset imports

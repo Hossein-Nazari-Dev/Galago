@@ -8,7 +8,7 @@ galagoIconDesigned: true
 
 # Scene Options
 
-- Sets **Obstacle Clearance** and **Boundary Clearance** in model units for [[Scene]].
+- Sets **Obstacle Clearance** and **Boundary Clearance** in model units for [Scene](Scene.md).
 - Observer cells within the configured clearance are excluded. Boundary clearance applies to grids.
 - A standalone eye too close to an obstacle receives a warning if it is outside the contact tolerance.
 

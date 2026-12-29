@@ -20,7 +20,7 @@ public abstract class GraphSolverComponent(string name, string nickname, string 
     }
 }
 
-public sealed partial class VisibilityGraphComponent()
+public sealed class VisibilityGraphComponent()
     : GraphSolverComponent("Visibility Graph", "Graph", "Solve direct visibility links between observers in a scene.", "visibility_graph.png")
 {
     public override Guid ComponentGuid => new("0e4b706d-5833-4f69-8494-4a2d13198bde");
@@ -42,8 +42,8 @@ public sealed partial class VisibilityGraphComponent()
             throw new ArgumentException("Connect a Galago Scene.");
         Plot = new SolverPlot(scene.ObserverSources, Plot);
         var options = ReadOptions(da, 1, out var supplied);
-        return RunGraph(da, ref runId, new GraphRequest(scene, supplied?.GraphDirected ?? false,
-            supplied?.GraphViewDepth, options.IntersectionTolerance, supplied?.GraphInteractive ?? true));
+        return RunWithPanel(da, ref runId, scene, new SolverOptions(intersectionTolerance: options.IntersectionTolerance),
+            supplied?.Interactive ?? true, supplied?.GraphDirected ?? false, supplied?.GraphViewDepth);
     }
 }
 

@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Displays a flattened angular map of the sphere around the forward viewing direction.
 - Defines independent left, right, up and down limits for an asymmetric field of view.
-- Connect **Angular Limits** to [[Spatial FOV]].
+- Connect **Angular Limits** to [Spatial FOV](Spatial%20FOV.md).
 
 [Component inventory](../Components.md)

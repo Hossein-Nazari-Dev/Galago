@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Windows.Forms;
 using Galago.Core.Results;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
@@ -25,6 +26,12 @@ public sealed class SelectMetricComponent : GH_ValueList
     public override GH_Exposure Exposure => GH_Exposure.primary;
     public override Guid ComponentGuid => new("AED9BD20-CEF5-4245-A046-D945E334EF7A");
     protected override Bitmap? Icon => IconLoader.Load("grid_metrics.png");
+
+    public override void AppendAdditionalMenuItems(ToolStripDropDown menu)
+    {
+        base.AppendAdditionalMenuItems(menu);
+        ComponentWiki.AppendOnlineHelp(menu, GetType());
+    }
 
     public override void AddedToDocument(GH_Document document)
     {

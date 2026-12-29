@@ -7,7 +7,7 @@ galagoIcon: "icons/grid_metrics.png"
 
 # Select Metric
 
-- Connect it directly to **Metric** on [[Result Metrics]]. The dropdown shows measures supported by the incoming Results.
+- Connect it directly to **Metric** on [Result Metrics](Result%20Metrics.md). The dropdown shows measures supported by the incoming Results.
 - If shared across result branches or components, it offers the metrics they have in common.
 - **Automatic** lets Result Metrics choose a measure based on the solver family.
 

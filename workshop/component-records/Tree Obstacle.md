@@ -9,6 +9,6 @@ galagoIcon: "icons/tree_obstacle.png"
 
 - Wraps tree geometry as a sight obstacle.
 - **Porosity** controls the share of rays that can pass through the crown. At zero, the crown blocks rays.
-- Connect **Obstacle** to [[Scene]]. Use [[Apply Filter]] with the Plant hit class to inspect tree contacts.
+- Connect **Obstacle** to [Scene](Scene.md). Use [Apply Filter](Apply%20Filter.md) with the Plant hit class to inspect tree contacts.
 
 [Component inventory](../Components.md)

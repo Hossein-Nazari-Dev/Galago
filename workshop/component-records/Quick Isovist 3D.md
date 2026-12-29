@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Builds a sampled visibility mesh directly from eye points and raw obstacle geometry.
 - Samples a full sphere per eye. **Ray Spacing** controls resolution and **View Depth** limits reach.
-- Use [[Result Geometry]] to inspect the meshes and [[Result Metrics]] to compare their approximate volumes.
+- Use [Result Geometry](Result%20Geometry.md) to inspect the meshes and [Result Metrics](Result%20Metrics.md) to compare their approximate volumes.
 
 [Component inventory](../Components.md)

@@ -9,10 +9,22 @@
   typed parameters and goo. Inputs that accept multiple domain types are generic.
 - `Galago.sln` builds the wrapper with Core compiled into the same assembly.
   The Core project can also be built on its own.
-- `artifacts/Galago/Galago.gha` is the generated installable package.
+- `artifacts/Galago/Galago.gha` is the generated Grasshopper plugin.
+  The checked-in sample definitions live alongside it in `samples/`.
+  The build copies the MIT `LICENSE` and includes the samples in custom package locations.
 - `icons/` holds the plugin icons. The assembly, ribbon tab and Galago HUB share `galago.png`.
-- `docs/00-Start.md` indexes design notes and the bibliography. The public
-  Grasshopper definitions live in `samples/`.
+- `docs/00-Start.md` indexes design notes and the bibliography.
+  `docs/Component-Guide.md` indexes the source component notes. Galago HUB links
+  to the NexoNest Galago overview and component Wiki.
+  **Online Help** on a placed component opens its Wiki section. Keep the published
+  section IDs in `Components/ComponentWiki.cs` stable across component renames.
+  The public Grasshopper definitions live in `artifacts/Galago/samples/` on GitHub's `main` branch.
+  Galago HUB opens the local sample folder, downloads selected definitions to a
+  user-selected path, and offers missing definitions for download after a check. A read-only
+  installation uses the user's local app data for new downloads.
+  The refresh button animates during the check. Progress, results and the explicit download
+  action appear on the Hub below **Sample Files**.
+  The latest successful list is shared across Hub components for the Rhino session.
 
 ## Component source folders
 
@@ -42,11 +54,12 @@ Results and can publish Folder. Run ID (text item) identifies each attempt,
 including Partial and Failed, and is empty for Off. Successful results carry
 the same ID in Inspect Results, the manifest and the simulation log. Record
 Status and Run ID alongside a study's scenario inputs.
-Regular Visibility Graph on the canvas runs pair checks in short host-thread
-batches by default, including with Options disconnected. Set Interactive to
-False in Solver Options for Study mode. Status is Running and Results
-is empty until the graph finishes. The final status and output share the original
-Run ID. Turning off Run or changing inputs discards pending work.
+Line of Sight, Isovist 2D, Isovist 3D and Visibility Graph run in short
+host-thread batches by default on the canvas, including with Options
+disconnected. Set Interactive to False in Solver Options for Study mode.
+Status is Running and Results is empty while work remains. The final status
+and output share the original Run ID. Turning off Run or changing inputs
+discards pending work. Quick and headless workflows complete in one solution.
 
 Replace the retired Galago Run Toggle in older definitions with a Grasshopper
 Boolean Toggle and reconnect its recipients. Existing Results and Folder wires
@@ -104,8 +117,9 @@ data contracts, terminology and checks for this workflow.
   exposes Refine Boundary, Chord Error and Angular Threshold. Chord Error and
   Angular Threshold apply only while refinement is enabled. Shared options
   expose the union across connected solvers and keep previously wired inputs.
-  Visibility Graph adds Directed, optional View Depth, and Interactive.
-  Interactive defaults to True and applies to regular Visibility Graph on the canvas.
+  Visibility Graph adds Directed and optional View Depth.
+  Regular solvers with a panel also expose Interactive, an optional Boolean item
+  that defaults to True. It applies to runs on the active canvas.
 - Quick solvers use the standard Grasshopper component and skip panel calculations.
 - Isovist 2D summarizes scene sources across branches as Point, Points, Grid,
   Grids or Mixed even with Run off. Symbols indicate type only, independent of results.
@@ -118,8 +132,9 @@ data contracts, terminology and checks for this workflow.
   rays when enough work has been measured. The capsule shows Loading results
   during result publication through the end of the Grasshopper solution, and
   Saving results during an optional export. Repaints run on the host thread
-  with throttling during tracing. An activity sweep moves on these repaints.
-  The geometry solve remains synchronous.
+  between batches of tracing, refinement probes, and boundary assembly. An
+  activity animation moves on these repaints. Individual native geometry operations
+  and final export and downstream publication run on the host thread.
 - Visibility Graph uses the same Scene, Options and Run ports and panel as
   the regular isovist solvers. A schematic graph lights up along its edges
   during pair checks. The Interactive panel repaints between batches; export and
@@ -217,7 +232,7 @@ data contracts, terminology and checks for this workflow.
   Solver Options does not change validation. Cells touching excluded observers
   are blocked. Unexpected missing observer values produce a separate warning.
 - Inspect Observers and Inspect Results expose diagnostics. Galago Hub provides
-  separate links to the project repository and the `samples/` folder on GitHub.
+  project and component documentation links and access to local sample files.
 
 ## Optical obstacles
 

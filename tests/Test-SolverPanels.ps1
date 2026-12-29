@@ -14,13 +14,14 @@ $line = [Galago.Grasshopper.Components.Isovist1DSolverComponent]::new()
 $line.CreateAttributes()
 $line.Params.Input[1].AddSource($options.Params.Output[0])
 $syncInputs.Invoke($options,$null)
-if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Focus on Run') { throw 'Line of Sight options' }
+if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Focus on Run|Interactive' -or
+    !$options.Params.Input[2].PersistentData.AllData($true).Value) { throw 'Line of Sight must default to Interactive' }
 $tolerance = $options.Params.Input[0]
 $planar = [Galago.Grasshopper.Components.Isovist2DSolverComponent]::new()
 $planar.CreateAttributes()
 $planar.Params.Input[1].AddSource($options.Params.Output[0])
 $syncInputs.Invoke($options,$null)
-if (($options.Params.Input.Name -join '|') -ne 'Refine Boundary|Intersection Tolerance|Chord Error|Angular Threshold|Focus on Run') { throw 'Incorrect port order' }
+if (($options.Params.Input.Name -join '|') -ne 'Refine Boundary|Intersection Tolerance|Chord Error|Angular Threshold|Focus on Run|Interactive') { throw 'Incorrect port order' }
 if ($options.Params.Input[1] -ne $tolerance -or !$options.Params.Input[3].AngleParameter) { throw 'Existing tolerance port or angle metadata lost' }
 if (!$options.Params.Input[4].Optional -or $options.Params.Input[4].PersistentData.AllData($true).Value -ne $false) {
     throw 'Focus on Run must be optional and default off.'
@@ -29,7 +30,7 @@ $number = [Grasshopper.Kernel.Parameters.Param_Number]::new()
 $options.Params.Input[2].AddSource($number)
 $planar.Params.Input[1].RemoveAllSources()
 $syncInputs.Invoke($options,$null)
-if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Chord Error|Focus on Run' -or
+if (($options.Params.Input.Name -join '|') -ne 'Intersection Tolerance|Chord Error|Focus on Run|Interactive' -or
     $options.Params.Input[1].Sources[0] -ne $number) { throw 'Changing solver type disconnected an existing settings wire' }
 $fovPorts = [ordered]@{
     RayPovComponent = 'View Direction|View Depth'
@@ -166,26 +167,34 @@ try {
     if ($PreviewPath) { $bitmap.Save($PreviewPath,[Drawing.Imaging.ImageFormat]::Png) }
 } finally { $g.Dispose(); $bitmap.Dispose() }
 
-$animated = [Galago.Grasshopper.Components.Isovist2DSolverComponent]::new()
-$animated.CreateAttributes()
-$draw = $animated.Attributes.GetType().GetMethod('DrawPanel',$flags)
 $activity = [Drawing.Bitmap]::new(220,104)
 $g = [Drawing.Graphics]::FromImage($activity)
+function Get-ActivityFrame($solver, $progress, $elapsed) {
+    $ownerType.GetProperty('LiveProgress',$flags).SetValue($solver,$progress)
+    $ownerType.GetProperty('LiveElapsed',$flags).SetValue($solver,[TimeSpan]::FromMilliseconds($elapsed))
+    $g.Clear([Drawing.Color]::Black)
+    $draw = $solver.Attributes.GetType().GetMethod('DrawPanel',$flags)
+    $draw.Invoke($solver.Attributes,@($g)) > $null
+    $g.Flush()
+    $pixels = foreach ($y in 39..89) {
+        foreach ($x in 18..68) { $activity.GetPixel($x,$y).ToArgb() }
+    }
+    $pixels -join ','
+}
 try {
-    $ownerType.GetProperty('LiveProgress',$flags).SetValue($animated,$liveSample)
-    $ownerType.GetProperty('LiveElapsed',$flags).SetValue($animated,[TimeSpan]::Zero)
-    $g.Clear([Drawing.Color]::Black)
-    $draw.Invoke($animated.Attributes,@($g))
-    $startColor = $activity.GetPixel(16,24).ToArgb()
-    $ownerType.GetProperty('LiveElapsed',$flags).SetValue($animated,[TimeSpan]::FromMilliseconds(800))
-    $g.Clear([Drawing.Color]::Black)
-    $draw.Invoke($animated.Attributes,@($g))
-    if ($activity.GetPixel(16,24).ToArgb() -eq $startColor -or
-        $activity.GetPixel(108,24).ToArgb() -ne $startColor) { throw 'Activity sweep must advance on successive progress snapshots' }
-    $ownerType.GetProperty('LiveProgress',$flags).SetValue($animated,$null)
-    $g.Clear([Drawing.Color]::Black)
-    $draw.Invoke($animated.Attributes,@($g))
-    if ($activity.GetPixel(108,24).ToArgb() -eq $startColor) { throw 'Activity sweep must stop when the solver is idle' }
+    foreach ($d in 1..3) {
+        $animated = [Activator]::CreateInstance($a.GetType("$ns.Isovist${d}DSolverComponent"))
+        $animated.CreateAttributes()
+        $idle = Get-ActivityFrame $animated $null 0
+        $start = Get-ActivityFrame $animated $liveSample 0
+        $next = Get-ActivityFrame $animated $liveSample 800
+        if ($start -eq $next -or $idle -eq $start -or $idle -eq $next) {
+            throw "$($animated.Name) preview must animate while progress is active."
+        }
+        if ((Get-ActivityFrame $animated $null 800) -ne $idle) {
+            throw "$($animated.Name) animation must stop when progress is cleared."
+        }
+    }
 } finally { $g.Dispose(); $activity.Dispose() }
 
 $animatedGraph = [Galago.Grasshopper.Components.VisibilityGraphComponent]::new()

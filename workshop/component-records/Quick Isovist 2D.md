@@ -9,6 +9,6 @@ galagoIcon: "icons/isovist_2d_compact.png"
 
 - Builds a sampled horizontal isovist directly from eye points and raw obstacle geometry.
 - Samples a full horizontal turn per eye. **Ray Spacing** controls resolution and **View Depth** caps the rays.
-- Use [[Result Geometry]] to compare visibility footprints at different positions.
+- Use [Result Geometry](Result%20Geometry.md) to compare visibility footprints at different positions.
 
 [Component inventory](../Components.md)

@@ -9,6 +9,6 @@ galagoIcon: "icons/fov_2d.png"
 
 - Defines the total horizontal opening around **View Direction**, projected onto the XY plane.
 - Set **Angle** to a partial sector for directional views or a full turn for all-around visibility.
-- Pass the FOV through [[Sample FOV]] for a plan-view analysis with [[Isovist 2D]].
+- Pass the FOV through [Sample FOV](Sample%20FOV.md) for a plan-view analysis with [Isovist 2D](Isovist%202D.md).
 
 [Component inventory](../Components.md)

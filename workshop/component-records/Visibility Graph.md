@@ -8,10 +8,10 @@ galagoIconDesigned: true
 
 # Visibility Graph
 
-- Checks pairs in short batches by default so the canvas stays responsive. Set **Interactive** to False in [[Solver Options]] for Study mode.
+- Checks pairs in short batches by default so the canvas stays responsive. Set **Interactive** to False in [Solver Options](Solver%20Options.md) for Study mode.
 
 - Builds a graph whose nodes are scene observers and whose edges represent direct visibility.
 - Undirected mode uses mutual line of sight. Directed mode checks outgoing links against each source observer’s field of view and depth.
-- Use [[Result Geometry]] for nodes and links and [[Result Metrics]] for node connectivity.
+- Use [Result Geometry](Result%20Geometry.md) for nodes and links and [Result Metrics](Result%20Metrics.md) for node connectivity.
 
 [Component inventory](../Components.md)

@@ -8,43 +8,51 @@ using Timer = System.Windows.Forms.Timer;
 
 namespace Galago.Grasshopper.Components;
 
-public sealed partial class VisibilityGraphComponent
+public abstract partial class VisibilitySolverComponent
 {
     private static readonly TimeSpan BatchBudget = TimeSpan.FromMilliseconds(30);
-    private readonly Queue<GraphJob> pending = new();
-    private Dictionary<int, FinishedGraph> finished = [];
-    private Dictionary<int, FinishedGraph>? publishing;
+    private readonly Queue<PendingSolve> pending = new();
+    private Dictionary<int, FinishedRun> finished = [];
+    private Dictionary<int, FinishedRun>? publishing;
     private Timer? timer;
 
-    private string RunGraph(IGH_DataAccess da, ref Guid runId, GraphRequest request)
+    private protected string RunWithPanel(IGH_DataAccess da, ref Guid runId, GalagoEnvironment scene,
+        SolverOptions options, bool interactive, bool directed = false, double? viewDepth = null)
     {
         var iteration = da.Iteration;
-        var options = new SolverOptions(intersectionTolerance: request.Tolerance);
+        var graph = Kind is null;
+        var request = new SolveRequest(scene, options.IntersectionTolerance, options.RefineBoundary,
+            options.ChordError, options.AngularThreshold, interactive, directed, viewDepth);
         if (publishing?.TryGetValue(iteration, out var completed) == true && completed.Request == request)
         {
             runId = completed.RunId;
-            return SolveScene(da, runId, request.Scene, options, prepared: completed.Solve);
+            return SolveScene(da, runId, scene, options, prepared: completed.Solve);
         }
 
         var currentId = runId;
-        if (!request.Interactive || ActiveCanvas() is not { InvokeRequired: false })
+        if (!interactive || ActiveCanvas() is not { InvokeRequired: false })
         {
-            return SolveScene(da, currentId, request.Scene, options,
-                solveGraph: progress => VisibilityGraphSolver.Solve(
-                    request.Scene, request.Directed, request.Depth, request.Tolerance, progress),
-                remember: solve => finished[iteration] = new FinishedGraph(request, currentId, solve));
+            return SolveScene(da, currentId, scene, options,
+                solveGraph: graph
+                    ? progress => VisibilityGraphSolver.Solve(scene, directed, viewDepth, options.IntersectionTolerance, progress)
+                    : null,
+                remember: solve => finished[iteration] = new FinishedRun(request, currentId, solve));
         }
 
         FocusBeforeSolve();
-        var job = new GraphJob(iteration, request, currentId);
+        var nodes = scene.Observers.Count;
+        var preparing = new SolveProgress(SolveStage.Preparing, 0, nodes, 0, 0)
+            { TotalPairs = graph ? (long)nodes * (nodes - 1) / 2 : 0 };
+        var job = new PendingSolve(iteration, request, currentId, preparing, complete => graph
+            ? VisibilityGraphSolver.SolveSteps(scene, directed, viewDepth, options.IntersectionTolerance, complete)
+            : IsovistSolver.SolveSteps(scene, options, complete));
         pending.Enqueue(job);
         if (pending.Count == 1) ShowDeferredProgress(job.Progress, TimeSpan.Zero, TimeSpan.Zero);
         return "Running";
     }
 
-    protected override void AfterSolveInstance()
+    private void StartPendingSolves()
     {
-        base.AfterSolveInstance();
         if (pending.Count == 0)
         {
             finished.Clear();
@@ -89,12 +97,6 @@ public sealed partial class VisibilityGraphComponent
         finally { publishing = null; }
     }
 
-    public override void ClearData()
-    {
-        if (publishing is null) CancelJobs();
-        base.ClearData();
-    }
-
     public override void RemovedFromDocument(GH_Document document)
     {
         CancelJobs();
@@ -120,13 +122,14 @@ public sealed partial class VisibilityGraphComponent
         timer = null;
     }
 
-    private sealed record GraphRequest(GalagoEnvironment Scene, bool Directed, double? Depth, double Tolerance, bool Interactive);
+    private sealed record SolveRequest(GalagoEnvironment Scene, double Tolerance, bool Refine, double ChordError,
+        double AngularThreshold, bool Interactive, bool Directed, double? ViewDepth);
 
-    private sealed record FinishedGraph(GraphRequest Request, Guid RunId, SolveCompletion Solve);
+    private sealed record FinishedRun(SolveRequest Request, Guid RunId, SolveCompletion Solve);
 
-    private sealed class GraphJob : IDisposable
+    private sealed class PendingSolve : IDisposable
     {
-        private readonly GraphRequest request;
+        private readonly SolveRequest request;
         private readonly Guid runId;
         private readonly IEnumerator<SolveProgress> steps;
         private IsovistResultSet? result;
@@ -134,16 +137,14 @@ public sealed partial class VisibilityGraphComponent
         private long? start;
         private long? pairStart;
 
-        internal GraphJob(int iteration, GraphRequest request, Guid runId)
+        internal PendingSolve(int iteration, SolveRequest request, Guid runId,
+            SolveProgress preparing, Func<Action<IsovistResultSet>, IEnumerable<SolveProgress>> startSteps)
         {
             Iteration = iteration;
             this.request = request;
             this.runId = runId;
-            var nodes = request.Scene.Observers.Count;
-            Progress = new SolveProgress(SolveStage.Preparing, 0, nodes, 0, 0)
-                { TotalPairs = (long)nodes * (nodes - 1) / 2 };
-            steps = VisibilityGraphSolver.SolveSteps(request.Scene, request.Directed, request.Depth, request.Tolerance,
-                value => result = value).GetEnumerator();
+            Progress = preparing;
+            steps = startSteps(value => result = value).GetEnumerator();
         }
 
         internal int Iteration { get; }
@@ -168,7 +169,7 @@ public sealed partial class VisibilityGraphComponent
             }
         }
 
-        internal FinishedGraph Finish() => new(request, runId, new SolveCompletion(result, failure, Elapsed.TotalMilliseconds));
+        internal FinishedRun Finish() => new(request, runId, new SolveCompletion(result, failure, Elapsed.TotalMilliseconds));
 
         public void Dispose() => steps.Dispose();
     }

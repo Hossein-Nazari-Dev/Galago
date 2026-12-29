@@ -9,6 +9,6 @@ galagoIcon: "icons/cone_fov.png"
 
 - Defines a rotationally symmetric 3D field of view around **View Direction**.
 - **Half Angle** measures from the axis to the edge of the cone. **View Depth** caps the distance.
-- Pass the FOV through [[Sample FOV]] for a directional [[Isovist 3D]].
+- Pass the FOV through [Sample FOV](Sample%20FOV.md) for a directional [Isovist 3D](Isovist%203D.md).
 
 [Component inventory](../Components.md)

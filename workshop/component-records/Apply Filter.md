@@ -9,7 +9,7 @@ galagoIconDesigned: true
 # Apply Filter
 
 - Builds a reusable filter from hit classes, obstacle IDs and observer IDs.
-- Connect the same **Filter** to [[Result Geometry]] and [[Result Metrics]] to inspect a matching subset.
+- Connect the same **Filter** to [Result Geometry](Result%20Geometry.md) and [Result Metrics](Result%20Metrics.md) to inspect a matching subset.
 - For visibility graphs, use **Observer IDs** to select nodes.
 
 [Component inventory](../Components.md)

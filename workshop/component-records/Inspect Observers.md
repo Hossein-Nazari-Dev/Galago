@@ -10,6 +10,6 @@ galagoIconDesigned: true
 
 - Reports observer IDs, eye positions, ray counts and view depths from an observer source or scene.
 - Use the summary to check the sample count and grid spacing where applicable.
-- Provide a validated [[Scene]] to inspect recorded observer exclusions.
+- Provide a validated [Scene](Scene.md) to inspect recorded observer exclusions.
 
 [Component inventory](../Components.md)

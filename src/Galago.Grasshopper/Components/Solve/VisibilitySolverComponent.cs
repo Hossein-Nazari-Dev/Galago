@@ -12,7 +12,7 @@ using Grasshopper.Kernel;
 
 namespace Galago.Grasshopper.Components;
 
-public abstract class VisibilitySolverComponent(string name, string nickname, string description, string icon, FovKind? kind)
+public abstract partial class VisibilitySolverComponent(string name, string nickname, string description, string icon, FovKind? kind)
     : GalagoComponent(name, nickname, description, "3 Solve", icon)
 {
     internal FovKind? Kind { get; } = kind;
@@ -36,6 +36,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
     private bool focusedThisSolution;
 
     protected virtual bool ShowPanel => false;
+    internal bool SupportsInteractive => ShowPanel;
     protected abstract int RunInputIndex { get; }
 
     public override void CreateAttributes()
@@ -46,6 +47,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
 
     public override void ClearData()
     {
+        if (publishing is null) CancelJobs();
         Plot = null;
         HasResults = false;
         LiveProgress = null;
@@ -82,6 +84,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
             var output = Params.Output[index];
             if (!output.VolatileData.AllData(true).Any(value => value is { IsValid: true })) output.ClearData();
         }
+        StartPendingSolves();
     }
 
     public override bool Read(GH_IReader reader)
@@ -107,7 +110,7 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
             "Connect to Result Geometry, Result Metrics, or Inspect Results.", GH_ParamAccess.item);
 
         p.AddTextParameter("Folder", "Folder", "Saved dataset directory. Connect to Read JSON to rebuild the scene or Open Directory to browse. Empty for unsaved runs.", GH_ParamAccess.item);
-        p.AddTextParameter("Status", "Status", "Off, Solved, Partial, or Failed. Interactive Visibility Graph also reports Running. Read Results only when Solved.", GH_ParamAccess.item);
+        p.AddTextParameter("Status", "Status", "Off, Solved, Partial, or Failed. Interactive solvers also report Running. Read Results only when Solved.", GH_ParamAccess.item);
         p.AddTextParameter("Run ID", "Run ID", "Unique ID of this attempt, including unsuccessful runs. Empty when Run is off.", GH_ParamAccess.item);
     }
 
@@ -285,8 +288,8 @@ public abstract class VisibilitySolverComponent(string name, string nickname, st
             var now = Stopwatch.GetTimestamp();
             if (progress.Stage == SolveStage.CheckingPairs)
                 pairStart ??= now;
-            var graphStageChanged = solveGraph is not null && LiveProgress?.Stage != progress.Stage;
-            if (!graphStageChanged && Stopwatch.GetElapsedTime(lastPaint, now) < TimeSpan.FromMilliseconds(250))
+            var stageChanged = LiveProgress?.Stage != progress.Stage;
+            if (!stageChanged && Stopwatch.GetElapsedTime(lastPaint, now) < TimeSpan.FromMilliseconds(250))
                 return;
 
             lastPaint = now;

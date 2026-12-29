@@ -45,6 +45,29 @@ See the project map for executable regression scripts and host checks.
 
 ## Diagnostics
 
+### Component help
+
+Run `tests/Test-ComponentWiki.ps1` after building Release. Pass `-WikiHtmlPath`
+with a copy of the website's Wiki HTML to check the published section IDs.
+In Rhino 8, right-click a placed Visibility Graph, Quick Visibility Graph,
+Select Metric and Galago HUB. Each menu should offer **Online Help** once.
+Selecting it should open that component's heading in the default browser.
+Grasshopper's Help and Select Metric's existing commands should remain available.
+Opening or dismissing the menu should leave the definition as it was.
+
+### Hub sample updates
+
+In Rhino 8, click the circular arrow on Galago HUB. The icon should respond to
+the press and spin while the check is pending. The Hub should keep focus on
+the canvas and show progress and the result below **Sample Files**. Switch
+or close the definition during a pending check and repeat with the repository
+unavailable. The UI should remain responsive and be ready to check again.
+If the catalog has new samples, verify the check writes nothing until clicking
+the download action. With all samples present, expect **No new sample files**.
+After a check, reopen **Sample Files** and dismiss it by clicking elsewhere
+on the canvas, then repeat using Esc. The themed list should reopen each
+time, and both the canvas and the refresh button should remain responsive.
+
 ### Path and surface observers
 
 Use a straight 10-unit path with Station Spacing 2 and Ribbon Width 0.5.
@@ -88,13 +111,37 @@ Open an existing Grasshopper definition with Solver Options and an Isovist
 solver. Check that the original wires still connect and Focus on Run starts
 off. Run a scene long enough to see the panel update. Compare final observer
 and ray counts against the result data. Test one observer with many rays and a
-grid with refinement on. The base-ray percentage should advance during tracing
-and the stage should identify mesh construction, refinement or saving when they
-take long enough to appear. Verify Loading results before results reach wired
-components, and the final status after the Grasshopper solution ends. Test Run
-off, failure and a second run for stale progress. With Focus on Run on, pan
+grid with refinement on. Click a component menu during default Interactive
+tracing and check that the panel keeps advancing. The base-ray percentage
+should follow completed rays, and refinement should report its own probe count.
+The preview tile shows a moving pulse for Line of Sight, a rotating ray for
+Isovist 2D, and sequential sample points for Isovist 3D. Check that the animation
+stops on completion and the tile shows the result preview.
+Check the stage during mesh construction and saving. Results should stay
+empty while Status is Running. Turn Run off mid-computation and check for
+empty outputs and no late publication. Set Interactive to False on the same
+scene. Compare the rays and boundary with Interactive and check that Study
+publishes in the initiating solution. With Focus on Run on, pan
 away and recompute with Run already on. Verify that the canvas centers before
 tracing, once for each solver even when it receives multiple scene branches.
+
+### Galago HUB sample list
+
+Open an existing Galago HUB and check that **Project Page** opens the overview
+and **Wiki** opens the component guide. In **Sample Files**, check that **Open
+Local Folder** opens the sample folder next to the installed plugin and that
+its definitions open without internet access. After a public `.gh` or `.ghx` file
+appears in `artifacts/Galago/samples/` on `main`, click the circular arrow in
+the Hub header. Verify that it animates during the check and reports the result.
+Leave the download unconfirmed and verify that the local sample folder stays
+untouched. Confirm the download and verify that it adds missing definitions,
+preserves existing copies, and excludes unrelated files. Check again and
+verify that the menu reports no new sample files. With read-only
+installation files, check **Open Downloaded Samples** for the downloaded files.
+Select an entry and verify that a save dialog suggests the original file name.
+Cancel once, then save a sample and open the resulting definition.
+Repeat with GitHub unavailable and verify that the previous list still
+appears and the update can be retried.
 
 ### Obstacle inputs and clearance
 

@@ -11,8 +11,19 @@ internal static class HorizontalBoundaryRefiner
     internal static List<RayResult> Refine(Fov2D fov, IReadOnlyList<RayResult> rays,
         SolverOptions options, Func<Vector3d, RayResult> trace)
     {
+        List<RayResult>? result = null;
+        foreach (var _ in RefineSteps(fov, rays, options, trace, value => result = value, interactive: false)) { }
+        return result!;
+    }
+
+    internal static IEnumerable<int> RefineSteps(Fov2D fov, IReadOnlyList<RayResult> rays,
+        SolverOptions options, Func<Vector3d, RayResult> trace, Action<List<RayResult>> complete, bool interactive)
+    {
         if (rays.Count < 2)
-            return rays.ToList();
+        {
+            complete(rays.ToList());
+            yield break;
+        }
 
         var steps = fov.IsOmnidirectional ? rays.Count : rays.Count - 1;
         var refined = new List<RayResult>(rays.Count);
@@ -25,34 +36,39 @@ internal static class HorizontalBoundaryRefiner
                 break;
 
             var right = rays[(i + 1) % rays.Count];
-            RefineInterval(i / (double)steps, left, (i + 1) / (double)steps, right);
+            foreach (var checkpoint in RefineInterval(i / (double)steps, left, (i + 1) / (double)steps, right))
+                yield return checkpoint;
+            if (interactive && i % 32 == 31) yield return probeCount;
         }
 
-        return refined;
+        complete(refined);
 
-        void RefineInterval(double start, RayResult left, double end, RayResult right)
+        IEnumerable<int> RefineInterval(double start, RayResult left, double end, RayResult right)
         {
             if ((!left.Hit && !right.Hit) || left.TouchesPorousObstacle || right.TouchesPorousObstacle ||
                 (end - start) * fov.Angle <= options.AngularThreshold * (1 + 1e-12))
-                return;
+                yield break;
 
             var middle = (start + end) / 2;
             if (middle == start || middle == end)
-                return;
+                yield break;
 
             if (++probeCount > MaxProbeCount)
                 throw new ArgumentException("Refinement exceeds the sample budget. Increase Angular Threshold or Chord Error.");
 
             var ray = trace(fov.DirectionAt(middle));
-            if (ray.TouchesPorousObstacle) return;
+            yield return probeCount;
+            if (ray.TouchesPorousObstacle) yield break;
             if (!DifferentHit(left, ray) && !DifferentHit(ray, right) &&
                 DistanceToChord(ray.EndPoint, left.EndPoint, right.EndPoint) <= options.ChordError)
-                return;
+                yield break;
 
-            RefineInterval(start, left, middle, ray);
+            foreach (var checkpoint in RefineInterval(start, left, middle, ray))
+                yield return checkpoint;
             ray.IsRefinement = true;
             refined.Add(ray);
-            RefineInterval(middle, ray, end, right);
+            foreach (var checkpoint in RefineInterval(middle, ray, end, right))
+                yield return checkpoint;
         }
     }
 

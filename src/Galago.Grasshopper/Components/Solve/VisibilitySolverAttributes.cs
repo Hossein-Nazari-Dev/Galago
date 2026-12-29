@@ -73,16 +73,6 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
         var graph = owner.Kind is null;
         g.DrawString(owner.Name, title, text, 7, 4);
         g.DrawLine(rule, 9, 24, 209, 24);
-        if (!graph && !owner.Locked &&
-            (owner.LiveProgress is not null || owner.PublicationStatus is not null || state == "Computing"))
-        {
-            // Advance with the solver's existing host-thread repaint snapshots.
-            const float length = 22;
-            var phase = (float)(owner.LiveElapsed.TotalMilliseconds % 1600 / 1600);
-            var x = 9 + (200 - length) * phase;
-            using var activity = new Pen(HubTheme.AccentWeak, 1.5f);
-            g.DrawLine(activity, x, 24, x + length, 24);
-        }
         HubTheme.Box(g, new RectangleF(8, 29, 70, 70), HubTheme.AccentDark, HubTheme.AccentDark, 5);
         var plot = owner.Locked ? null : owner.Plot;
         if (graph && !owner.Locked)
@@ -91,6 +81,14 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
             g.TranslateTransform(43, 64);
             var checking = owner.PublicationStatus is null && owner.LiveProgress?.Stage == SolveStage.CheckingPairs;
             GraphActivityPlot.Draw(g, checking ? owner.LivePairElapsed : null);
+            g.Restore(saved);
+        }
+        else if (!owner.Locked && owner.Kind is { } kind && owner.LiveProgress is not null &&
+            owner.PublicationStatus is null)
+        {
+            var saved = g.Save();
+            g.TranslateTransform(43, 64);
+            IsovistActivityPlot.Draw(g, kind, owner.LiveElapsed);
             g.Restore(saved);
         }
         else if (plot is null)
@@ -167,11 +165,13 @@ internal sealed class VisibilitySolverAttributes(VisibilitySolverComponent owner
 
             var fraction = progress.TotalRays > 0 ? (double)progress.TracedRays / progress.TotalRays : 0;
             if (progress.TotalRays > 0)
-                Row(66, "Base rays", $"{fraction:P0}", text);
+                Row(66, "Base rays", $"{fraction:P1}", text);
             var showEstimate = progress.Stage == SolveStage.Tracing &&
                 fraction is >= 0.01 and < 1 && owner.LiveElapsed.TotalSeconds >= 1;
             if (showEstimate)
                 Row(78, "Ray ETA", $"~{FormatTime(owner.LiveElapsed.TotalSeconds * (1 - fraction) / fraction)}", text);
+            else if (progress.Stage == SolveStage.Refining)
+                Row(78, "Probes", $"{progress.RefinementProbes:N0}", text);
 
             DrawProgressBar(fraction);
             return;

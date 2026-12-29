@@ -15,4 +15,5 @@ internal readonly record struct SolveProgress(
 {
     public long CheckedPairs { get; init; }
     public long TotalPairs { get; init; }
+    public long RefinementProbes { get; init; }
 }

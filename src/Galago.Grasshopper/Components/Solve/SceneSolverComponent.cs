@@ -27,7 +27,7 @@ public abstract class SceneSolverComponent(string name, string nickname, string 
 
         if (Kind == FovKind.TwoDimensional)
             Plot = new SolverPlot(environment.ObserverSources, Plot);
-        var options = ReadOptions(da, 1, out _);
+        var options = ReadOptions(da, 1, out var supplied);
 
         if (environment.Observers.Any(observer => observer.Fov?.Kind != Kind))
         {
@@ -36,6 +36,6 @@ public abstract class SceneSolverComponent(string name, string nickname, string 
             throw failure;
         }
 
-        return SolveScene(da, runId, environment, options);
+        return RunWithPanel(da, ref runId, environment, options, supplied?.Interactive ?? true);
     }
 }

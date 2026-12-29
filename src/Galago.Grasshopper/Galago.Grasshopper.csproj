@@ -2,8 +2,17 @@
   <PropertyGroup>
     <AssemblyName>Galago</AssemblyName>
     <RootNamespace>Galago.Grasshopper</RootNamespace>
+    <Company>NexoNest Lab</Company>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <VersionSuffix>beta.1</VersionSuffix>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>$(VersionPrefix).0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
   </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="License" Value="MIT" />
+  </ItemGroup>
   <ItemGroup>
     <Compile
       Include="..\Galago.Core\**\*.cs"
@@ -30,9 +39,17 @@
   </ItemGroup>
   <Target Name="CreateGrasshopperPackage" AfterTargets="Build">
     <PropertyGroup>
-      <GalagoPackageDir Condition="'$(GalagoPackageDir)' == ''">$(MSBuildProjectDirectory)\..\..\artifacts\Galago</GalagoPackageDir>
+      <GalagoDistributionDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)\..\..\artifacts\Galago'))</GalagoDistributionDir>
+      <GalagoPackageDir Condition="'$(GalagoPackageDir)' == ''">$(GalagoDistributionDir)</GalagoPackageDir>
+      <GalagoPackagePath>$([MSBuild]::NormalizeDirectory('$(GalagoPackageDir)'))</GalagoPackagePath>
     </PropertyGroup>
-    <MakeDir Directories="$(GalagoPackageDir)" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(GalagoPackageDir)\Galago.gha" />
+    <MakeDir Directories="$(GalagoPackagePath)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(GalagoPackagePath)Galago.gha" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\LICENSE" DestinationFolder="$(GalagoPackagePath)" />
+    <ItemGroup>
+      <GalagoSamples Include="$(GalagoDistributionDir)samples\*.gh;$(GalagoDistributionDir)samples\*.ghx;$(GalagoDistributionDir)samples\README.md" />
+    </ItemGroup>
+    <Copy SourceFiles="@(GalagoSamples)" DestinationFolder="$(GalagoPackagePath)samples" SkipUnchangedFiles="true"
+          Condition="'$(GalagoPackagePath)' != '$(GalagoDistributionDir)'" />
   </Target>
 </Project>

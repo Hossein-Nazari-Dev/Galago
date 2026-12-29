@@ -55,7 +55,7 @@ public class GraphPortAccess : System.Reflection.DispatchProxy
 }
 "@
 $access = [Reflection.DispatchProxy]::Create([Grasshopper.Kernel.IGH_DataAccess],[GraphPortAccess])
-$interactiveProperty = [Galago.Grasshopper.Parameters.SolverOptionsGoo].GetProperty('GraphInteractive',$instance)
+$interactiveProperty = [Galago.Grasshopper.Parameters.SolverOptionsGoo].GetProperty('Interactive',$instance)
 $access.Inputs = @([double]0.001,$true,[double]1.1,$false,$null)
 $options.GetType().GetMethod('SolveInstance',$instance).Invoke($options,@($access))
 if (!$interactiveProperty.GetValue($access.Outputs[0])) { throw 'An omitted Interactive value must enable Interactive mode' }
