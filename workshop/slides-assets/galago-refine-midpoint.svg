@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="346" viewBox="0 0 1160 346" role="img" aria-labelledby="title description" font-family="Inter, Segoe UI, sans-serif">
+  <title id="title">Chord error at an added ray</title>
+  <desc id="description">The two base endpoints define a vertical chord. An angular midpoint ray intersects a curved surface farther to the right. The horizontal separation is the chord error.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#12346F" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1158" height="344" rx="19" fill="#F7FAFA" stroke="#BFD0D0" stroke-width="2"/>
+  <rect x="849" y="83" width="268" height="183" rx="13" fill="#EAF0F0" stroke="none" stroke-width="1"/>
+  <text x="871" y="125" fill="#101828" font-size="28" font-weight="750" text-anchor="start">Chord Error</text>
+  <text x="871" y="168" fill="#526075" font-size="23" font-weight="500" text-anchor="start">Distance from the</text>
+  <text x="871" y="199" fill="#526075" font-size="23" font-weight="500" text-anchor="start">midpoint hit to the</text>
+  <text x="871" y="230" fill="#526075" font-size="23" font-weight="500" text-anchor="start">existing segment</text>
+  <path d="M619 81 Q735 180 619 279" fill="none" stroke="#12346F" stroke-width="5"/>
+  <line x1="145" y1="180" x2="619" y2="81" stroke="#5386A8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="145" y1="180" x2="619" y2="279" stroke="#5386A8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="145" y1="180" x2="677" y2="180" stroke="#12346F" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <line x1="619" y1="83" x2="619" y2="277" stroke="#6F879B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 7"/>
+  <line x1="619" y1="180" x2="677" y2="180" stroke="#A17C2F" stroke-width="5" stroke-linecap="round"/>
+  <line x1="619" y1="168" x2="619" y2="192" stroke="#A17C2F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="677" y1="168" x2="677" y2="192" stroke="#A17C2F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="733" y1="181" x2="829" y2="181" stroke="#12346F" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <circle cx="145" cy="180" r="9" fill="#12346F" stroke="none" stroke-width="2"/>
+  <circle cx="619" cy="81" r="7" fill="#12346F" stroke="none" stroke-width="2"/>
+  <circle cx="619" cy="279" r="7" fill="#12346F" stroke="none" stroke-width="2"/>
+  <circle cx="677" cy="180" r="9" fill="#F4E4B9" stroke="#12346F" stroke-width="3"/>
+  <text x="145" y="223" fill="#101828" font-size="25" font-weight="700" text-anchor="middle">Eye</text>
+  <text x="619" y="56" fill="#526075" font-size="23" font-weight="600" text-anchor="middle">Base hit</text>
+  <text x="619" y="315" fill="#526075" font-size="23" font-weight="600" text-anchor="middle">Base hit</text>
+  <text x="395" y="158" fill="#12346F" font-size="27" font-weight="720" text-anchor="middle">Midpoint ray</text>
+</svg>

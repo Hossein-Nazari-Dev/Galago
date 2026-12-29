@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="346" viewBox="0 0 1160 346" role="img" aria-labelledby="title description" font-family="Inter, Segoe UI, sans-serif">
+  <title id="title">First blocking hit</title>
+  <desc id="description">A horizontal ray from the eye at zero meets an opaque obstacle at three metres. A second obstacle at six metres lies before the target at eight metres but behind the first blocker.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#12346F" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1158" height="344" rx="19" fill="#F7FAFA" stroke="#BFD0D0" stroke-width="2"/>
+  <rect x="74" y="119" width="1010" height="103" rx="12" fill="#EAF0F0" stroke="none" stroke-width="1"/>
+  <rect x="484" y="74" width="34" height="194" rx="5" fill="#12346F" stroke="none" stroke-width="1"/>
+  <rect x="841" y="74" width="34" height="194" rx="5" fill="#CEDCE5" stroke="none" stroke-width="1"/>
+  <line x1="126" y1="170" x2="482" y2="170" stroke="#12346F" stroke-width="5" stroke-linecap="round"/>
+  <line x1="520" y1="170" x2="1065" y2="170" stroke="#7F98AE" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <circle cx="126" cy="170" r="12" fill="#12346F" stroke="none" stroke-width="2"/>
+  <circle cx="484" cy="170" r="11" fill="#F4E4B9" stroke="#12346F" stroke-width="3"/>
+  <circle cx="842" cy="170" r="7" fill="#F7FAFA" stroke="#7F98AE" stroke-width="3"/>
+  <circle cx="1065" cy="170" r="10" fill="#F7FAFA" stroke="#7F98AE" stroke-width="3"/>
+  <text x="126" y="289" fill="#101828" font-size="27" font-weight="700" text-anchor="middle">Observer</text>
+  <text x="485" y="48" fill="#12346F" font-size="28" font-weight="750" text-anchor="middle">First blocker</text>
+  <text x="485" y="291" fill="#12346F" font-size="24" font-weight="650" text-anchor="middle" font-family="Consolas, monospace">t = 3 m</text>
+  <text x="855" y="48" fill="#526075" font-size="25" font-weight="650" text-anchor="middle">Farther obstacle</text>
+  <text x="855" y="291" fill="#526075" font-size="24" font-weight="500" text-anchor="middle" font-family="Consolas, monospace">t = 6 m</text>
+  <text x="1065" y="290" fill="#101828" font-size="27" font-weight="700" text-anchor="middle">Target</text>
+  <text x="1065" y="319" fill="#526075" font-size="22" font-weight="500" text-anchor="middle" font-family="Consolas, monospace">t = 8 m</text>
+</svg>

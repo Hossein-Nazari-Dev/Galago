@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="346" viewBox="0 0 1160 346" role="img" aria-labelledby="title description" font-family="Inter, Segoe UI, sans-serif">
+  <title id="title">Grasshopper wrapper and Core solver</title>
+  <desc id="description">Inputs are converted by the Grasshopper wrapper. Core samples rays, computes intersections and builds results. The wrapper presents geometry, metrics and runtime messages.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L7 4L1 7" fill="none" stroke="#12346F" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1158" height="344" rx="19" fill="#F7FAFA" stroke="#BFD0D0" stroke-width="2"/>
+  <rect x="25" y="55" width="324" height="235" rx="18" fill="#EAF0F0" stroke="#BFD0D0" stroke-width="2"/>
+  <text x="50" y="102" fill="#12346F" font-size="19" font-weight="700" text-anchor="start">GRASSHOPPER WRAPPER</text>
+  <text x="50" y="144" fill="#101828" font-size="29" font-weight="750" text-anchor="start">Read inputs</text>
+  <text x="50" y="190" fill="#526075" font-size="24" font-weight="500" text-anchor="start">Register ports</text>
+  <text x="50" y="226" fill="#526075" font-size="24" font-weight="500" text-anchor="start">Validate and convert</text>
+  <text x="50" y="262" fill="#526075" font-size="24" font-weight="500" text-anchor="start">Build scene and options</text>
+  <rect x="418" y="55" width="324" height="235" rx="18" fill="#12346F" stroke="#12346F" stroke-width="2"/>
+  <text x="443" y="102" fill="#F4E4B9" font-size="19" font-weight="700" text-anchor="start">GALAGO CORE</text>
+  <text x="443" y="144" fill="#FFFFFF" font-size="29" font-weight="750" text-anchor="start">Compute visibility</text>
+  <text x="443" y="190" fill="#DAE6F3" font-size="24" font-weight="500" text-anchor="start">Sample directions</text>
+  <text x="443" y="226" fill="#DAE6F3" font-size="24" font-weight="500" text-anchor="start">Find intersections</text>
+  <text x="443" y="262" fill="#DAE6F3" font-size="24" font-weight="500" text-anchor="start">Build the result</text>
+  <rect x="811" y="55" width="324" height="235" rx="18" fill="#EAF0F0" stroke="#BFD0D0" stroke-width="2"/>
+  <text x="836" y="102" fill="#12346F" font-size="19" font-weight="700" text-anchor="start">GRASSHOPPER WRAPPER</text>
+  <text x="836" y="144" fill="#101828" font-size="29" font-weight="750" text-anchor="start">Expose outputs</text>
+  <text x="836" y="190" fill="#526075" font-size="24" font-weight="500" text-anchor="start">Results object</text>
+  <text x="836" y="226" fill="#526075" font-size="24" font-weight="500" text-anchor="start">Geometry and metrics</text>
+  <text x="836" y="262" fill="#526075" font-size="24" font-weight="500" text-anchor="start">Preview and messages</text>
+  <line x1="360" y1="171" x2="405" y2="171" stroke="#12346F" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <line x1="753" y1="171" x2="798" y2="171" stroke="#12346F" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>
